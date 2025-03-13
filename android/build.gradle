@@ -6,7 +6,7 @@ buildscript {
   }
 }
 apply plugin: 'com.android.application'
-
+apply plugin: 'com.google.gms.google-services'
 
 android {
   namespace "com.badlogic.guesswho"
@@ -32,7 +32,7 @@ android {
   }
   defaultConfig {
     applicationId 'com.badlogic.guesswho'
-    minSdkVersion 19
+    minSdkVersion 21
     targetSdkVersion 34
     versionCode 1
     versionName "1.0"
@@ -68,6 +68,12 @@ dependencies {
   natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86"
   natives "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86_64"
 
+  // Import the BoM for the Firebase platform
+  implementation platform('com.google.firebase:firebase-bom:33.10.0')
+
+  // Add the dependency for the Realtime Database library
+  // When using the BoM, you don't specify versions in Firebase library dependencies
+  implementation 'com.google.firebase:firebase-database'
 }
 
 // Called every time gradle gets executed, takes the native dependencies of

@@ -12,10 +12,18 @@ public class GuessWho extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture image;
 
+    FirebaseInterface FBI;
+
+    public GuessWho(FirebaseInterface FBI){
+        this.FBI = FBI;
+    }
+
     @Override
     public void create() {
         batch = new SpriteBatch();
         image = new Texture("libgdx.png");
+        FBI.SomeFunction();
+        FBI.FirebaseTest();
     }
 
     @Override
