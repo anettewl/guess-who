@@ -5,14 +5,17 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.guesswho.state.EndGameState;
 import com.badlogic.guesswho.state.GameStateManager;
 import com.badlogic.guesswho.state.LaunchState;
+import com.badlogic.guesswho.state.PauseState;
+import com.badlogic.guesswho.view.PauseStateView;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class GuessWho extends ApplicationAdapter {
 
-    public static final int WIDTH = 340;
-    public static final int HEIGHT = 600;
+    public static final int WIDTH = 1080;
+    public static final int HEIGHT = 2400;
 
     public static final String TITLE = "Guess who";
     private GameStateManager gsm;
@@ -22,7 +25,7 @@ public class GuessWho extends ApplicationAdapter {
     public void create() {
         batch = new SpriteBatch();
         gsm = new GameStateManager();
-        gsm.push(new LaunchState(gsm));
+        gsm.push(new PauseState(gsm));
     }
 
     @Override
