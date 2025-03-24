@@ -1,0 +1,23 @@
+    String howToPlayText =
+            "Open the App: Choose between multiplayer or singleplayer.\n\n" +
+                "- Singleplayer: Play against a computer\n" +
+                "- Multiplayer: Play against a friend.\n\n" +
+
+                "Single player\n" +
+                "1. Click on singleplayer\n" +
+                "2. Type an existing username or create a new one\n" +
+                "3. After entering username, click Continue\n" +
+                "4. The game will start\n\n" +
+
+                "Multiplayer\n" +
+                "1. Click on multiplayer\n" +
+                "2. You will have two options:\n" +
+                "a. Create a Game\n" +
+                "b. Join a Game\n\n" +
+                "3. Creating a game:\n" +
+                "a. If you choose Create a Game, a PIN code will be generated.\n" +
+                "b. Share this PIN code with friends.\n\n" +
+                "4. Joining a game:\n" +
+                "a. If you choose Join a Game, you will need to enter a Game PIN. \n" +
+                "b. Type the PIN code you received from your friend.\n" +
+                "c. Click Join Game.";
