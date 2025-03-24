@@ -102,6 +102,17 @@ public class LaunchState extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 // Switch to a new state, e.g., the MultiplayerState
+                //TODO: change to correct state when it's ready
+                 gsm.set(new LoginState(gsm));
+            }
+        });
+
+        // Handle multiplayer button press
+        singleButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                // Switch to a new state, e.g., the SingleplayerState
+                //TODO: change to correct state when it's ready
                 gsm.set(new LoginState(gsm));
             }
         });

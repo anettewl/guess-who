@@ -60,7 +60,7 @@ public class LoginState extends State {
 
         // Create a font (shared by text field, and button)
         font = new BitmapFont();
-        font.getData().setScale(2f);
+        font.getData().setScale(1.5f);
 
         // Create a TextField for the username
         //    Create background drawables for normal, focused, etc. (optional)
@@ -78,6 +78,9 @@ public class LoginState extends State {
 
         //    Create the actual TextField
         usernameField = new TextField("", tfStyle);
+        usernameField.setMessageText("Enter a username here...");
+        usernameField.setAlignment(1);
+        usernameField.setMaxLength(16);
         // Size & position it
         float textFieldWidth = GuessWho.WIDTH * 0.85f;
         float textFieldHeight = textFieldWidth * (55f / 295f);
@@ -112,8 +115,8 @@ public class LoginState extends State {
             public void changed(ChangeEvent event, Actor actor) {
                 String enteredName = usernameField.getText();
                 System.out.println("Username: " + enteredName);
-                // If you want to go to another state:
-//                 gsm.set(new LaunchState(gsm));
+                // TODO: Send to database when ready
+                 gsm.set(new LaunchState(gsm));
             }
         });
 

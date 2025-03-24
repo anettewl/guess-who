@@ -23,7 +23,7 @@ public class GuessWho extends ApplicationAdapter {
     public void create() {
         batch = new SpriteBatch();
         gsm = new GameStateManager();
-        gsm.push(new LaunchState(gsm));
+        gsm.push(new LoginState(gsm));
     }
 
     @Override
