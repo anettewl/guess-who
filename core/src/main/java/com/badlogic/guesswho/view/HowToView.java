@@ -137,7 +137,7 @@ public class HowToView {
      */
     private void drawTitle() {
         float titleWidth = GuessWho.WIDTH * 0.8f;
-        float titleHeight = titleWidth * (200f / 750f);
+        float titleHeight = titleWidth * (119f / 335f);
         float titleX = (GuessWho.WIDTH - titleWidth) / 2f;
         float titleY = GuessWho.HEIGHT - titleHeight - 100;
         sb.draw(title, titleX, titleY, titleWidth, titleHeight);
