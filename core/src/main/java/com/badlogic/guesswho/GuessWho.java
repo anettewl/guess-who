@@ -9,6 +9,7 @@ import com.badlogic.guesswho.state.EndGameState;
 import com.badlogic.guesswho.state.GameStateManager;
 import com.badlogic.guesswho.state.LaunchState;
 import com.badlogic.guesswho.state.PauseState;
+import com.badlogic.guesswho.state.SingleplayerState;
 import com.badlogic.guesswho.view.PauseStateView;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
@@ -25,7 +26,7 @@ public class GuessWho extends ApplicationAdapter {
     public void create() {
         batch = new SpriteBatch();
         gsm = new GameStateManager();
-        gsm.push(new PauseState(gsm));
+        gsm.push(new SingleplayerState(gsm));
     }
 
     @Override
