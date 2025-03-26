@@ -33,8 +33,8 @@ public class GuessWho extends ApplicationAdapter {
         batch = new SpriteBatch();
         gsm = new GameStateManager();
         gsm.push(new SingleplayerState(gsm));
-        // FBI.SomeFunction();
-         FBI.FirebaseTest();
+//         FBI.SomeFunction();
+//         FBI.FirebaseTest();
     }
 
     @Override

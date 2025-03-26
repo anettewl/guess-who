@@ -22,7 +22,7 @@ public class AndroidFB implements FirebaseInterface {
     @Override
     public void FirebaseTest() {
         if (myRef != null){
-            myRef.setValue("Test backend connection");
+            myRef.setValue("Some creative message");
         } else {
             System.out.println("Database reference was not set");
         }
