@@ -7,7 +7,6 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.guesswho.state.EndGameState;
 import com.badlogic.guesswho.state.GameStateManager;
-import com.badlogic.guesswho.state.LaunchState;
 import com.badlogic.guesswho.state.StartGameState;
 import com.badlogic.guesswho.state.PauseState;
 import com.badlogic.guesswho.state.SingleplayerState;
@@ -23,11 +22,19 @@ public class GuessWho extends ApplicationAdapter {
     private GameStateManager gsm;
     private SpriteBatch batch;
 
+    FirebaseInterface FBI;
+
+    public GuessWho(FirebaseInterface FBI){
+        this.FBI = FBI;
+    }
+
     @Override
     public void create() {
         batch = new SpriteBatch();
         gsm = new GameStateManager();
         gsm.push(new SingleplayerState(gsm));
+//         FBI.SomeFunction();
+//         FBI.FirebaseTest();
     }
 
     @Override
