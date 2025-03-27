@@ -6,7 +6,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -15,30 +14,30 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.utils.FontUtils;
 
 public class LoginState extends State {
 
     private final Viewport viewport;
     private final Stage stage;
 
-    // Logo texture
     private final Texture logo;
-
     private final Texture title;
 
-    // Font used for label, text field, and button
+    // Use a BitmapFont created from our TTF
     private final BitmapFont font;
 
-    // TextField for entering the username
     private final TextField usernameField;
 
-    // "Continue" button textures and actor
     private final Texture continueUpTexture;
     private final Texture continueDownTexture;
     private final TextButton continueButton;
+
+    private Label errorMessageLabel;
 
     public LoginState(GameStateManager gsm) {
         super(gsm);
@@ -50,51 +49,44 @@ public class LoginState extends State {
         camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
         camera.update();
 
-        // Create Stage using the same viewport
+        // Create Stage using viewport
         stage = new Stage(viewport);
         Gdx.input.setInputProcessor(stage);
 
-        // Load the logo and title
+        // Load resources
         logo = new Texture("Logo/logo.png");
         title = new Texture("Titles/EnterUsername.png");
+        font = FontUtils.createFont("fonts/Quicksand-SemiBold.ttf",55);
 
-        // Create a font (shared by text field, and button)
-        font = new BitmapFont();
-        font.getData().setScale(1.5f);
-
-        // Create a TextField for the username
-        //    Create background drawables for normal, focused, etc. (optional)
-        Texture textFieldBg = new Texture("Fields/Username.png"); // example texture
+        // Build TextField style with new font
+        Texture textFieldBg = new Texture("Fields/Username.png");
         Drawable textFieldBgDrawable = new TextureRegionDrawable(new TextureRegion(textFieldBg));
 
-        //    Build the TextFieldStyle
         TextField.TextFieldStyle tfStyle = new TextField.TextFieldStyle();
         tfStyle.font = font;
-        tfStyle.fontColor = Color.BLACK; // color of typed text
-        tfStyle.background = textFieldBgDrawable; // the background
-        // Optionally set a cursor, selection, etc.:
-        // tfStyle.cursor = new TextureRegionDrawable(new TextureRegion(new Texture("UI/cursor.png")));
-        // tfStyle.selection = ...
+        tfStyle.fontColor = Color.BLACK;
+        tfStyle.background = textFieldBgDrawable;
 
-        //    Create the actual TextField
         usernameField = new TextField("", tfStyle);
         usernameField.setMessageText("Enter a username here...");
         usernameField.setAlignment(1);
         usernameField.setMaxLength(16);
-        // Size & position it
+
+        // Size & position text field
         float textFieldWidth = GuessWho.WIDTH * 0.85f;
         float textFieldHeight = textFieldWidth * (55f / 295f);
         float textFieldX = (GuessWho.WIDTH - textFieldWidth) / 2f;
-        float textFieldY = GuessWho.HEIGHT * 0.35f;
+        float textFieldY = GuessWho.HEIGHT * 0.38f;
         usernameField.setSize(textFieldWidth, textFieldHeight);
         usernameField.setPosition(textFieldX, textFieldY);
 
-        // 7) Create "Continue" button
+        // Size and position continue button
         float buttonWidth = GuessWho.WIDTH * 0.85f;
-        float buttonHeight = buttonWidth * (55f / 295f); // maintain aspect ratio
+        float buttonHeight = buttonWidth * (55f / 295f);
         float buttonX = (GuessWho.WIDTH - buttonWidth) / 2f;
-        float buttonY = GuessWho.HEIGHT * 0.23f;
+        float buttonY = GuessWho.HEIGHT * 0.28f;
 
+        // React to button press
         continueUpTexture   = new Texture(Gdx.files.internal("Buttons/Continue.png"));
         continueDownTexture = new Texture(Gdx.files.internal("ButtonsClicked/ContinueClicked.png"));
         Drawable continueUpDrawable   = new TextureRegionDrawable(new TextureRegion(continueUpTexture));
@@ -109,31 +101,43 @@ public class LoginState extends State {
         continueButton.setSize(buttonWidth, buttonHeight);
         continueButton.setPosition(buttonX, buttonY);
 
-        // 8) Add a listener to "Continue" button to switch states or read the username
+        // Handle continue button press with listener
         continueButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 String enteredName = usernameField.getText();
                 System.out.println("Username: " + enteredName);
-                // TODO: Send to database when ready
-                 gsm.set(new LaunchState(gsm));
+                // Check if an error label already exists and remove it
+                stage.getActors().removeValue(errorMessageLabel, true);
+
+                // Transition to next state
+                if ((enteredName != null && !enteredName.trim().isEmpty())) {
+                    gsm.set(new LaunchState(gsm));
+                } else {
+                    // Create an error message label
+                    Label.LabelStyle errorLabelStyle = new Label.LabelStyle();
+                    errorLabelStyle.font = font;
+                    errorLabelStyle.fontColor = Color.RED;
+
+                    // Set text and position
+                    errorMessageLabel = new Label("Please enter a valid username", errorLabelStyle);
+                    float errorX = (GuessWho.WIDTH - errorMessageLabel.getWidth()) / 2f;
+                    float errorY = buttonY - buttonHeight * 0.7f; // Position just below the button
+                    errorMessageLabel.setAlignment(Align.center);
+                    errorMessageLabel.setPosition(errorX, errorY);
+                    stage.addActor(errorMessageLabel);
+                }
             }
         });
 
-        // 9) Add actors to the stage
-//        stage.addActor(promptLabel);
+        // Add actors to the stage
         stage.addActor(usernameField);
         stage.addActor(continueButton);
     }
 
     @Override
     public void handleInput() {
-        // (Optional) If you want manual input checking, do it here.
-        // Typically, Scene2D handles input automatically for TextFields & Buttons.
-        if (Gdx.input.justTouched()) {
-            Vector3 touchPos = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
-            camera.unproject(touchPos);
-        }
+
     }
 
     @Override
@@ -144,21 +148,23 @@ public class LoginState extends State {
 
     @Override
     public void render(SpriteBatch sb) {
-        // 1) Draw the logo with your SpriteBatch
         sb.setProjectionMatrix(camera.combined);
         sb.begin();
+
         float logoSize = GuessWho.WIDTH * 0.75f;
         float logoX = (GuessWho.WIDTH - logoSize) / 2f;
-        float logoY = GuessWho.HEIGHT * 0.5f;
-        float titleWidth = GuessWho.WIDTH * 0.45f;
-        float titleHeight = titleWidth * (50f / 230f);
-        float titleX = (GuessWho.WIDTH - titleWidth) / 2f;
-        float titleY = GuessWho.HEIGHT * 0.47f;
+        float logoY = GuessWho.HEIGHT * 0.6f;
         sb.draw(logo, logoX, logoY, logoSize, logoSize);
+
+        float titleWidth = GuessWho.WIDTH * 0.60f;
+        float titleHeight = titleWidth * (50f / 270f);
+        float titleX = (GuessWho.WIDTH - titleWidth) / 2f;
+        float titleY = GuessWho.HEIGHT * 0.475f;
         sb.draw(title, titleX, titleY, titleWidth, titleHeight);
+
         sb.end();
 
-        // 2) Draw the stage (label, textfield, button)
+        // Draw the stage
         stage.draw();
     }
 

@@ -20,9 +20,8 @@ public class LaunchState extends State {
 
     private final Viewport viewport;
     private final Stage stage;
-
-    // Logo texture
     private final Texture logo;
+    private final Texture title;
 
     // Font used for the buttons (if you need text—here we use empty labels)
     private final BitmapFont font;
@@ -47,8 +46,9 @@ public class LaunchState extends State {
         camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
         camera.update();
 
-        // Load logo texture
+        // Load resources
         logo = new Texture("Logo/logo.png");
+        title = new Texture("SubTitles/ChooseGamemode.png");
 
         // Create Stage using the same viewport
         stage = new Stage(viewport);
@@ -62,8 +62,8 @@ public class LaunchState extends State {
         float buttonWidth = GuessWho.WIDTH * 0.85f;
         float buttonHeight = buttonWidth * (55f / 295f); // Maintain aspect ratio
         float buttonX = (GuessWho.WIDTH - buttonWidth) / 2f;
-        float multiY = GuessWho.HEIGHT * 0.35f;
-        float singleY = GuessWho.HEIGHT * 0.23f;
+        float multiY = GuessWho.HEIGHT * 0.38f;
+        float singleY = GuessWho.HEIGHT * 0.28f;
 
         // Set up Multiplayer button textures
         multiUpTexture = new Texture(Gdx.files.internal("Buttons/Multiplayer.png"));
@@ -141,8 +141,15 @@ public class LaunchState extends State {
         sb.begin();
         float logoSize = GuessWho.WIDTH * 0.75f;
         float logoX = (GuessWho.WIDTH - logoSize) / 2f;
-        float logoY = GuessWho.HEIGHT * 0.5f;
+        float logoY = GuessWho.HEIGHT * 0.6f;
         sb.draw(logo, logoX, logoY, logoSize, logoSize);
+
+        float titleWidth = GuessWho.WIDTH * 0.80f;
+        float titleHeight = titleWidth * (81f / 1115f);
+        float titleX = (GuessWho.WIDTH - titleWidth) / 2f;
+        float titleY = GuessWho.HEIGHT * 0.48f;
+        sb.draw(title, titleX, titleY, titleWidth, titleHeight);
+
         sb.end();
 
         // Then draw the stage (which contains the buttons).
