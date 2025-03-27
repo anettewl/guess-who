@@ -1,27 +1,26 @@
 package com.badlogic.guesswho.state;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.guesswho.controller.LeaderBoardController;
 import com.badlogic.guesswho.view.LeaderboardView;
-import com.badlogic.gdx.utils.viewport.Viewport;
-import com.badlogic.guesswho.GuessWho;
 
 public class LeaderboardState extends State{
     private final LeaderboardView view;
-
-    private final Viewport viewport;
+    private final LeaderBoardController controller;
 
     public LeaderboardState(GameStateManager gsm) {
         super(gsm);
 
         this.view = new LeaderboardView();
+        this.controller = new LeaderBoardController(gsm);
 
-        // Set up camera and viewport
-        camera.setToOrtho(false, GuessWho.WIDTH, GuessWho.HEIGHT);
-        viewport = new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT, camera);
-        viewport.apply();
-        camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
-        camera.update();
+        view.getHelpButtonView().setClickListener(() -> {
+            controller.onHelpPressed();
+        });
+
+        view.getHomeButtonView().setClickListener(() -> {
+            controller.onHomePressed();
+        });
     }
 
     @Override
@@ -36,7 +35,7 @@ public class LeaderboardState extends State{
 
     @Override
     public void render(SpriteBatch sb) {
-        view.render(sb, viewport);
+        view.render();
     }
 
     @Override
