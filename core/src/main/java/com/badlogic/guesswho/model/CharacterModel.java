@@ -26,14 +26,22 @@ public class CharacterModel {
         this.age = age;
     }
 
+    /**
+     * Set the name of the character
+     * @param name
+     */
     public void setName(String name){
         this.name = name;
     }
 
-    // Getters
+    /**
+     * Get the name, gender, hair, eyes, glasses, beard, mustache, shirtColor, skinColor, age
+     * @return name, gender, hair, eyes, glasses, beard, mustache, shirtColor, skinColor, age
+     */
     public String getName() {
         return name;
     }
+
 
     public String getGender() {
         return gender;
