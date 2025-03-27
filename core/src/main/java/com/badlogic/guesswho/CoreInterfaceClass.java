@@ -11,6 +11,10 @@ public class CoreInterfaceClass implements FirebaseInterface{
     public void FirebaseTest() {
 
     }
+
+    public void getRandomCharacter() {
+    }
+
 //
 //    @Override
 //    public void SetOnValueBasedListener() {
