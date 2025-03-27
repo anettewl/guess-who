@@ -70,6 +70,14 @@ public class HowToView {
     }
 
     /**
+     * Gets the home button view.
+     * @return The home button view
+     */
+    public HomeButtonView getHomeButtonView() {
+        return homeButtonView;
+    }
+
+    /**
      * Sets up the user interface (UI) for the game
      *
      */
@@ -166,13 +174,7 @@ public class HowToView {
 
     }
 
-    /**
-     * Gets the home button view.
-     * @return The home button view
-     */
-    public HomeButtonView getHomeButtonView() {
-        return homeButtonView;
-    }
+
 }
 
 

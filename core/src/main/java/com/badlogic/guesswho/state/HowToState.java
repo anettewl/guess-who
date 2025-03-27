@@ -17,9 +17,7 @@ public class HowToState extends State{
         this.controller = new HowToController(gsm);
 
 
-        /**
-         * Handles the "Home" button press and switches to the LoginState.
-         */
+        // Handles the "Home" button press and switches to the LoginState.
         howToView.getHomeButtonView().setClickListener(() -> {
             controller.onHomePressed();
         });
