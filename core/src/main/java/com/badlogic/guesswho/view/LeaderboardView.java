@@ -1,18 +1,19 @@
 package com.badlogic.guesswho.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.utils.FontUtils;
 
 public class LeaderboardView {
 
-    private final Texture helpCircle;
-
-    private final Texture homeButton;
+    private HelpButtonView helpButtonView;
 
     private final Texture title;
 
@@ -30,14 +31,17 @@ public class LeaderboardView {
     private String tableHeading = "Top game masters";
 
     private final Texture tableBackground;
+    private HomeButtonView homeButtonView;
+    private final Stage stage;
+    private final SpriteBatch sb;
 
     public LeaderboardView() {
-        helpCircle = new Texture("Buttons/HelpCircle.png");
-        homeButton = new Texture("Buttons/HomeButton.png");
         title = new Texture("Titles/LeaderboardTitle.png");
         subTitle = new Texture("SubTitles/WhoHasWonTheMostGames.png");
         podium = new Texture("GameFeatures/Leaderboard.png");
         tableBackground = new Texture("GameFeatures/TableBackground.png");
+        homeButtonView = new HomeButtonView(GuessWho.WIDTH - 945, GuessWho.HEIGHT - 85 - 20);
+        helpButtonView = new HelpButtonView();
 
         //font = new BitmapFont();
         font = FontUtils.createFont("fonts/Quicksand-Medium.ttf", 15, Color.BLACK);
@@ -45,20 +49,19 @@ public class LeaderboardView {
         font.setColor(0f, 0f, 0f, 1f);
 
         heading = FontUtils.createFont("fonts/Quicksand-Medium.ttf", 50, Color.BLACK);
+
+        sb = new SpriteBatch();
+        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
+        Gdx.input.setInputProcessor(stage);
+
     }
 
-    public void render(SpriteBatch sb, Viewport viewport) {
-        sb.setProjectionMatrix(viewport.getCamera().combined);
+    public void render() {
         sb.begin();
 
-        float buttonWidth = GuessWho.WIDTH * 0.1f;
-        float buttonHeight = buttonWidth;
-        float buttonX = GuessWho.WIDTH - 1050;
-        float buttonY = GuessWho.HEIGHT - buttonHeight - 20;
 
-        sb.draw(helpCircle, buttonX, buttonY, buttonWidth, buttonHeight);
-
-        sb.draw(homeButton, buttonX + 130, buttonY, buttonWidth * 0.8f, buttonHeight);
+        helpButtonView.render(sb);
+        homeButtonView.render(sb);
 
         float titleWidth = GuessWho.WIDTH * 0.70f;
         float titleHeight = titleWidth * (10f / 100f);
@@ -110,13 +113,19 @@ public class LeaderboardView {
     }
 
     public void dispose(){
-        helpCircle.dispose();
-        homeButton.dispose();
         title.dispose();
         subTitle.dispose();
         podium.dispose();
         font.dispose();
         tableBackground.dispose();
+    }
+
+    public HomeButtonView getHomeButtonView() {
+        return homeButtonView;
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
     }
 }
 

@@ -11,20 +11,18 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.utils.FontUtils;
-import com.badlogic.guesswho.utils.ViewUtils;
-
-
 
 public class HowToView {
 
     private final Texture title;
-    private final Texture homeButton;
     private final String howToText;
 
     private final Stage stage;
     private final SpriteBatch sb;
 
     private final boolean inGame;
+    private HomeButtonView homeButtonView;
+
 
 
     /**
@@ -32,8 +30,12 @@ public class HowToView {
      * @param inGame  True if the player is in a game, otherwise false
      */
     public HowToView(boolean inGame) {
+        sb = new SpriteBatch();
+        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
+        Gdx.input.setInputProcessor(stage);
+
         this.inGame = inGame;
-        homeButton = new Texture("Buttons/HomeButton.png");
+        homeButtonView = new HomeButtonView(20, GuessWho.HEIGHT - 76 - 20);
 
         if (inGame) {
             title = new Texture("Titles/HowToPlay.png");
@@ -43,13 +45,8 @@ public class HowToView {
             howToText = Gdx.files.internal("TextFiles/HowToCreateGame.txt").readString();
         }
 
-        sb = new SpriteBatch();
-        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
-        Gdx.input.setInputProcessor(stage);
-
         setupUI();
     }
-
 
     /**
      * Renders the title and home button.
@@ -58,8 +55,8 @@ public class HowToView {
         sb.begin();
 
         drawTitle();
-        ViewUtils.drawHomeButton(sb, homeButton);
 
+        homeButtonView.render(sb);
         sb.end();
 
         stage.act(Gdx.graphics.getDeltaTime());
@@ -68,7 +65,6 @@ public class HowToView {
 
     public void dispose() {
         title.dispose();
-        homeButton.dispose();
         stage.dispose();
         sb.dispose();
     }
@@ -168,6 +164,14 @@ public class HowToView {
             || line.equals("3. creating a game:")
             || line.equals("4. joining a game:");
 
+    }
+
+    /**
+     * Gets the home button view.
+     * @return The home button view
+     */
+    public HomeButtonView getHomeButtonView() {
+        return homeButtonView;
     }
 }
 
