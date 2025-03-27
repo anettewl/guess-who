@@ -5,7 +5,6 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 
 import com.badlogic.guesswho.FirebaseInterface;
-import com.badlogic.guesswho.model.CharacterModel;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -46,7 +45,7 @@ public class AndroidFB implements FirebaseInterface {
      * Get a random character from the database
      */
     public void getRandomCharacter() {
-        charactersRef.addListenerForSingleValueEvent(new ValueEventListener() { //
+        charactersRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 List<DataSnapshot> characterList = new ArrayList<>();
