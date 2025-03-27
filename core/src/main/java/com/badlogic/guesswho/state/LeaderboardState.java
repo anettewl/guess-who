@@ -14,10 +14,14 @@ public class LeaderboardState extends State{
         this.view = new LeaderboardView();
         this.controller = new LeaderBoardController(gsm);
 
+
+        // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(() -> {
             controller.onHelpPressed();
         });
 
+
+         // Handles the "Home" button press and switches to the LoginState.
         view.getHomeButtonView().setClickListener(() -> {
             controller.onHomePressed();
         });
