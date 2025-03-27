@@ -1,26 +1,27 @@
 package com.badlogic.guesswho.state;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.Viewport;
-import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.controller.HowToController;
 import com.badlogic.guesswho.view.HowToView;
 
 public class HowToState extends State{
 
     private final HowToView howToView;
-    private final Viewport viewport;
+
+    private final HowToController controller;
+
 
     public HowToState(GameStateManager gsm, boolean inGame) {
         super(gsm);
         this.howToView = new HowToView(inGame);
+        this.controller = new HowToController(gsm);
 
-        // Set up camera and viewport
-        camera.setToOrtho(false, GuessWho.WIDTH, GuessWho.HEIGHT);
-        viewport = new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT, camera);
-        viewport.apply();
-        camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
-        camera.update();
+
+        // Handles the "Home" button press and switches to the LoginState.
+        howToView.getHomeButtonView().setClickListener(() -> {
+            controller.onHomePressed();
+        });
+
     }
 
     @Override
