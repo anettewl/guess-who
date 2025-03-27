@@ -1,29 +1,32 @@
 package com.badlogic.guesswho.state;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.guesswho.controller.LeaderBoardController;
+import com.badlogic.guesswho.controller.HelpButtonController;
+import com.badlogic.guesswho.controller.HomeButtonController;
 import com.badlogic.guesswho.view.LeaderboardView;
 
 public class LeaderboardState extends State{
     private final LeaderboardView view;
-    private final LeaderBoardController controller;
+    private final HomeButtonController homeController;
+    private final HelpButtonController helpController;
 
     public LeaderboardState(GameStateManager gsm) {
         super(gsm);
 
         this.view = new LeaderboardView();
-        this.controller = new LeaderBoardController(gsm);
+        this.helpController = new HelpButtonController(gsm);
+        this.homeController = new HomeButtonController(gsm);
 
 
         // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(() -> {
-            controller.onHelpPressed();
+            helpController.onHelpPressed();
         });
 
 
          // Handles the "Home" button press and switches to the LoginState.
         view.getHomeButtonView().setClickListener(() -> {
-            controller.onHomePressed();
+            homeController.onHomePressed();
         });
     }
 
