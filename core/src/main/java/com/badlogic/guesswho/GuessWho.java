@@ -8,7 +8,6 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.guesswho.state.EndGameState;
 import com.badlogic.guesswho.state.GameStateManager;
 import com.badlogic.guesswho.state.HowToState;
-import com.badlogic.guesswho.state.LaunchState;
 import com.badlogic.guesswho.state.LoginState;
 import com.badlogic.guesswho.state.StartGameState;
 import com.badlogic.guesswho.state.PauseState;
