@@ -17,6 +17,11 @@ public class GameStateManager {
 
     public void pop(State state){
         states.pop();
+
+    }
+
+    public void pop(){
+        states.pop();
     }
 
     public void set(State state){

@@ -24,7 +24,6 @@ public class SingleplayerView {
         sendButton = new Texture("Buttons/Send.png");
         characterManager = new CharacterManager(false);
         shapeRenderer = new ShapeRenderer();
-
     }
 
     public void render(SpriteBatch sb, Viewport viewport) {
