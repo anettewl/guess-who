@@ -26,7 +26,7 @@ public class HomeButtonView {
         homeButton = new Texture("Buttons/HomeButton.png");
         float size = 115f;
         float buttonX = GuessWho.WIDTH - 945;
-        float buttonY = GuessWho.HEIGHT - size - 20;
+        float buttonY = GuessWho.HEIGHT - size - 25;
 
         bounds = new Rectangle(buttonX, buttonY, size, size);
     }
