@@ -2,6 +2,7 @@ package com.badlogic.guesswho.state;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.guesswho.controller.HomeButtonController;
+import com.badlogic.guesswho.controller.LeaderboardButtonController;
 import com.badlogic.guesswho.view.HowToView;
 
 public class HowToState extends State{
@@ -10,17 +11,26 @@ public class HowToState extends State{
 
     private final HomeButtonController controller;
 
+    private final LeaderboardButtonController leaderboardController;
+
 
     public HowToState(GameStateManager gsm, boolean inGame) {
         super(gsm);
         this.howToView = new HowToView(inGame);
         this.controller = new HomeButtonController(gsm);
+        this.leaderboardController = new LeaderboardButtonController(gsm);
 
 
         // Handles the "Home" button press and switches to the LoginState.
         howToView.getHomeButtonView().setClickListener(() -> {
             controller.onHomePressed();
         });
+
+        howToView.getLeaderboardButtonView().setClickListener(() -> {
+            leaderboardController.onLeaderboardPressed();
+        });
+
+
 
     }
 

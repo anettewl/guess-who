@@ -23,7 +23,7 @@ public class HomeButtonView {
      */
     public HomeButtonView(float x, float y) {
         homeButton = new Texture("Buttons/HomeButton.png");
-        float size = 80f;
+        float size = 115f;
 
         bounds = new Rectangle(x, y, size, size);
     }

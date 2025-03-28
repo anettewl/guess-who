@@ -1,7 +1,10 @@
 package com.badlogic.guesswho.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 
@@ -12,20 +15,36 @@ public class SingleplayerView {
     private final Texture placeholderQuestion;
     private final Texture title;
 
+    private final Stage stage;
+    private final SpriteBatch sb;
+
+    private HelpButtonView helpButtonView;
+
+    private PauseButtonView pauseButtonView;
+
 
     public SingleplayerView() {
+
+        sb = new SpriteBatch();
+        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
+        Gdx.input.setInputProcessor(stage);
 
         grid = new Texture("GameFeatures/GridView.png");
         title = new Texture("SubTitles/WhatIsYourQuestion_.png");
         placeholderQuestion = new Texture("GameFeatures/PlaceholderQuestion.png");
         sendButton = new Texture("Buttons/Send.png");
 
+        helpButtonView = new HelpButtonView();
+        pauseButtonView = new PauseButtonView(GuessWho.WIDTH - 150, GuessWho.HEIGHT - 150);
+
 
     }
 
-    public void render(SpriteBatch sb, Viewport viewport) {
-        sb.setProjectionMatrix(viewport.getCamera().combined);
+    public void render() {
         sb.begin();
+
+        helpButtonView.render(sb);
+        pauseButtonView.render(sb);
 
         float gridWidth = GuessWho.WIDTH * 0.85f;
         float gridHeight = GuessWho.HEIGHT * 0.50f;
@@ -65,5 +84,13 @@ public class SingleplayerView {
         placeholderQuestion.dispose();
         sendButton.dispose();
         title.dispose();
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
+    }
+
+    public PauseButtonView getPauseButtonView() {
+        return pauseButtonView;
     }
 }
