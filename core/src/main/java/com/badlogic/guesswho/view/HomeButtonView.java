@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.guesswho.GuessWho;
 
 public class HomeButtonView {
 
@@ -21,11 +22,13 @@ public class HomeButtonView {
      * @param x The X position of the button.
      * @param y The Y position of the button.
      */
-    public HomeButtonView(float x, float y) {
+    public HomeButtonView() {
         homeButton = new Texture("Buttons/HomeButton.png");
         float size = 80f;
+        float buttonX = GuessWho.WIDTH - 945;
+        float buttonY = GuessWho.HEIGHT - size - 20;
 
-        bounds = new Rectangle(x, y, size, size);
+        bounds = new Rectangle(buttonX, buttonY, size, size);
     }
 
     /**
