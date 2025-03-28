@@ -10,8 +10,8 @@ public class HelpButtonController {
     }
 
     // Handles the "Help" button press and switches to the LoginState.
-    public void onHelpPressed() {
-        gsm.set(new HowToState(gsm, false));
+    public void onHelpPressed() {;
+        gsm.push(new HowToState(gsm, false));
     }
 
 
