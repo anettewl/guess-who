@@ -36,7 +36,7 @@ public class GameModeState extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 //TODO: Switch to startGameState
-                gsm.set(new LoginState(gsm));
+                gsm.set(new StartGameState(gsm));
             }
         });
 
@@ -45,7 +45,7 @@ public class GameModeState extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 //TODO: Start single player game
-                gsm.set(new LoginState(gsm));
+                gsm.set(new SingleplayerState(gsm));
             }
         });
     }

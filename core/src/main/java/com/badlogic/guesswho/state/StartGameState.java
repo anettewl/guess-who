@@ -34,8 +34,7 @@ public class StartGameState extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 // Handle "Create" button logic here.
-                // Example: gsm.set(new CreateGameState(gsm));
-                System.out.println("Create");
+                gsm.set(new CreateGameState(gsm));
             }
         });
 
@@ -44,7 +43,7 @@ public class StartGameState extends State {
             public void changed(ChangeEvent event, Actor actor) {
                 // Handle "Join" button logic here.
                 // Example: gsm.set(new JoinGameState(gsm));
-                System.out.println("Join");
+                gsm.set(new JoinGameState(gsm));
             }
         });
     }
