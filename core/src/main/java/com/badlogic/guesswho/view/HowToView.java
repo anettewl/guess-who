@@ -28,6 +28,7 @@ public class HowToView {
 
 
 
+
     /**
      * Constructor for the HowToView class.
      * @param inGame  True if the player is in a game, otherwise false
