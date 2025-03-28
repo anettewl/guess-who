@@ -12,7 +12,7 @@ public class HomeButtonController {
 
    // Handles the "Home" button press and switches to the LoginState.
    public void onHomePressed() {
-       gsm.set(new LoginState(gsm));
+       gsm.push(new LoginState(gsm));
    }
 
 
