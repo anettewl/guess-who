@@ -12,7 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 
-public class LaunchView {
+public class GameModeView {
 
     private final Stage stage;
     private final Texture logo;
@@ -31,7 +31,7 @@ public class LaunchView {
     private final Texture singleDownTexture;
     private final TextButton singleButton;
 
-    public LaunchView(Viewport viewport) {
+    public GameModeView(Viewport viewport) {
         // Create Stage using the given viewport
         stage = new Stage(viewport);
 
