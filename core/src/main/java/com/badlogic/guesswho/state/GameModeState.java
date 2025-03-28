@@ -8,14 +8,14 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
-import com.badlogic.guesswho.view.LaunchView;
+import com.badlogic.guesswho.view.GameModeView;
 
-public class LaunchState extends State {
+public class GameModeState extends State {
 
     private final Viewport viewport;
-    private final LaunchView view;
+    private final GameModeView view;
 
-    public LaunchState(GameStateManager gsm) {
+    public GameModeState(GameStateManager gsm) {
         super(gsm);
 
         // Set up camera + viewport
@@ -26,7 +26,7 @@ public class LaunchState extends State {
         camera.update();
 
         // Create the View
-        view = new LaunchView(viewport);
+        view = new GameModeView(viewport);
 
         // Let the stage handle input events
         Gdx.input.setInputProcessor(view.getStage());

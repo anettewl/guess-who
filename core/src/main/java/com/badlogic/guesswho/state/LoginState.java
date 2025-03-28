@@ -40,7 +40,7 @@ public class LoginState extends State {
 
                 if (enteredName != null && !enteredName.trim().isEmpty()) {
                     // If username is valid, go to next state:
-                    gsm.set(new LaunchState(gsm));
+                    gsm.set(new GameModeState(gsm));
                 } else {
                     // Otherwise show error
                     view.showErrorMessage("Please enter a valid username");
