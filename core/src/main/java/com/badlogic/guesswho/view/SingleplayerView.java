@@ -2,8 +2,10 @@ package com.badlogic.guesswho.view;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.model.CharacterManager;
 
 public class SingleplayerView {
 
@@ -11,26 +13,27 @@ public class SingleplayerView {
     private final Texture sendButton;
     private final Texture placeholderQuestion;
     private final Texture title;
+    private final CharacterManager characterManager;
+    private final ShapeRenderer shapeRenderer;
 
 
     public SingleplayerView() {
-
         grid = new Texture("GameFeatures/GridView.png");
         title = new Texture("SubTitles/WhatIsYourQuestion_.png");
         placeholderQuestion = new Texture("GameFeatures/PlaceholderQuestion.png");
         sendButton = new Texture("Buttons/Send.png");
-
-
+        characterManager = new CharacterManager(false);
+        shapeRenderer = new ShapeRenderer();
     }
 
     public void render(SpriteBatch sb, Viewport viewport) {
         sb.setProjectionMatrix(viewport.getCamera().combined);
         sb.begin();
 
-        float gridWidth = GuessWho.WIDTH * 0.85f;
-        float gridHeight = GuessWho.HEIGHT * 0.50f;
+        float gridWidth = GuessWho.WIDTH * 0.90f;
+        float gridHeight = GuessWho.HEIGHT * 0.45f;
         float gridX = (GuessWho.WIDTH - gridWidth) / 2f;
-        float gridY = GuessWho.HEIGHT * 0.42f;
+        float gridY = GuessWho.HEIGHT * 0.46f;
 
         sb.draw(grid, gridX, gridY, gridWidth, gridHeight);
 
@@ -58,6 +61,8 @@ public class SingleplayerView {
         sb.draw(sendButton, buttonX, sendButtonY, buttonWidth, buttonHeight);
 
         sb.end();
+
+        characterManager.render(sb, shapeRenderer);
     }
 
     public void dispose() {
@@ -65,5 +70,7 @@ public class SingleplayerView {
         placeholderQuestion.dispose();
         sendButton.dispose();
         title.dispose();
+        characterManager.dispose();
+        shapeRenderer.dispose();
     }
 }

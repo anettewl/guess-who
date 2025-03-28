@@ -1,19 +1,18 @@
 package com.badlogic.guesswho.state;
 
-import com.badlogic.guesswho.view.MultiPlayerStateView.Role;
+import com.badlogic.guesswho.view.MultiPlayerView.Role;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
-import com.badlogic.guesswho.view.MultiPlayerStateView;
-import com.badlogic.guesswho.view.SingleplayerView;
+import com.badlogic.guesswho.view.MultiPlayerView;
 
 public class MultiPlayerState extends State {
 
     private final Viewport viewport;
 
-    private final MultiPlayerStateView view;
+    private final MultiPlayerView view;
 
     private final Role playerRole;
 
@@ -21,7 +20,7 @@ public class MultiPlayerState extends State {
     public MultiPlayerState(GameStateManager gsm, Role role) {
         super(gsm);
         this.playerRole = role;
-        this.view = new MultiPlayerStateView(playerRole);
+        this.view = new MultiPlayerView(playerRole);
 
 
         // Set up camera and viewport

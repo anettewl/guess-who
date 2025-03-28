@@ -2,11 +2,13 @@ package com.badlogic.guesswho.view;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.model.CharacterManager;
 
 
-public class MultiPlayerStateView {
+public class MultiPlayerView {
 
     private final Texture sendButton;
 
@@ -17,6 +19,8 @@ public class MultiPlayerStateView {
     private final Texture title;
     private final Texture yesButton;
     private final Texture typeField;
+    private final CharacterManager characterManager;
+    private final ShapeRenderer shapeRenderer;
 
     private Role role;
 
@@ -25,7 +29,7 @@ public class MultiPlayerStateView {
         RECEIVER
     }
 
-    public MultiPlayerStateView(Role role) {
+    public MultiPlayerView(Role role) {
         this.role = role;
 
         grid = new Texture("GameFeatures/GridView.png");
@@ -34,15 +38,16 @@ public class MultiPlayerStateView {
         noButton = new Texture("Buttons/NoButton.png");
         yesButton = new Texture("Buttons/YesButton.png");
         typeField = new Texture("GameFeatures/TypeField.png");
-
+        characterManager = new CharacterManager(true);
+        shapeRenderer = new ShapeRenderer();
     }
 
     public void render(SpriteBatch sb, Viewport viewport) {
         sb.setProjectionMatrix(viewport.getCamera().combined);
         sb.begin();
 
-        float gridWidth = GuessWho.WIDTH * 0.85f;
-        float gridHeight = GuessWho.HEIGHT * 0.50f;
+        float gridWidth = GuessWho.WIDTH * 0.90f;
+        float gridHeight = GuessWho.HEIGHT * 0.45f;
         float gridX = (GuessWho.WIDTH - gridWidth) / 2f;
         float gridY = GuessWho.HEIGHT * 0.30f;
 
@@ -91,6 +96,8 @@ public class MultiPlayerStateView {
         }
 
         sb.end();
+
+        characterManager.render(sb, shapeRenderer);
     }
 
 
@@ -103,5 +110,7 @@ public class MultiPlayerStateView {
         yesButton.dispose();
         noButton.dispose();
         typeField.dispose();
+        characterManager.dispose();
+        shapeRenderer.dispose();
     }
 }
