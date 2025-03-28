@@ -44,7 +44,7 @@ public class LaunchState extends State {
         view.getSingleButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                //TODO: Start multiplayer game
+                //TODO: Start single player game
                 gsm.set(new LoginState(gsm));
             }
         });
