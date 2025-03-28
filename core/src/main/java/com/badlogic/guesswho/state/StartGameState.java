@@ -18,10 +18,10 @@ public class StartGameState extends State {
 
     public StartGameState(GameStateManager gsm) {
         super(gsm);
+
         // Set up camera and viewport
         camera.setToOrtho(false, GuessWho.WIDTH, GuessWho.HEIGHT);
         viewport = new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT, camera);
-        viewport.apply();
         camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
         camera.update();
 
@@ -69,6 +69,7 @@ public class StartGameState extends State {
 
     @Override
     public void render(SpriteBatch sb) {
+        // Delegate all rendering to the view
         view.render(sb, viewport);
     }
 

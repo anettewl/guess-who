@@ -1,4 +1,5 @@
 package com.badlogic.guesswho.view;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -29,6 +30,7 @@ public class StartGameView {
         // Create Stage using the same viewport
         stage = new Stage(viewport);
 
+        // Load resources
         logo = new Texture("Logo/logo.png");
         title = new Texture("SubTitles/AlreadyCreatedAGamePin.png");
 
