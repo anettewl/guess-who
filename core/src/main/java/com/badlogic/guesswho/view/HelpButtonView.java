@@ -32,7 +32,7 @@ public class HelpButtonView {
      * Sets the click listener for the help button.
      * @param listener This listener will be triggered when the user taps inside the button's bounds.
      */
-    public void setClickListener(HelpButtonView.ClickListener listener) {
+    public void setClickListener(ClickListener listener) {
         this.listener = listener;
     }
 
