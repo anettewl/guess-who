@@ -22,6 +22,7 @@ public class HowToView {
 
     private final boolean inGame;
     private HomeButtonView homeButtonView;
+    private BackButtonView backButtonView;
 
 
 
@@ -35,7 +36,8 @@ public class HowToView {
         Gdx.input.setInputProcessor(stage);
 
         this.inGame = inGame;
-        homeButtonView = new HomeButtonView(20, GuessWho.HEIGHT - 76 - 20);
+        homeButtonView = new HomeButtonView();
+        backButtonView = new BackButtonView();
 
         if (inGame) {
             title = new Texture("Titles/HowToPlay.png");
@@ -57,6 +59,8 @@ public class HowToView {
         drawTitle();
 
         homeButtonView.render(sb);
+        backButtonView.render(sb);
+
         sb.end();
 
         stage.act(Gdx.graphics.getDeltaTime());
@@ -75,6 +79,14 @@ public class HowToView {
      */
     public HomeButtonView getHomeButtonView() {
         return homeButtonView;
+    }
+
+    /**
+     *  Gets the back button view.
+     * @return The back button view
+     */
+    public BackButtonView getBackButtonView() {
+        return backButtonView;
     }
 
     /**

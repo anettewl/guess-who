@@ -40,7 +40,7 @@ public class LeaderboardView {
         subTitle = new Texture("SubTitles/WhoHasWonTheMostGames.png");
         podium = new Texture("GameFeatures/Leaderboard.png");
         tableBackground = new Texture("GameFeatures/TableBackground.png");
-        homeButtonView = new HomeButtonView(GuessWho.WIDTH - 945, GuessWho.HEIGHT - 85 - 20);
+        homeButtonView = new HomeButtonView();
         helpButtonView = new HelpButtonView();
 
         //font = new BitmapFont();
