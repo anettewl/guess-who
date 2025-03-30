@@ -56,7 +56,7 @@ public class GameModeState extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 //TODO: Start single player game
-                gsm.set(new SingleplayerState(gsm));
+//                gsm.set(new SingleplayerState(gsm));
             }
         });
     }

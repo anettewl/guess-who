@@ -1,5 +1,10 @@
 package com.badlogic.guesswho;
 
+import com.badlogic.guesswho.model.QuestionsModel;
+
+import java.util.List;
+import java.util.function.Consumer;
+
 public interface FirebaseInterface {
     public void SomeFunction();
     public void FirebaseTest();
@@ -9,5 +14,5 @@ public interface FirebaseInterface {
 
 
     void getRandomCharacter();
-    void getQuestions();
+    void getQuestions(Consumer<List<QuestionsModel>> callback);
 }
