@@ -1,7 +1,10 @@
 package com.badlogic.guesswho.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 
@@ -10,9 +13,23 @@ public class EndGameView {
     private final Texture newGame;
     private final Texture subTitle;
     private final Texture title;
+
+    private final Stage stage;
+    private final SpriteBatch sb;
     private final boolean isWinner;
 
+    private LeaderboardButtonView leaderboardButtonView;
+
+    private HelpButtonView helpButtonView;
+
     public EndGameView(boolean isWinner) {
+        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+        this.helpButtonView = new HelpButtonView();
+
+        sb = new SpriteBatch();
+        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
+        Gdx.input.setInputProcessor(stage);
+
         this.isWinner = isWinner;
 
         backToMenu = new Texture("Buttons/BackToMenu.png");
@@ -26,9 +43,12 @@ public class EndGameView {
         }
     }
 
-    public void render(SpriteBatch sb, Viewport viewport) {
-        sb.setProjectionMatrix(viewport.getCamera().combined);
+    public void render() {
         sb.begin();
+
+        leaderboardButtonView.render(sb);
+        helpButtonView.render(sb);
+
 
         float buttonWidth = GuessWho.WIDTH * 0.85f;
         float buttonHeight = buttonWidth * (55f / 290f);
@@ -63,4 +83,13 @@ public class EndGameView {
         subTitle.dispose();
         title.dispose();
     }
+
+    public LeaderboardButtonView getLeaderboardButtonView() {
+        return leaderboardButtonView;
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
+    }
+
 }

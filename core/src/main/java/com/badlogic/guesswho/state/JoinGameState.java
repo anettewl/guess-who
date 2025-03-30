@@ -7,24 +7,37 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.controller.HelpButtonController;
+import com.badlogic.guesswho.controller.LeaderboardButtonController;
 import com.badlogic.guesswho.view.JoinGameView;
+import com.badlogic.guesswho.view.LoginView;
 
 public class JoinGameState extends State {
 
-    private final Viewport viewport;
+
     private final JoinGameView view;
+
+    private final LeaderboardButtonController leaderboardButtonController;
+
+    private final HelpButtonController helpButtonController;
 
     public JoinGameState(GameStateManager gsm) {
         super(gsm);
+        this.leaderboardButtonController = new LeaderboardButtonController(gsm);
+        this.helpButtonController = new HelpButtonController(gsm);
+        this.view = new JoinGameView();
 
-        // Set up camera & viewport
-        camera.setToOrtho(false, GuessWho.WIDTH, GuessWho.HEIGHT);
-        viewport = new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT, camera);
-        camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
-        camera.update();
 
-        // Create the view
-        view = new JoinGameView(viewport);
+        // Handles the "Help" button press and switches to the LoginState.
+        view.getHelpButtonView().setClickListener(() -> {
+            helpButtonController.onHelpPressed();
+        });
+
+        // Handles the "Leaderboard" button press and switches to the LeaderboardState.
+        view.getLeaderboardButtonView().setClickListener(() -> {
+            leaderboardButtonController.onLeaderboardPressed();
+        });
+
 
         // Set input processor to the stage from the view
         Gdx.input.setInputProcessor(view.getStage());
@@ -64,14 +77,10 @@ public class JoinGameState extends State {
 
     @Override
     public void render(SpriteBatch sb) {
-        view.render(sb, viewport);
+        view.render();
     }
 
-    public void resize(int width, int height) {
-        viewport.update(width, height);
-        camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
-        camera.update();
-    }
+
 
     @Override
     public void dispose() {
