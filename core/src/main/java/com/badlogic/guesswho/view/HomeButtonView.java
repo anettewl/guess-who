@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.guesswho.GuessWho;
-import com.badlogic.guesswho.GuessWho;
 
 public class HomeButtonView {
 
@@ -25,7 +24,7 @@ public class HomeButtonView {
      */
     public HomeButtonView() {
         homeButton = new Texture("Buttons/HomeButton.png");
-        float size = 115f;
+        float size = 80f;
         float buttonX = GuessWho.WIDTH - 945;
         float buttonY = GuessWho.HEIGHT - size - 25;
 

@@ -15,6 +15,8 @@ public class DesktopFB implements FirebaseInterface {
     }
     public void getRandomCharacter() {
     }
+    public void getQuestions() {
+    }
 
 //    @Override
 //    public void SetOnValueBasedListener() {

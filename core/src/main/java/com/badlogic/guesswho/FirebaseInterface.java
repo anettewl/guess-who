@@ -9,4 +9,5 @@ public interface FirebaseInterface {
 
 
     void getRandomCharacter();
+    void getQuestions();
 }

@@ -25,7 +25,6 @@ public class StartGameState extends State {
         camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
         camera.update();
 
-
         // Create our View (which sets up the stage, buttons, textures, etc.)
         view = new StartGameView(viewport);
 

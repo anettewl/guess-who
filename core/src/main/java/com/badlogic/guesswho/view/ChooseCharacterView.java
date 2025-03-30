@@ -29,7 +29,7 @@ public class ChooseCharacterView {
         title = new Texture("SubTitles/ChooseCharacterTitle.png");
         subTitle = new Texture("SubTitles/ScrollDown.png");
         chooseButtonBlurry = new Texture("Buttons/ChooseBlurry.png");
-        homeButtonView = new HomeButtonView(GuessWho.WIDTH - 900, GuessWho.HEIGHT - 140);
+        homeButtonView = new HomeButtonView();
         helpButtonView = new HelpButtonView();
 
 
