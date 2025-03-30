@@ -7,26 +7,37 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.controller.HelpButtonController;
+import com.badlogic.guesswho.controller.LeaderboardButtonController;
+import com.badlogic.guesswho.view.LoginView;
 import com.badlogic.guesswho.view.StartGameView;
 
 
 public class StartGameState extends State {
 
-    private final Viewport viewport;
     private final StartGameView view;
+
+    private final LeaderboardButtonController leaderboardButtonController;
+
+    private final HelpButtonController helpButtonController;
 
 
     public StartGameState(GameStateManager gsm) {
         super(gsm);
+        this.leaderboardButtonController = new LeaderboardButtonController(gsm);
+        this.helpButtonController = new HelpButtonController(gsm);
+        this.view = new StartGameView();
 
-        // Set up camera and viewport
-        camera.setToOrtho(false, GuessWho.WIDTH, GuessWho.HEIGHT);
-        viewport = new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT, camera);
-        camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
-        camera.update();
+        // Handles the "Help" button press and switches to the LoginState.
+        view.getHelpButtonView().setClickListener(() -> {
+            helpButtonController.onHelpPressed();
+        });
 
-        // Create our View (which sets up the stage, buttons, textures, etc.)
-        view = new StartGameView(viewport);
+        // Handles the "Leaderboard" button press and switches to the LeaderboardState.
+        view.getLeaderboardButtonView().setClickListener(() -> {
+            leaderboardButtonController.onLeaderboardPressed();
+        });
+
 
         // Let the stage handle input events
         Gdx.input.setInputProcessor(view.getStage());
@@ -68,7 +79,7 @@ public class StartGameState extends State {
     @Override
     public void render(SpriteBatch sb) {
         // Delegate all rendering to the view
-        view.render(sb, viewport);
+        view.render();
     }
 
     @Override

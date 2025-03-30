@@ -26,7 +26,7 @@ public class PauseButtonView {
      */
     public PauseButtonView(float x, float y) {
         pauseButton = new Texture("Buttons/Pause.png");
-        float size = 130f;
+        float size = 95f;
 
         bounds = new Rectangle(x, y, size, size);
     }

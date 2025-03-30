@@ -20,7 +20,7 @@ public class HelpButtonView {
 
     public HelpButtonView() {
         helpCircle = new Texture("Buttons/HelpCircle.png");
-        float size = 130f; // Standard size
+        float size = 95f; // Standard size
         float buttonX = GuessWho.WIDTH - 1050;
         float buttonY = GuessWho.HEIGHT - size - 20;
 

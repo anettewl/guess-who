@@ -4,6 +4,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.model.CharacterManager;
@@ -39,7 +41,7 @@ public class SingleplayerView {
         characterManager = new CharacterManager(false);
         shapeRenderer = new ShapeRenderer();
         helpButtonView = new HelpButtonView();
-        pauseButtonView = new PauseButtonView(GuessWho.WIDTH - 150, GuessWho.HEIGHT - 150);
+        pauseButtonView = new PauseButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
 
 
     }
@@ -96,7 +98,7 @@ public class SingleplayerView {
         shapeRenderer.dispose();
     }
 
-    
+
 
     public HelpButtonView getHelpButtonView() {
         return helpButtonView;

@@ -20,8 +20,11 @@ public class EndGameView {
 
     private LeaderboardButtonView leaderboardButtonView;
 
+    private HelpButtonView helpButtonView;
+
     public EndGameView(boolean isWinner) {
-        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 150, GuessWho.HEIGHT - 150);
+        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+        this.helpButtonView = new HelpButtonView();
 
         sb = new SpriteBatch();
         stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
@@ -44,6 +47,8 @@ public class EndGameView {
         sb.begin();
 
         leaderboardButtonView.render(sb);
+        helpButtonView.render(sb);
+
 
         float buttonWidth = GuessWho.WIDTH * 0.85f;
         float buttonHeight = buttonWidth * (55f / 290f);
@@ -81,6 +86,10 @@ public class EndGameView {
 
     public LeaderboardButtonView getLeaderboardButtonView() {
         return leaderboardButtonView;
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
     }
 
 }

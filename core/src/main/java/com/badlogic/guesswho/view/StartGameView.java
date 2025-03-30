@@ -9,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 
@@ -25,10 +26,20 @@ public class StartGameView {
     private final BitmapFont font;
     private final TextButton createButton;
     private final TextButton joinButton;
+    private LeaderboardButtonView leaderboardButtonView;
 
-    public StartGameView(Viewport viewport) {
-        // Create Stage using the same viewport
-        stage = new Stage(viewport);
+    private HelpButtonView helpButtonView;
+
+    private final SpriteBatch sb;
+
+    public StartGameView() {
+
+        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+        this.helpButtonView = new HelpButtonView();
+
+        sb = new SpriteBatch();
+        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
+        Gdx.input.setInputProcessor(stage);
 
         // Load resources
         logo = new Texture("Logo/logo.png");
@@ -79,12 +90,12 @@ public class StartGameView {
     /**
      * This is your “draw” or “render” function for just the visual portion.
      */
-    public void render(SpriteBatch sb, Viewport viewport) {
-        // Update the viewport's camera in case of resizing or movement
-        viewport.apply();
-        sb.setProjectionMatrix(viewport.getCamera().combined);
-
+    public void render() {
         sb.begin();
+
+        leaderboardButtonView.render(sb);
+        helpButtonView.render(sb);
+
         // Draw the logo
         float logoSize = GuessWho.WIDTH * 0.75f;
         float logoX = (GuessWho.WIDTH - logoSize) / 2f;
@@ -123,6 +134,14 @@ public class StartGameView {
         joinDownTexture.dispose();
         font.dispose();
         stage.dispose();
+    }
+
+    public LeaderboardButtonView getLeaderboardButtonView() {
+        return leaderboardButtonView;
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
     }
 
     public Stage getStage() {

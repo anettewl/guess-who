@@ -36,7 +36,7 @@ public class HowToView {
     public HowToView(boolean inGame) {
         sb = new SpriteBatch();
         stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
-        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 150, GuessWho.HEIGHT - 150);
+        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 135, GuessWho.HEIGHT - 125);
         Gdx.input.setInputProcessor(stage);
 
         this.inGame = inGame;

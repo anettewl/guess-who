@@ -5,16 +5,20 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.guesswho.state.ChooseCharacterState;
 import com.badlogic.guesswho.state.CreateGameState;
 import com.badlogic.guesswho.state.EndGameState;
+import com.badlogic.guesswho.state.GameModeState;
 import com.badlogic.guesswho.state.GameStateManager;
 import com.badlogic.guesswho.state.HowToState;
 import com.badlogic.guesswho.state.JoinGameState;
 import com.badlogic.guesswho.state.LoginState;
+import com.badlogic.guesswho.state.MultiPlayerState;
 import com.badlogic.guesswho.state.StartGameState;
 import com.badlogic.guesswho.state.PauseState;
 import com.badlogic.guesswho.state.SingleplayerState;
 import com.badlogic.guesswho.view.HowToView;
+import com.badlogic.guesswho.view.MultiPlayerView;
 import com.badlogic.guesswho.view.PauseStateView;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
@@ -27,6 +31,8 @@ public class GuessWho extends ApplicationAdapter {
     private GameStateManager gsm;
     private SpriteBatch batch;
 
+
+
     FirebaseInterface FBI;
 
     public GuessWho(FirebaseInterface FBI){
@@ -37,7 +43,7 @@ public class GuessWho extends ApplicationAdapter {
     public void create() {
         batch = new SpriteBatch();
         gsm = new GameStateManager();
-        gsm.push(new LoginState(gsm));
+        gsm.push(new ChooseCharacterState(gsm));
 //         FBI.SomeFunction();
 //         FBI.FirebaseTest();
     }

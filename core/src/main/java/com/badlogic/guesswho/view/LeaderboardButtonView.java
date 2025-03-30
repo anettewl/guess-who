@@ -25,7 +25,7 @@ public class LeaderboardButtonView {
      */
     public LeaderboardButtonView(float x, float y) {
         leaderboardButton = new Texture("Buttons/LeaderboardButton.png");
-        float size = 130f;
+        float size = 105f;
 
         bounds = new Rectangle(x, y, size, size);
     }
