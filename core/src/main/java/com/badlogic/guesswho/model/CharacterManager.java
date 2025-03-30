@@ -37,28 +37,20 @@ public class CharacterManager {
 
     public void loadCharacters() {
         allCharacters.add(new Character("Andre", "Characters/Andre.png"));
-        allCharacters.add(new Character("Annalise", "Characters/Annalise.png"));
-        allCharacters.add(new Character("Arthur", "Characters/Arthur.png"));
-        allCharacters.add(new Character("Bill", "Characters/Bill.png"));
         allCharacters.add(new Character("Chloe", "Characters/Chloe.png"));
         allCharacters.add(new Character("Dante", "Characters/Dante.png"));
         allCharacters.add(new Character("Dwight", "Characters/Dwight.png"));
-        allCharacters.add(new Character("Elisabeth", "Characters/Elisabeth.png"));
         allCharacters.add(new Character("Iris", "Characters/Iris.png"));
-        allCharacters.add(new Character("Jake", "Characters/Jake.png"));
         allCharacters.add(new Character("James", "Characters/James.png"));
         allCharacters.add(new Character("Kim", "Characters/Kim.png"));
         allCharacters.add(new Character("Kris", "Characters/Kris.png"));
-        allCharacters.add(new Character("Liliana", "Characters/Liliana.png"));
         allCharacters.add(new Character("Mark", "Characters/Mark.png"));
-        allCharacters.add(new Character("Miranda", "Characters/Miranda.png"));
         allCharacters.add(new Character("Nick", "Characters/Nick.png"));
         allCharacters.add(new Character("Nora", "Characters/Nora.png"));
         allCharacters.add(new Character("Philip", "Characters/Philip.png"));
         allCharacters.add(new Character("Samar", "Characters/Samar.png"));
         allCharacters.add(new Character("Sara", "Characters/Sara.png"));
         allCharacters.add(new Character("Stacy", "Characters/Stacy.png"));
-        allCharacters.add(new Character("Tony", "Characters/Tony.png"));
         allCharacters.add(new Character("Victoria", "Characters/Victoria.png"));
     }
 
