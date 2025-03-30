@@ -12,12 +12,15 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.utils.FontUtils;
 
 public class CreateGameView {
     private final Stage stage;
+
+    private final SpriteBatch sb;
     private final Texture logo;
     private final Texture title;
 
@@ -43,9 +46,17 @@ public class CreateGameView {
     // Optional error Label
     private Label errorMessageLabel;
 
-    public CreateGameView(Viewport viewport) {
-        // Create Stage
-        stage = new Stage(viewport);
+    private LeaderboardButtonView leaderboardButtonView;
+
+    private HelpButtonView helpButtonView;
+
+    public CreateGameView() {
+        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+        this.helpButtonView = new HelpButtonView();
+
+        sb = new SpriteBatch();
+        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
+        Gdx.input.setInputProcessor(stage);
 
         // Load resources
         logo  = new Texture("Logo/logo.png");
@@ -124,12 +135,12 @@ public class CreateGameView {
         gameCodeLabel.setText(code);
     }
 
-    public void render(SpriteBatch sb, Viewport viewport) {
-        viewport.apply();
-        sb.setProjectionMatrix(viewport.getCamera().combined);
-
+    public void render() {
         // Draw logo/title
         sb.begin();
+        leaderboardButtonView.render(sb);
+        helpButtonView.render(sb);
+
         float logoSize = GuessWho.WIDTH * 0.75f;
         float logoX = (GuessWho.WIDTH - logoSize) / 2f;
         float logoY = GuessWho.HEIGHT * 0.6f;
@@ -172,5 +183,14 @@ public class CreateGameView {
         checkboxOnTexture.dispose();
         font.dispose();
         stage.dispose();
+    }
+
+
+    public LeaderboardButtonView getLeaderboardButtonView() {
+        return leaderboardButtonView;
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
     }
 }

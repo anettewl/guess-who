@@ -1,5 +1,7 @@
 package com.badlogic.guesswho.state;
 
+import com.badlogic.guesswho.controller.HelpButtonController;
+import com.badlogic.guesswho.controller.PauseButtonController;
 import com.badlogic.guesswho.view.MultiPlayerView.Role;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -7,28 +9,36 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.view.MultiPlayerView;
+import com.badlogic.guesswho.view.SingleplayerView;
 
 public class MultiPlayerState extends State {
-
-    private final Viewport viewport;
 
     private final MultiPlayerView view;
 
     private final Role playerRole;
+
+    private final HelpButtonController helpController;
+
+    private final PauseButtonController pauseButtonController;
 
 
     public MultiPlayerState(GameStateManager gsm, Role role) {
         super(gsm);
         this.playerRole = role;
         this.view = new MultiPlayerView(playerRole);
+        this.helpController = new HelpButtonController(gsm);
+        this.pauseButtonController = new PauseButtonController(gsm);
+
+        // Handles the "Help" button press and switches to the LoginState.
+        view.getHelpButtonView().setClickListener(() -> {
+            helpController.onHelpPressed();
+        });
 
 
-        // Set up camera and viewport
-        camera.setToOrtho(false, GuessWho.WIDTH, GuessWho.HEIGHT);
-        viewport = new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT, camera);
-        viewport.apply();
-        camera.position.set(GuessWho.WIDTH / 2f, GuessWho.HEIGHT / 2f, 0);
-        camera.update();
+        // Handles the "Pause" button press and switches to the LoginState.
+        view.getPauseButtonView().setClickListener(() -> {
+            pauseButtonController.onPausePressed();
+        });
     }
 
     @Override
@@ -43,7 +53,7 @@ public class MultiPlayerState extends State {
 
     @Override
     public void render(SpriteBatch sb) {
-        view.render(sb, viewport);
+        view.render();
     }
 
     @Override

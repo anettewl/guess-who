@@ -9,12 +9,14 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 
 public class GameModeView {
 
     private final Stage stage;
+    private final SpriteBatch sb;
     private final Texture logo;
     private final Texture title;
 
@@ -31,9 +33,18 @@ public class GameModeView {
     private final Texture singleDownTexture;
     private final TextButton singleButton;
 
-    public GameModeView(Viewport viewport) {
-        // Create Stage using the given viewport
-        stage = new Stage(viewport);
+    private LeaderboardButtonView leaderboardButtonView;
+
+    private HelpButtonView helpButtonView;
+
+    public GameModeView() {
+        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+        this.helpButtonView = new HelpButtonView();
+
+        sb = new SpriteBatch();
+        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
+        Gdx.input.setInputProcessor(stage);
+
 
         // Load resources
         logo = new Texture("Logo/logo.png");
@@ -88,13 +99,13 @@ public class GameModeView {
     /**
      * Render just the visual part (logo, title, stage).
      */
-    public void render(SpriteBatch sb, Viewport viewport) {
-        // Make sure the viewport is applied (handles camera projection)
-        viewport.apply();
-        sb.setProjectionMatrix(viewport.getCamera().combined);
+    public void render() {
 
         // Draw logo/title with SpriteBatch
         sb.begin();
+        leaderboardButtonView.render(sb);
+        helpButtonView.render(sb);
+
         float logoSize = GuessWho.WIDTH * 0.75f;
         float logoX = (GuessWho.WIDTH - logoSize) / 2f;
         float logoY = GuessWho.HEIGHT * 0.6f;
@@ -143,5 +154,13 @@ public class GameModeView {
 
     public TextButton getSingleButton() {
         return singleButton;
+    }
+
+    public LeaderboardButtonView getLeaderboardButtonView() {
+        return leaderboardButtonView;
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
     }
 }

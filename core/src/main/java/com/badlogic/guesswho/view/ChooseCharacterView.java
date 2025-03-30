@@ -15,6 +15,9 @@ public class ChooseCharacterView {
 
     private final Stage stage;
     private final SpriteBatch sb;
+    private HelpButtonView helpButtonView;
+    private HomeButtonView homeButtonView;
+
 
 
     public ChooseCharacterView() {
@@ -26,11 +29,19 @@ public class ChooseCharacterView {
         title = new Texture("SubTitles/ChooseCharacterTitle.png");
         subTitle = new Texture("SubTitles/ScrollDown.png");
         chooseButtonBlurry = new Texture("Buttons/ChooseBlurry.png");
+        homeButtonView = new HomeButtonView();
+        helpButtonView = new HelpButtonView();
+
+
+
 
     }
 
     public void render() {
         sb.begin();
+
+        helpButtonView.render(sb);
+        homeButtonView.render(sb);
 
         float titleWidth = GuessWho.WIDTH * 0.95f;
         float titleHeight = GuessWho.HEIGHT * 0.15f;
@@ -63,6 +74,14 @@ public class ChooseCharacterView {
         subTitle.dispose();
         chooseButtonBlurry.dispose();
 
+    }
+
+    public HomeButtonView getHomeButtonView() {
+        return homeButtonView;
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
     }
 
 }

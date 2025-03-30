@@ -1,6 +1,8 @@
 package com.badlogic.guesswho.state;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.guesswho.controller.HelpButtonController;
+import com.badlogic.guesswho.controller.HomeButtonController;
 
 import com.badlogic.guesswho.view.ChooseCharacterView;
 
@@ -8,10 +10,25 @@ import com.badlogic.guesswho.view.ChooseCharacterView;
 public class ChooseCharacterState extends State {
 
     private final ChooseCharacterView view;
+    private final HomeButtonController homeController;
+    private final HelpButtonController helpController;
 
     public ChooseCharacterState(GameStateManager gsm) {
         super(gsm);
         this.view = new ChooseCharacterView();
+        this.helpController = new HelpButtonController(gsm);
+        this.homeController = new HomeButtonController(gsm);
+
+        // Handles the "Help" button press and switches to the LoginState.
+        view.getHelpButtonView().setClickListener(() -> {
+            helpController.onHelpPressed();
+        });
+
+
+        // Handles the "Home" button press and switches to the LoginState.
+        view.getHomeButtonView().setClickListener(() -> {
+            homeController.onHomePressed();
+        });
     }
 
     @Override

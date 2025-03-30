@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.utils.FontUtils;
@@ -20,6 +21,7 @@ import com.badlogic.guesswho.utils.FontUtils;
 public class LoginView {
 
     private final Stage stage;
+    private final SpriteBatch sb;
     private final Texture logo;
     private final Texture title;
 
@@ -33,12 +35,21 @@ public class LoginView {
     private final Texture continueDownTexture;
     private final TextButton continueButton;
 
+    private LeaderboardButtonView leaderboardButtonView;
+
+    private HelpButtonView helpButtonView;
+
     // An optional error Label that we can show/hide
     private Label errorMessageLabel;
 
-    public LoginView(Viewport viewport) {
-        // Create stage with the same viewport
-        stage = new Stage(viewport);
+    public LoginView() {
+        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+        this.helpButtonView = new HelpButtonView();
+
+        sb = new SpriteBatch();
+        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
+        Gdx.input.setInputProcessor(stage);
+
 
         // Load resources
         logo = new Texture("Logo/logo.png");
@@ -99,13 +110,13 @@ public class LoginView {
     /**
      * Render only the visuals (logo, title, stage with UI).
      */
-    public void render(SpriteBatch sb, Viewport viewport) {
-        // Apply viewport
-        viewport.apply();
-        sb.setProjectionMatrix(viewport.getCamera().combined);
-
+    public void render() {
         // Draw logo/title with SpriteBatch
         sb.begin();
+
+        leaderboardButtonView.render(sb);
+        helpButtonView.render(sb);
+
         float logoSize = GuessWho.WIDTH * 0.75f;
         float logoX = (GuessWho.WIDTH - logoSize) / 2f;
         float logoY = GuessWho.HEIGHT * 0.6f;
@@ -174,6 +185,14 @@ public class LoginView {
         continueDownTexture.dispose();
         font.dispose();
         stage.dispose();
+    }
+
+    public LeaderboardButtonView getLeaderboardButtonView() {
+        return leaderboardButtonView;
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
     }
 
     // Access to stage/input

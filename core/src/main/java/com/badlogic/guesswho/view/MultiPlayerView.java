@@ -1,8 +1,11 @@
 package com.badlogic.guesswho.view;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.model.CharacterManager;
@@ -22,7 +25,15 @@ public class MultiPlayerView {
     private final CharacterManager characterManager;
     private final ShapeRenderer shapeRenderer;
 
+    private final Stage stage;
+    private final SpriteBatch sb;
+
+    private HelpButtonView helpButtonView;
+
+    private PauseButtonView pauseButtonView;
+
     private Role role;
+
 
     public enum Role {
         SENDER,
@@ -32,6 +43,11 @@ public class MultiPlayerView {
     public MultiPlayerView(Role role) {
         this.role = role;
 
+        sb = new SpriteBatch();
+        stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
+        Gdx.input.setInputProcessor(stage);
+
+
         grid = new Texture("GameFeatures/GridView.png");
         title = new Texture("SubTitles/TypeYourQuestion.png");
         sendButton = new Texture("Buttons/Send.png");
@@ -40,11 +56,15 @@ public class MultiPlayerView {
         typeField = new Texture("GameFeatures/TypeField.png");
         characterManager = new CharacterManager(true);
         shapeRenderer = new ShapeRenderer();
+        helpButtonView = new HelpButtonView();
+        pauseButtonView = new PauseButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
     }
 
-    public void render(SpriteBatch sb, Viewport viewport) {
-        sb.setProjectionMatrix(viewport.getCamera().combined);
+    public void render() {
         sb.begin();
+
+        helpButtonView.render(sb);
+        pauseButtonView.render(sb);
 
         float gridWidth = GuessWho.WIDTH * 0.90f;
         float gridHeight = GuessWho.HEIGHT * 0.45f;
@@ -112,5 +132,14 @@ public class MultiPlayerView {
         typeField.dispose();
         characterManager.dispose();
         shapeRenderer.dispose();
+        stage.dispose();
+    }
+
+    public HelpButtonView getHelpButtonView() {
+        return helpButtonView;
+    }
+
+    public PauseButtonView getPauseButtonView() {
+        return pauseButtonView;
     }
 }
