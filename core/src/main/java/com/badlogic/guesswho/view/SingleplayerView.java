@@ -10,6 +10,8 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
@@ -23,9 +25,16 @@ import java.util.List;
 public class SingleplayerView {
 
     private final Texture grid;
-    private final Texture sendButton;
     private final Texture title;
     private final Texture placeholderBg;
+
+    private final Texture sendUpTexture;
+    private final Texture sendDownTexture;
+    private final TextButton sendButton;
+
+    private final Texture guessUpTexture;
+    private final Texture guessDownTexture;
+    private final TextButton guessButton;
 
     private final CharacterManager characterManager;
     private final ShapeRenderer shapeRenderer;
@@ -49,8 +58,7 @@ public class SingleplayerView {
         Gdx.input.setInputProcessor(stage);
 
         grid = new Texture("GameFeatures/GridView.png");
-        title = new Texture("SubTitles/WhatIsYourQuestion_.png");
-        sendButton = new Texture("Buttons/Send.png");
+        title = new Texture("SubTitles/chooseQuestion.png");
         placeholderBg = new Texture("GameFeatures/PlaceholderQuestion.png");
 
         characterManager = new CharacterManager(false);
@@ -64,6 +72,49 @@ public class SingleplayerView {
 
         scrollContainer = createScrollableQuestionArea();
         stage.addActor(scrollContainer);
+
+        // Send button setup
+        sendUpTexture   = new Texture(Gdx.files.internal("Buttons/Send.png"));
+        sendDownTexture = new Texture(Gdx.files.internal("ButtonsClicked/Send.png"));
+        Drawable sendUpDrawable   = new TextureRegionDrawable(new TextureRegion(sendUpTexture));
+        Drawable sendDownDrawable = new TextureRegionDrawable(new TextureRegion(sendDownTexture));
+
+        TextButton.TextButtonStyle sendStyle = new TextButton.TextButtonStyle();
+        sendStyle.font = font;
+        sendStyle.up   = sendUpDrawable;
+        sendStyle.down = sendDownDrawable;
+
+        float sendButtonWidth = GuessWho.WIDTH * 0.35f;
+        float sendButtonHeight = sendButtonWidth * (39f / 102f);
+        float sendButtonX = (GuessWho.WIDTH - sendButtonWidth) * 0.95f;
+        float sendButtonY = GuessWho.HEIGHT * 0.015f;
+
+        sendButton = new TextButton("", sendStyle);
+        sendButton.setSize(sendButtonWidth, sendButtonHeight);
+        sendButton.setPosition(sendButtonX, sendButtonY);
+
+        // Guess button setup
+        guessUpTexture   = new Texture(Gdx.files.internal("Buttons/guess.png"));
+        guessDownTexture = new Texture(Gdx.files.internal("ButtonsClicked/guess.png"));
+        Drawable guessUpDrawable   = new TextureRegionDrawable(new TextureRegion(guessUpTexture));
+        Drawable guessDownDrawable = new TextureRegionDrawable(new TextureRegion(guessDownTexture));
+
+        TextButton.TextButtonStyle guessStyle = new TextButton.TextButtonStyle();
+        guessStyle.font = font;
+        guessStyle.up   = guessUpDrawable;
+        guessStyle.down = guessDownDrawable;
+
+        float guessButtonWidth = GuessWho.WIDTH * 0.35f;
+        float guessButtonHeight = guessButtonWidth * (39f / 102f);
+        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 0.05f;
+        float guessButtonY = GuessWho.HEIGHT * 0.015f;
+
+        guessButton = new TextButton("", guessStyle);
+        guessButton.setSize(guessButtonWidth, guessButtonHeight);
+        guessButton.setPosition(guessButtonX, guessButtonY);
+
+        stage.addActor(sendButton);
+        stage.addActor(guessButton);
     }
 
     private Table createScrollableQuestionArea() {
@@ -74,7 +125,6 @@ public class SingleplayerView {
         scrollPane.setScrollingDisabled(true, false);
         scrollPane.setFadeScrollBars(false);
 
-        // Add background from placeholderQuestion.png
         TextureRegionDrawable background = new TextureRegionDrawable(new TextureRegion(placeholderBg));
         ScrollPane.ScrollPaneStyle scrollStyle = new ScrollPane.ScrollPaneStyle();
         scrollStyle.background = background;
@@ -105,25 +155,21 @@ public class SingleplayerView {
 
         for (QuestionsModel question : questions) {
             Label.LabelStyle normalStyle = new Label.LabelStyle(font, com.badlogic.gdx.graphics.Color.BLACK);
-            Label.LabelStyle selectedStyle = new Label.LabelStyle(fontSelected, com.badlogic.gdx.graphics.Color.valueOf("DD1C4C")); // blue
+            Label.LabelStyle selectedStyle = new Label.LabelStyle(fontSelected, com.badlogic.gdx.graphics.Color.valueOf("DD1C4C"));
 
             Label label = new Label(question.getQuestion(), normalStyle);
             label.setWrap(true);
             label.setAlignment(Align.left);
 
-            // Add click listener for selection
             label.addListener(new com.badlogic.gdx.scenes.scene2d.InputListener() {
                 @Override
                 public boolean touchDown(com.badlogic.gdx.scenes.scene2d.InputEvent event, float x, float y, int pointer, int button) {
-                    // Deselect old
                     if (selectedLabel != null) {
                         selectedLabel.setStyle(normalStyle);
                     }
 
-                    // Select new
                     selectedLabel = label;
                     selectedLabel.setStyle(selectedStyle);
-
                     return true;
                 }
             });
@@ -137,7 +183,6 @@ public class SingleplayerView {
         }
     }
 
-
     public void render() {
         sb.begin();
         helpButtonView.render(sb);
@@ -149,28 +194,43 @@ public class SingleplayerView {
         float gridY = GuessWho.HEIGHT * 0.46f;
         sb.draw(grid, gridX, gridY, gridWidth, gridHeight);
 
-        float titleWidth = GuessWho.WIDTH * 0.55f;
-        float titleHeight = titleWidth * 0.10f;
+        float titleWidth = GuessWho.WIDTH * 0.75f;
+        float titleHeight = titleWidth * 0.08f;
         float titleX = (GuessWho.WIDTH - titleWidth) / 2f;
-        float titleY = gridY - titleHeight - 60f;
+        float titleY = gridY - titleHeight - 50f;
         sb.draw(title, titleX, titleY, titleWidth, titleHeight);
-
-        float buttonWidth = GuessWho.WIDTH * 0.35f;
-        float buttonHeight = buttonWidth * (39f / 102f);
-        float buttonX = (GuessWho.WIDTH - buttonWidth) *0.95f;
-        float sendButtonY = GuessWho.HEIGHT * 0.015f;
-        sb.draw(sendButton, buttonX, sendButtonY, buttonWidth, buttonHeight);
         sb.end();
 
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
 
         characterManager.render(sb, shapeRenderer);
+
+        if (Gdx.input.justTouched()) {
+            float inputX = Gdx.input.getX();
+            float inputY = Gdx.graphics.getHeight() - Gdx.input.getY(); // flip Y-axis
+
+            for (CharacterCard card : characterManager.getCharacterCards()) {
+                float cardX = card.getX();
+                float cardY = card.getY();
+                float width = 176;
+                float height = 180;
+
+                if (inputX >= cardX && inputX <= cardX + width &&
+                    inputY >= cardY && inputY <= cardY + height) {
+                    card.toggleCrossedOut();
+                    break;
+                }
+            }
+        }
     }
 
     public void dispose() {
         grid.dispose();
-        sendButton.dispose();
+        sendUpTexture.dispose();
+        sendDownTexture.dispose();
+        guessUpTexture.dispose();
+        guessDownTexture.dispose();
         title.dispose();
         placeholderBg.dispose();
         font.dispose();
@@ -189,5 +249,17 @@ public class SingleplayerView {
 
     public Stage getStage() {
         return stage;
+    }
+
+    public TextButton getSendButton() {
+        return sendButton;
+    }
+
+    public TextButton getGuessButton() {
+        return guessButton;
+    }
+
+    public String getSelectedQuestion() {
+        return selectedLabel != null ? selectedLabel.getText().toString() : null;
     }
 }
