@@ -6,6 +6,7 @@ import com.badlogic.guesswho.model.QuestionsModel;
 import java.util.List;
 import java.util.function.Consumer;
 import com.badlogic.guesswho.utils.FirebaseUserCallback;
+import com.badlogic.guesswho.utils.GamePinCallback;
 
 public class DesktopFB implements FirebaseInterface {
 
@@ -15,8 +16,7 @@ public class DesktopFB implements FirebaseInterface {
     }
 
     @Override
-    public void FirebaseTest() {
-
+    public void FirebaseTest(String username) {
     }
     public void getRandomCharacter() {
     }
@@ -27,11 +27,21 @@ public class DesktopFB implements FirebaseInterface {
     }
 
     @Override
-    public void loginOrCreateUser(String username, FirebaseUserCallback callback) {
+    public void readOrWriteUser(String username, FirebaseUserCallback firebaseUserCallback) {
+    }
+    @Override
+    public void generateUniqueGamePin(GamePinCallback callback) {
+    }
+
+    @Override
+    public void createGameSession(String gamePin, String username) {
 
     }
 
+    @Override
+    public void joinGameSession(String gamePin, String username) {
 
+    }
 //    @Override
 //    public void SetOnValueBasedListener() {
 //
