@@ -26,15 +26,15 @@ public class GuessWho extends ApplicationAdapter {
     public static final int HEIGHT = 2400;
 
     public static final String TITLE = "Guess who";
+    public static GuessWho instance;
     private GameStateManager gsm;
     private SpriteBatch batch;
 
-
-
-    FirebaseInterface FBI;
+    public FirebaseInterface FBI;
 
     public GuessWho(FirebaseInterface FBI){
         this.FBI = FBI;
+        instance = this;
     }
 
     @Override

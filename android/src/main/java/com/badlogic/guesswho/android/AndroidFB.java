@@ -7,6 +7,8 @@ import androidx.annotation.NonNull;
 import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.model.CharacterModel;
 import com.badlogic.guesswho.model.QuestionsModel;
+import com.badlogic.guesswho.model.UserModel;
+import com.badlogic.guesswho.utils.FirebaseUserCallback;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -14,10 +16,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
 public class AndroidFB implements FirebaseInterface {
@@ -39,9 +38,9 @@ public class AndroidFB implements FirebaseInterface {
     }
 
     @Override
-    public void FirebaseTest() {
+    public void FirebaseTest(String username) {
         if (myRef != null){
-            myRef.setValue("Some creative message");
+            myRef.setValue("Firebase test string");
         } else {
             System.out.println("Database reference was not set");
         }
@@ -105,6 +104,37 @@ public class AndroidFB implements FirebaseInterface {
             }
         });
     }
+
+    /**
+     * Read a user from the database or create a new one if it doesn't exist
+     * @param username The username of the user
+     * @param callback The callback to be called when the user is loaded or created
+     */
+    public void readOrWriteUser(String username, FirebaseUserCallback callback) {
+        DatabaseReference userRef = database.getReference("users/" + username);
+        userRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    UserModel user = snapshot.getValue(UserModel.class);
+                    callback.onUserLoaded(user);
+                } else {
+                    UserModel newUser = new UserModel(username, 0);
+                    userRef.setValue(newUser);
+                    callback.onUserCreated(newUser);
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                System.err.println("Firebase error: " + error.getMessage());
+                callback.onError(error.toException());
+            }
+        });
+    }
+
+
+
 
 
 //
