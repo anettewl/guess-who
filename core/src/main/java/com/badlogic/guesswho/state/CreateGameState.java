@@ -6,9 +6,11 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.controller.LeaderboardButtonController;
+import com.badlogic.guesswho.model.GamePinModel;
 import com.badlogic.guesswho.view.CreateGameView;
 import com.badlogic.guesswho.view.LoginView;
 
@@ -16,17 +18,18 @@ import com.badlogic.guesswho.view.LoginView;
 
 public class CreateGameState extends State{
     private final CreateGameView view;
-
     private final LeaderboardButtonController leaderboardButtonController;
-
     private final HelpButtonController helpButtonController;
+    private final String gamePin;
 
-    public CreateGameState(GameStateManager gsm) {
+    public CreateGameState(GameStateManager gsm, String gamePin) {
         super(gsm);
         this.leaderboardButtonController = new LeaderboardButtonController(gsm);
         this.helpButtonController = new HelpButtonController(gsm);
         this.view = new CreateGameView();
-
+        this.gamePin = gamePin;
+        // Set the game code in the view
+        view.setGameCode(gamePin);
 
         // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(() -> {
@@ -37,7 +40,6 @@ public class CreateGameState extends State{
         view.getLeaderboardButtonView().setClickListener(() -> {
             leaderboardButtonController.onLeaderboardPressed();
         });
-
 
         // Set input processor to the stage from the view
         Gdx.input.setInputProcessor(view.getStage());
@@ -59,9 +61,9 @@ public class CreateGameState extends State{
         });
     }
 
-    public void setGameCode(String code) {
+    public void setGameCode(GamePinModel code) {
         //TODO: Generate game code
-        view.setGameCode(code);
+        //view.setGameCode(code);
     }
 
     @Override
