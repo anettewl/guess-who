@@ -24,12 +24,12 @@ public class SingleplayerState extends State {
 
     private String selectedQuestion = null;
 
-    public SingleplayerState(GameStateManager gsm, FirebaseInterface firebase) {
+    public SingleplayerState(GameStateManager gsm) {
         super(gsm);
         this.view = new SingleplayerView();
         this.helpController = new HelpButtonController(gsm);
         this.pauseButtonController = new PauseButtonController(gsm);
-        FBI = firebase;
+        FBI = GuessWho.instance.FBI;
 
         // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(helpController::onHelpPressed);
