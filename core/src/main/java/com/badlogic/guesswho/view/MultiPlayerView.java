@@ -22,6 +22,8 @@ public class MultiPlayerView {
     private final Texture title;
     private final Texture yesButton;
     private final Texture typeField;
+
+    private final Texture guessButton;
     private final CharacterManager characterManager;
     private final ShapeRenderer shapeRenderer;
 
@@ -54,6 +56,7 @@ public class MultiPlayerView {
         noButton = new Texture("Buttons/NoButton.png");
         yesButton = new Texture("Buttons/YesButton.png");
         typeField = new Texture("GameFeatures/TypeField.png");
+        guessButton = new Texture("Buttons/GuessCharacter.png");
         characterManager = new CharacterManager(true);
         shapeRenderer = new ShapeRenderer();
         helpButtonView = new HelpButtonView();
@@ -73,46 +76,62 @@ public class MultiPlayerView {
 
         sb.draw(grid, gridX, gridY, gridWidth, gridHeight);
 
+        float guessButtonWidth = GuessWho.WIDTH * 0.40f;
+        float guessButtonHeight = guessButtonWidth * (39f / 92f);
+        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 3f / 4f; //set button on the right side of the screen
+        float guessButtonY =  GuessWho.HEIGHT * 0.12f;
+
+        sb.draw(guessButton, guessButtonX, guessButtonY, guessButtonWidth, guessButtonHeight);
+
+
+
         if (role == Role.SENDER) {
-            float titleWidth = GuessWho.WIDTH * 0.55f;
+            float scaleFactor = 0.9f;
+            float offsetY = -130f;
+
+            float titleWidth = GuessWho.WIDTH * 0.50f * scaleFactor;
             float titleHeight = titleWidth * 0.10f;
             float titleX = (GuessWho.WIDTH - titleWidth) / 2f;
-            float titleY = gridY - titleHeight - 100f;
+            float titleY = GuessWho.HEIGHT - titleHeight - 50f + offsetY;;
 
             sb.draw(title, titleX, titleY, titleWidth, titleHeight);
 
-            float typeFieldWidth = GuessWho.WIDTH * 0.85f;
+            float typeFieldWidth = GuessWho.WIDTH * 0.75f * scaleFactor;
             float typeFieldHeight = typeFieldWidth * (10f / 50f);
             float typeFieldX = (GuessWho.WIDTH - typeFieldWidth) / 2f;
-            float typeFieldY = titleY - typeFieldHeight - 80f;
+            float typeFieldY = titleY - typeFieldHeight - 30f;
 
             sb.draw(typeField, typeFieldX, typeFieldY, typeFieldWidth, typeFieldHeight);
 
-            float sendButtonWidth = GuessWho.WIDTH * 0.35f;
+            float sendButtonWidth = GuessWho.WIDTH * 0.30f * scaleFactor;
             float sendButtonHeight = sendButtonWidth * (39f / 102f);
             float sendButtonX = (GuessWho.WIDTH - sendButtonWidth) / 2f;
-            float sendButtonY = GuessWho.HEIGHT * 0.03f;
+            float sendButtonY = typeFieldY - sendButtonHeight - 30f;
 
             sb.draw(sendButton, sendButtonX, sendButtonY, sendButtonWidth, sendButtonHeight);
 
+
         } else if (role == Role.RECEIVER) {
-            float typeFieldWidth = GuessWho.WIDTH * 0.85f;
+            float scaleFactor = 0.9f;
+
+            float typeFieldWidth = GuessWho.WIDTH * 0.85f * scaleFactor;
             float typeFieldHeight = typeFieldWidth * (10f / 60f);
             float typeFieldX = (GuessWho.WIDTH - typeFieldWidth) / 2f;
-            float typeFieldY = gridY - typeFieldHeight - 100f;
+            float typeFieldY = GuessWho.HEIGHT - typeFieldHeight - 180f;
 
             sb.draw(typeField, typeFieldX, typeFieldY, typeFieldWidth, typeFieldHeight);
 
-            float buttonWidth = GuessWho.WIDTH * 0.40f;
+            float buttonWidth = GuessWho.WIDTH * 0.40f * scaleFactor;
             float buttonHeight = buttonWidth * (39f / 92f);
-            float spacing = GuessWho.WIDTH * 0.05f;
+            float spacing = GuessWho.WIDTH * 0.05f * scaleFactor;
 
             float yesButtonX = (GuessWho.WIDTH / 2f) - buttonWidth - (spacing / 2f);
             float noButtonX = (GuessWho.WIDTH / 2f) + (spacing / 2f);
-            float buttonY = GuessWho.HEIGHT * 0.08f;
+            float buttonY = typeFieldY - buttonHeight - 60f;
 
             sb.draw(yesButton, yesButtonX, buttonY, buttonWidth, buttonHeight);
             sb.draw(noButton, noButtonX, buttonY, buttonWidth, buttonHeight);
+
         }
 
         sb.end();
