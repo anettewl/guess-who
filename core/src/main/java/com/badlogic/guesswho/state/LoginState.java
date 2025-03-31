@@ -57,16 +57,21 @@ public class LoginState extends State {
      */
     private void handleContinuePressed() {
         String enteredName = view.getUsernameField().getText(); // Get the entered username from the text field
+        UserModel currentUser = new UserModel();
+        currentUser.setUsername(enteredName);
+        GuessWho.instance.setCurrentUser(currentUser);
 
         if (enteredName != null && !enteredName.trim().isEmpty()) {
             FBI.readOrWriteUser(enteredName, new FirebaseUserCallback() {
                 @Override
                 public void onUserLoaded(UserModel user) { // If user exists, switch to GameModeState
+                    user.setUsername(enteredName);
                     Gdx.app.postRunnable(() -> gsm.set(new GameModeState(gsm)));
                 }
 
                 @Override
                 public void onUserCreated(UserModel user) { // If user doesn't exist, create it and switch to GameModeState
+                    user.setUsername(enteredName);
                     Gdx.app.postRunnable(() -> gsm.set(new GameModeState(gsm)));
                 }
 

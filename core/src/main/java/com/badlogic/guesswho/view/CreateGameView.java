@@ -15,6 +15,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.model.GamePinModel;
 import com.badlogic.guesswho.utils.FontUtils;
 
 public class CreateGameView {
@@ -26,7 +27,7 @@ public class CreateGameView {
 
     private final BitmapFont font;
     private final BitmapFont bigBoldFont;
-
+    GamePinModel gamePinModel;
     // CheckBox for shared pin
     private final CheckBox sharedPinCheckBox;
 
@@ -117,7 +118,8 @@ public class CreateGameView {
         labelStyle.font = bigBoldFont;
         labelStyle.fontColor = Color.BLACK;
 
-        gameCodeLabel = new Label("Loading...", labelStyle);
+
+        gameCodeLabel = new Label("", labelStyle);
         gameCodeLabel.setPosition(GuessWho.WIDTH / 2f, GuessWho.HEIGHT * 0.475f, Align.center);
         gameCodeLabel.setAlignment(Align.center);
 
@@ -125,6 +127,7 @@ public class CreateGameView {
         stage.addActor(sharedPinCheckBox);
         stage.addActor(startButton);
         stage.addActor(gameCodeLabel);
+
     }
 
     public void enableStartButton(boolean enable) {
@@ -155,6 +158,7 @@ public class CreateGameView {
 
         // Draw the stage
         stage.draw();
+        gameCodeLabel.invalidate();
     }
 
     public void update(float dt) {

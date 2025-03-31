@@ -5,6 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.state.ChooseCharacterState;
 import com.badlogic.guesswho.state.CreateGameState;
 import com.badlogic.guesswho.state.EndGameState;
@@ -31,10 +32,20 @@ public class GuessWho extends ApplicationAdapter {
     private SpriteBatch batch;
 
     public FirebaseInterface FBI;
+    private UserModel currentUser;
 
     public GuessWho(FirebaseInterface FBI){
         this.FBI = FBI;
         instance = this;
+
+    }
+
+    public void setCurrentUser(UserModel user) {
+        this.currentUser = user;
+    }
+
+    public UserModel getCurrentUser() {
+        return currentUser;
     }
 
     @Override

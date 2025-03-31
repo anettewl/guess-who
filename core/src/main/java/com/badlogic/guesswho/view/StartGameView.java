@@ -155,4 +155,5 @@ public class StartGameView {
     public TextButton getJoinButton() {
         return joinButton;
     }
+
 }

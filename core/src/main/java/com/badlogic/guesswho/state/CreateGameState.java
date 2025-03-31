@@ -6,9 +6,11 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.controller.LeaderboardButtonController;
+import com.badlogic.guesswho.model.GamePinModel;
 import com.badlogic.guesswho.view.CreateGameView;
 import com.badlogic.guesswho.view.LoginView;
 
@@ -20,6 +22,8 @@ public class CreateGameState extends State{
     private final LeaderboardButtonController leaderboardButtonController;
 
     private final HelpButtonController helpButtonController;
+    private String gamePin;
+    private final FirebaseInterface FBI = GuessWho.instance.FBI;
 
     public CreateGameState(GameStateManager gsm) {
         super(gsm);
@@ -59,9 +63,9 @@ public class CreateGameState extends State{
         });
     }
 
-    public void setGameCode(String code) {
+    public void setGameCode(GamePinModel code) {
         //TODO: Generate game code
-        view.setGameCode(code);
+        //view.setGameCode(code);
     }
 
     @Override

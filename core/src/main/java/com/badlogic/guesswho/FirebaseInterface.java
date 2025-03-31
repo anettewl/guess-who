@@ -2,6 +2,7 @@ package com.badlogic.guesswho;
 
 import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.utils.FirebaseUserCallback;
+import com.badlogic.guesswho.utils.GamePinCallback;
 
 public interface FirebaseInterface {
     public void SomeFunction();
@@ -18,4 +19,7 @@ public interface FirebaseInterface {
 
     // Read or write user data
     void readOrWriteUser(String username, FirebaseUserCallback firebaseUserCallback);
+    void generateUniqueGamePin(GamePinCallback callback);
+    void createGameSession(String gamePin, String username);
+    void joinGameSession(String gamePin, String username);
 }
