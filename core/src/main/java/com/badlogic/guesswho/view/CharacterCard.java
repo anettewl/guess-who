@@ -20,6 +20,9 @@ public class CharacterCard {
     private float x, y;
     private BitmapFont font;
 
+    private boolean crossedOut = false;
+    private static final Texture crossTexture = new Texture("Characters/Cross.png");
+
     public CharacterCard(Character character, float y, float x) {
         this.character = character;
         this.characterCard = new Texture(character.getImagePath());
@@ -33,7 +36,16 @@ public class CharacterCard {
 
     public void render(SpriteBatch sb, ShapeRenderer shapeRenderer) {
         sb.begin();
-        sb.draw(characterCard, x, y, WIDTH, HEIGHT-50);
+        sb.draw(characterCard, x, y, WIDTH, HEIGHT - 50);
+
+        if (crossedOut) {
+            float crossWidth = WIDTH * 0.8f;
+            float crossHeight = crossWidth;
+            float crossX = x + (WIDTH - crossWidth) / 2;
+            float crossY = y + ((HEIGHT - 50) - crossHeight) / 2;
+            sb.draw(crossTexture, crossX, crossY, crossWidth, crossHeight);
+        }
+
         sb.end();
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
@@ -47,16 +59,23 @@ public class CharacterCard {
         float textY = y - 20;
         font.draw(sb, character.getName(), textX, textY);
         sb.end();
-
     }
 
     public void dispose() {
         characterCard.dispose();
         font.dispose();
+        // crossTexture is static, dispose it only once externally
     }
 
     public void setPosition(float x, float y) {
         this.x = x;
         this.y = y;
     }
+
+    public void toggleCrossedOut() {
+        crossedOut = !crossedOut;
+    }
+
+    public float getX() { return x; }
+    public float getY() { return y; }
 }

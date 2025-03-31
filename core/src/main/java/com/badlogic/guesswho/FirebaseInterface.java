@@ -1,5 +1,9 @@
 package com.badlogic.guesswho;
 
+import com.badlogic.guesswho.model.QuestionsModel;
+
+import java.util.List;
+import java.util.function.Consumer;
 import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.utils.FirebaseUserCallback;
 import com.badlogic.guesswho.utils.GamePinCallback;
@@ -15,7 +19,7 @@ public interface FirebaseInterface {
 
 
     void getRandomCharacter();
-    void getQuestions();
+    void getQuestions(Consumer<List<QuestionsModel>> callback);
 
     // Read or write user data
     void readOrWriteUser(String username, FirebaseUserCallback firebaseUserCallback);

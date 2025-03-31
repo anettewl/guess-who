@@ -21,6 +21,7 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.function.Consumer;
 
 public class AndroidFB implements FirebaseInterface {
     FirebaseDatabase database;
@@ -87,25 +88,27 @@ public class AndroidFB implements FirebaseInterface {
     /**
      * Get all questions from the database
      */
-    public void getQuestions() {
-        questionsRef.addValueEventListener(new ValueEventListener() {
+    @Override
+    public void getQuestions(Consumer<List<QuestionsModel>> callback) {
+        questionsRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 List<QuestionsModel> questionList = new ArrayList<>();
 
                 for (DataSnapshot questionSnapshot : snapshot.getChildren()) {
                     QuestionsModel question = questionSnapshot.getValue(QuestionsModel.class);
-                    questionList.add(question);
+                    if (question != null) {
+                        questionList.add(question);
+                    }
                 }
 
-                if (questionList.isEmpty()) {
-                    Log.d("Questions", "No questions found in database.");
-                }
+                callback.accept(questionList); // <-- send data back!
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 Log.e("Questions", "Error loading questions", error.toException());
+                callback.accept(new ArrayList<>()); // still call it to avoid hanging
             }
         });
     }
