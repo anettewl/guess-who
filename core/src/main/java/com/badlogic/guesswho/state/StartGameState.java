@@ -65,7 +65,7 @@ public class StartGameState extends State {
                     @Override
                     public void onPinGenerated(String pin) {
                         GamePinModel gamePinModel = new GamePinModel(pin);
-                        createGameView.setGameCode(pin);
+                        GuessWho.instance.setGamePin(pin);
                         FBI.createGameSession(pin, user.getUsername());
                         System.out.println("Game Pin: " + gamePinModel.getGamePin());
                     }

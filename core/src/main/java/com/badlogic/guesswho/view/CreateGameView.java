@@ -119,9 +119,10 @@ public class CreateGameView {
         labelStyle.fontColor = Color.BLACK;
 
 
-        gameCodeLabel = new Label("", labelStyle);
+        gameCodeLabel = new Label("Loading...", labelStyle);
         gameCodeLabel.setPosition(GuessWho.WIDTH / 2f, GuessWho.HEIGHT * 0.475f, Align.center);
         gameCodeLabel.setAlignment(Align.center);
+        gameCodeLabel.setText(GuessWho.instance.getGamePin());
 
         // Add actors to stage
         stage.addActor(sharedPinCheckBox);
