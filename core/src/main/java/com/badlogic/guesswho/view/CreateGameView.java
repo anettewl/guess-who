@@ -20,11 +20,9 @@ import com.badlogic.guesswho.utils.FontUtils;
 
 public class CreateGameView {
     private final Stage stage;
-
     private final SpriteBatch sb;
     private final Texture logo;
     private final Texture title;
-
     private final BitmapFont font;
     private final BitmapFont bigBoldFont;
     GamePinModel gamePinModel;
@@ -122,7 +120,6 @@ public class CreateGameView {
         gameCodeLabel = new Label("Loading...", labelStyle);
         gameCodeLabel.setPosition(GuessWho.WIDTH / 2f, GuessWho.HEIGHT * 0.475f, Align.center);
         gameCodeLabel.setAlignment(Align.center);
-        gameCodeLabel.setText(GuessWho.instance.getGamePin());
 
         // Add actors to stage
         stage.addActor(sharedPinCheckBox);

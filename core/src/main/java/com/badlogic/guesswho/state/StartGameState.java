@@ -19,12 +19,9 @@ import com.badlogic.guesswho.view.StartGameView;
 
 
 public class StartGameState extends State {
-
     private final StartGameView view;
     private final CreateGameView createGameView;
-
     private final LeaderboardButtonController leaderboardButtonController;
-
     private final HelpButtonController helpButtonController;
     private final FirebaseInterface FBI = GuessWho.instance.FBI;
     private final LoginView loginView;
@@ -50,7 +47,6 @@ public class StartGameState extends State {
             leaderboardButtonController.onLeaderboardPressed();
         });
 
-
         // Let the stage handle input events
         Gdx.input.setInputProcessor(view.getStage());
 
@@ -58,16 +54,16 @@ public class StartGameState extends State {
         view.getCreateButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-
-
                 // Handle "Create" button logic here.
                 FBI.generateUniqueGamePin(new GamePinCallback() {
                     @Override
                     public void onPinGenerated(String pin) {
                         GamePinModel gamePinModel = new GamePinModel(pin);
-                        GuessWho.instance.setGamePin(pin);
+                        createGameView.setGameCode(pin);
                         FBI.createGameSession(pin, user.getUsername());
                         System.out.println("Game Pin: " + gamePinModel.getGamePin());
+
+                        Gdx.app.postRunnable(() -> gsm.set(new CreateGameState(gsm, pin)));
                     }
 
                     @Override
@@ -75,8 +71,6 @@ public class StartGameState extends State {
                         System.out.println("Error: " + error);
                     }
                 });
-                Gdx.app.postRunnable(() -> gsm.set(new CreateGameState(gsm)));
-
             }
         });
 

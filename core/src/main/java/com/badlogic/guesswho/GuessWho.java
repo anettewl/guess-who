@@ -5,21 +5,9 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.guesswho.model.GamePinModel;
 import com.badlogic.guesswho.model.UserModel;
-import com.badlogic.guesswho.state.ChooseCharacterState;
-import com.badlogic.guesswho.state.CreateGameState;
-import com.badlogic.guesswho.state.EndGameState;
-import com.badlogic.guesswho.state.GameModeState;
 import com.badlogic.guesswho.state.GameStateManager;
-import com.badlogic.guesswho.state.HowToState;
-import com.badlogic.guesswho.state.JoinGameState;
 import com.badlogic.guesswho.state.LoginState;
-import com.badlogic.guesswho.state.MultiPlayerState;
-import com.badlogic.guesswho.state.StartGameState;
-import com.badlogic.guesswho.state.PauseState;
-import com.badlogic.guesswho.view.HowToView;
-import com.badlogic.guesswho.view.PauseStateView;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class GuessWho extends ApplicationAdapter {
@@ -35,12 +23,9 @@ public class GuessWho extends ApplicationAdapter {
     public FirebaseInterface FBI;
     private UserModel currentUser;
 
-    private String gamePin;
-
     public GuessWho(FirebaseInterface FBI){
         this.FBI = FBI;
         instance = this;
-
     }
 
     public void setCurrentUser(UserModel user) {
@@ -70,13 +55,5 @@ public class GuessWho extends ApplicationAdapter {
     @Override
     public void dispose() {
         batch.dispose();
-    }
-
-    public void setGamePin(String gamePin) {
-        this.gamePin = gamePin;
-    }
-
-    public String getGamePin() {
-        return gamePin;
     }
 }

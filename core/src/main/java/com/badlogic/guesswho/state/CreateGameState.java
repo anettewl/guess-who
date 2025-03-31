@@ -18,19 +18,18 @@ import com.badlogic.guesswho.view.LoginView;
 
 public class CreateGameState extends State{
     private final CreateGameView view;
-
     private final LeaderboardButtonController leaderboardButtonController;
-
     private final HelpButtonController helpButtonController;
-    private String gamePin;
-    private final FirebaseInterface FBI = GuessWho.instance.FBI;
+    private final String gamePin;
 
-    public CreateGameState(GameStateManager gsm) {
+    public CreateGameState(GameStateManager gsm, String gamePin) {
         super(gsm);
         this.leaderboardButtonController = new LeaderboardButtonController(gsm);
         this.helpButtonController = new HelpButtonController(gsm);
         this.view = new CreateGameView();
-
+        this.gamePin = gamePin;
+        // Set the game code in the view
+        view.setGameCode(gamePin);
 
         // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(() -> {
@@ -41,7 +40,6 @@ public class CreateGameState extends State{
         view.getLeaderboardButtonView().setClickListener(() -> {
             leaderboardButtonController.onLeaderboardPressed();
         });
-
 
         // Set input processor to the stage from the view
         Gdx.input.setInputProcessor(view.getStage());
