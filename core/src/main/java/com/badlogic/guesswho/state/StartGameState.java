@@ -6,20 +6,26 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.controller.LeaderboardButtonController;
+import com.badlogic.guesswho.model.GamePinModel;
+import com.badlogic.guesswho.model.UserModel;
+import com.badlogic.guesswho.utils.GamePinCallback;
+import com.badlogic.guesswho.view.CreateGameView;
 import com.badlogic.guesswho.view.LoginView;
 import com.badlogic.guesswho.view.StartGameView;
 
 
 public class StartGameState extends State {
-
     private final StartGameView view;
-
+    private final CreateGameView createGameView;
     private final LeaderboardButtonController leaderboardButtonController;
-
     private final HelpButtonController helpButtonController;
+    private final FirebaseInterface FBI = GuessWho.instance.FBI;
+    private final LoginView loginView;
+    private final UserModel user;
 
 
     public StartGameState(GameStateManager gsm) {
@@ -27,6 +33,9 @@ public class StartGameState extends State {
         this.leaderboardButtonController = new LeaderboardButtonController(gsm);
         this.helpButtonController = new HelpButtonController(gsm);
         this.view = new StartGameView();
+        this.loginView = new LoginView();
+        this.user = GuessWho.instance.getCurrentUser();
+        this.createGameView = new CreateGameView();
 
         // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(() -> {
@@ -38,7 +47,6 @@ public class StartGameState extends State {
             leaderboardButtonController.onLeaderboardPressed();
         });
 
-
         // Let the stage handle input events
         Gdx.input.setInputProcessor(view.getStage());
 
@@ -47,7 +55,22 @@ public class StartGameState extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 // Handle "Create" button logic here.
-                gsm.set(new CreateGameState(gsm));
+                FBI.generateUniqueGamePin(new GamePinCallback() {
+                    @Override
+                    public void onPinGenerated(String pin) {
+                        GamePinModel gamePinModel = new GamePinModel(pin);
+                        createGameView.setGameCode(pin);
+                        FBI.createGameSession(pin, user.getUsername());
+                        System.out.println("Game Pin: " + gamePinModel.getGamePin());
+
+                        Gdx.app.postRunnable(() -> gsm.set(new CreateGameState(gsm, pin)));
+                    }
+
+                    @Override
+                    public void onError(String error) {
+                        System.out.println("Error: " + error);
+                    }
+                });
             }
         });
 

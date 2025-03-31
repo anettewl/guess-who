@@ -6,9 +6,12 @@ import androidx.annotation.NonNull;
 
 import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.model.CharacterModel;
+import com.badlogic.guesswho.model.GamePinGenerator;
+import com.badlogic.guesswho.model.GameSession;
 import com.badlogic.guesswho.model.QuestionsModel;
 import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.utils.FirebaseUserCallback;
+import com.badlogic.guesswho.utils.GamePinCallback;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -24,6 +27,7 @@ public class AndroidFB implements FirebaseInterface {
     DatabaseReference myRef;
     DatabaseReference charactersRef;
     DatabaseReference questionsRef;
+    DatabaseReference gamesessionRef;
 
 
     public AndroidFB(){
@@ -31,6 +35,7 @@ public class AndroidFB implements FirebaseInterface {
         myRef = database.getReference("message");
         charactersRef = database.getReference("Characters");
         questionsRef = database.getReference("Questions");
+        gamesessionRef = database.getReference("Gamesessions");
     }
     @Override
     public void SomeFunction() {
@@ -121,6 +126,7 @@ public class AndroidFB implements FirebaseInterface {
                 } else {
                     UserModel newUser = new UserModel(username, 0);
                     userRef.setValue(newUser);
+                    newUser.setUsername(username);
                     callback.onUserCreated(newUser);
                 }
             }
@@ -133,18 +139,49 @@ public class AndroidFB implements FirebaseInterface {
         });
     }
 
+    public void generateUniqueGamePin(GamePinCallback callback) {
+        String pin = GamePinGenerator.generateGamePin();
+        gamesessionRef.child(pin).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    generateUniqueGamePin(callback);
+                } else {
+                    callback.onPinGenerated(pin);
+                }
+            }
 
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onError(error.getMessage());
+            }
+        });
+    }
 
+    public void createGameSession(String gamePin, String username){
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin);
 
+        sessionRef.setValue(new GameSession(username));
+    }
 
-//
-//    @Override
-//    public void SetOnValueBasedListener() {
-//
-//    }
-//
-//    @Override
-//    public void SetValueInDB(String target, String value) {
-//
-//    }
+    public void joinGameSession(String gamePin, String username){
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin).child("players");
+
+        sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
+
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists() && snapshot.getChildrenCount() < 2) {
+                    sessionRef.child("player2").setValue(username);
+                } else {
+                    DatabaseError.fromException(new Exception("Game full or does not exist."));
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("Session", "Error loading game session", error.toException());
+            }
+        });
+    }
 }
