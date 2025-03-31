@@ -58,7 +58,7 @@ public class SingleplayerView {
         Gdx.input.setInputProcessor(stage);
 
         grid = new Texture("GameFeatures/GridView.png");
-        title = new Texture("SubTitles/chooseQuestion.png");
+        title = new Texture("SubTitles/ChooseQuestion.png");
         placeholderBg = new Texture("GameFeatures/PlaceholderQuestion.png");
 
         characterManager = new CharacterManager(false);
