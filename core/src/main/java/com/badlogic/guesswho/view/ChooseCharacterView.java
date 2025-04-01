@@ -26,6 +26,7 @@ public class ChooseCharacterView {
     private final Texture title;
     private final Texture chooseButtonUpTexture;
     private final Texture chooseButtonDownTexture;
+    private final Texture chooseButtonGrayTexture;
     private final Texture scrollBackground;
 
     private final TextButton chooseButton;
@@ -56,6 +57,7 @@ public class ChooseCharacterView {
         title = new Texture("SubTitles/ChooseCharacterTitle.png");
         chooseButtonUpTexture = new Texture("Buttons/Choose.png");
         chooseButtonDownTexture = new Texture("ButtonsClicked/ChooseClicked.png");
+        chooseButtonGrayTexture = new Texture("Buttons/ChooseGray.png");
         scrollBackground = new Texture("GameFeatures/PlaceholderQuestion.png");
         characterManager = new CharacterManager(false);
 
@@ -68,13 +70,19 @@ public class ChooseCharacterView {
         // Choose button setup
         Drawable up = new TextureRegionDrawable(new TextureRegion(chooseButtonUpTexture));
         Drawable down = new TextureRegionDrawable(new TextureRegion(chooseButtonDownTexture));
-        TextButton.TextButtonStyle chooseStyle = new TextButton.TextButtonStyle(up, down, null, font);
+        Drawable gray = new TextureRegionDrawable(new TextureRegion(chooseButtonGrayTexture));
+        TextButton.TextButtonStyle chooseStyle = new TextButton.TextButtonStyle();
+        chooseStyle.font = font;
+        chooseStyle.up = up;
+        chooseStyle.down = down;
+        chooseStyle.disabled = gray;
 
         chooseButton = new TextButton("", chooseStyle);
         float buttonWidth = GuessWho.WIDTH * 0.5f;
         float buttonHeight = buttonWidth * (39f / 102f);
         chooseButton.setSize(buttonWidth, buttonHeight);
         chooseButton.setPosition((GuessWho.WIDTH - buttonWidth) / 2f, GuessWho.HEIGHT * 0.05f);
+        chooseButton.setDisabled(true);
 
         stage.addActor(chooseButton);
 
@@ -144,13 +152,8 @@ public class ChooseCharacterView {
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
     }
-
-    public void setSubtitleText(String text) {
-        subtitleLabel.setText(text);
-    }
-
-    public void setSubtitleColor(Color color) {
-        subtitleLabel.getStyle().fontColor = color;
+    public void enableStartButton(boolean enable) {
+        chooseButton.setDisabled(!enable);
     }
 
     public void dispose() {
@@ -180,10 +183,6 @@ public class ChooseCharacterView {
         return chooseButton;
     }
 
-    public Label getSubtitleLabel() {
-        return subtitleLabel;
-    }
-
     private Table createCharacterCardTable(Character character) {
         Texture characterTexture = new Texture(Gdx.files.internal(character.getImagePath()));
         Image characterImage = new Image(new TextureRegionDrawable(new TextureRegion(characterTexture)));
@@ -209,6 +208,7 @@ public class ChooseCharacterView {
                     selectedCharacter = null;
                     selectedCardTable.setBackground((Drawable) null);
                     selectedCardTable = null;
+                    enableStartButton(false);
                 } else {
                     if (selectedCardTable != null) {
                         selectedCardTable.setBackground((Drawable) null);
@@ -223,6 +223,7 @@ public class ChooseCharacterView {
                     borderDrawable.setTopHeight(20);
                     borderDrawable.setBottomHeight(5);
                     cardTable.setBackground(borderDrawable);
+                    enableStartButton(true);
                 }
                 return true;
             }
