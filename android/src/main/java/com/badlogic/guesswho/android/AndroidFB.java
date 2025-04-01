@@ -40,7 +40,7 @@ public class AndroidFB implements FirebaseInterface {
         charactersRef = database.getReference("Characters");
         questionsRef = database.getReference("Questions");
         gamesessionRef = database.getReference("Gamesessions");
-        questionsRef = gamesessionRef.child("Questions");
+       // questionsRef = gamesessionRef.child("Questions");
         answersRef = gamesessionRef.child("Answers");
 
     }
