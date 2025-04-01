@@ -20,11 +20,14 @@ public class MultiPlayerState extends State {
     private final HelpButtonController helpController;
 
     private final PauseButtonController pauseButtonController;
+    private final boolean SendQuestion;
 
 
-    public MultiPlayerState(GameStateManager gsm, Role role) {
+    public MultiPlayerState(GameStateManager gsm, boolean SendQuestion) {
         super(gsm);
-        this.playerRole = role;
+        this.SendQuestion = SendQuestion;
+        System.out.println("sendQuestion: " + this.SendQuestion);
+        this.playerRole = SendQuestion ? Role.SENDER : Role.RECEIVER;
         this.view = new MultiPlayerView(playerRole);
         this.helpController = new HelpButtonController(gsm);
         this.pauseButtonController = new PauseButtonController(gsm);
@@ -33,7 +36,6 @@ public class MultiPlayerState extends State {
         view.getHelpButtonView().setClickListener(() -> {
             helpController.onHelpPressed();
         });
-
 
         // Handles the "Pause" button press and switches to the LoginState.
         view.getPauseButtonView().setClickListener(() -> {

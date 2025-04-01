@@ -21,8 +21,8 @@ import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class AndroidFB implements FirebaseInterface {
@@ -179,4 +179,46 @@ public class AndroidFB implements FirebaseInterface {
             }
         });
     }
+
+    public void saveSelectedCharacter(String gamePin, String username, String characterName) {
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin);
+
+        sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    GameSession gameSession = snapshot.getValue(GameSession.class);
+
+                    if (gameSession != null && gameSession.players != null) {
+                        String playerKey = null;
+
+                        // Find the correct player slot (Player1 or Player2)
+                        for (Map.Entry<String, String> entry : gameSession.players.entrySet()) {
+                            if (entry.getValue().equals(username)) {
+                                playerKey = entry.getKey();
+                                break;
+                            }
+                        }
+
+                        if (playerKey != null) {
+                            sessionRef.child("characters").child(playerKey).setValue(characterName);
+                            Log.d("Firebase", "Character " + characterName + " saved for " + username + " in " + playerKey);
+                        } else {
+                            Log.e("Firebase", "User is not assigned a player slot.");
+                        }
+                    } else {
+                        Log.e("Firebase", "Game session or players map is null.");
+                    }
+                } else {
+                    Log.e("Firebase", "Game session not found.");
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("Firebase", "Error updating character selection", error.toException());
+            }
+        });
+    }
+
 }

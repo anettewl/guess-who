@@ -231,4 +231,8 @@ public class ChooseCharacterView {
 
         return cardTable;
     }
+
+    public Character getSelectedCharacter() {
+        return selectedCharacter;
+    }
 }
