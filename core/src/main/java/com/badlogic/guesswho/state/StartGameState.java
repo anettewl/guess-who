@@ -26,6 +26,7 @@ public class StartGameState extends State {
     private final FirebaseInterface FBI = GuessWho.instance.FBI;
     private final LoginView loginView;
     private final UserModel user;
+    private boolean SendQuestion;
 
 
     public StartGameState(GameStateManager gsm) {
@@ -54,6 +55,7 @@ public class StartGameState extends State {
         view.getCreateButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                SendQuestion = true;
                 // Handle "Create" button logic here.
                 FBI.generateUniqueGamePin(new GamePinCallback() {
                     @Override
@@ -63,7 +65,7 @@ public class StartGameState extends State {
                         FBI.createGameSession(pin, user.getUsername());
                         System.out.println("Game Pin: " + gamePinModel.getGamePin());
 
-                        Gdx.app.postRunnable(() -> gsm.set(new CreateGameState(gsm, pin)));
+                        Gdx.app.postRunnable(() -> gsm.set(new CreateGameState(gsm, pin, SendQuestion)));
                     }
 
                     @Override
@@ -77,9 +79,10 @@ public class StartGameState extends State {
         view.getJoinButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                SendQuestion = false;
                 // Handle "Join" button logic here.
                 // Example: gsm.set(new JoinGameState(gsm));
-                gsm.set(new JoinGameState(gsm));
+                gsm.set(new JoinGameState(gsm, SendQuestion));
             }
         });
     }

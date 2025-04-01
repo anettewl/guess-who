@@ -20,12 +20,15 @@ public class JoinGameState extends State {
 
     private final HelpButtonController helpButtonController;
     private final FirebaseInterface FBI = GuessWho.instance.FBI;
+    private final boolean SendQuestion;
 
-    public JoinGameState(GameStateManager gsm) {
+    public JoinGameState(GameStateManager gsm, boolean SendQuestion) {
         super(gsm);
+        this.SendQuestion = SendQuestion;
         this.leaderboardButtonController = new LeaderboardButtonController(gsm);
         this.helpButtonController = new HelpButtonController(gsm);
         this.view = new JoinGameView();
+        System.out.println("sendQuestion: " + this.SendQuestion);
 
 
         // Handles the "Help" button press and switches to the LoginState.
@@ -58,7 +61,7 @@ public class JoinGameState extends State {
                     FBI.joinGameSession(gameCode, GuessWho.instance.getCurrentUser().getUsername(), new JoinGameCallback() {
                         @Override
                         public void onSuccess() {
-                            Gdx.app.postRunnable(() -> gsm.set(new ChooseCharacterState(gsm, gameCode)));
+                            Gdx.app.postRunnable(() -> gsm.set(new ChooseCharacterState(gsm, gameCode, SendQuestion)));
                         }
 
                         @Override

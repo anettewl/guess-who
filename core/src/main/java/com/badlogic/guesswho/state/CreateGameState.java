@@ -21,13 +21,16 @@ public class CreateGameState extends State{
     private final LeaderboardButtonController leaderboardButtonController;
     private final HelpButtonController helpButtonController;
     private final String gamePin;
+    private boolean SendQuestion;
 
-    public CreateGameState(GameStateManager gsm, String gamePin) {
+    public CreateGameState(GameStateManager gsm, String gamePin, boolean SendQuestion) {
         super(gsm);
+        this.SendQuestion = SendQuestion;
         this.leaderboardButtonController = new LeaderboardButtonController(gsm);
         this.helpButtonController = new HelpButtonController(gsm);
         this.view = new CreateGameView();
         this.gamePin = gamePin;
+        System.out.println("sendQuestion: " + this.SendQuestion);
         // Set the game code in the view
         view.setGameCode(gamePin);
 
@@ -60,7 +63,7 @@ public class CreateGameState extends State{
 
                 Gdx.app.postRunnable(() -> {
                     Gdx.input.setInputProcessor(null); // Clear input processor
-                    gsm.set(new ChooseCharacterState(gsm, gameCode));
+                    gsm.set(new ChooseCharacterState(gsm, gameCode, SendQuestion));
                 });
             }
         });

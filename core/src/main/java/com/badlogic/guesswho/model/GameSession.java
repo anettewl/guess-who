@@ -14,11 +14,13 @@ public class GameSession {
     private String currentTurn;
     private String answer;
 
+    // **Empty Constructor for Firebase**
+    public GameSession() {}
+
     public GameSession(String creatorUsername) {
         this.players = new HashMap<>();
         this.players.put("Player1", creatorUsername);
         this.characters = new HashMap<>();
-        this.eliminatedCharacters = new HashMap<>();
         this.winner = null;
         this.question = question;
         this.turn = creatorUsername;
@@ -52,6 +54,5 @@ public class GameSession {
     }
     public String getTurn() {
         return turn;
-
     }
 }
