@@ -21,4 +21,8 @@ public interface FirebaseInterface {
     void generateUniqueGamePin(GamePinCallback callback);
     void createGameSession(String gamePin, String username);
     void joinGameSession(String gamePin, String username, JoinGameCallback joinGameCallback);
+
+    void createQuestion(String question);
+    //void removeQuestion(String question);
+    void readQuestion();
 }

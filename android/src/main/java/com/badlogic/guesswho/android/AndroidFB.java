@@ -22,7 +22,6 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class AndroidFB implements FirebaseInterface {
@@ -31,6 +30,7 @@ public class AndroidFB implements FirebaseInterface {
     DatabaseReference charactersRef;
     DatabaseReference questionsRef;
     DatabaseReference gamesessionRef;
+    DatabaseReference answersRef;
 
 
     public AndroidFB(){
@@ -39,6 +39,9 @@ public class AndroidFB implements FirebaseInterface {
         charactersRef = database.getReference("Characters");
         questionsRef = database.getReference("Questions");
         gamesessionRef = database.getReference("Gamesessions");
+        questionsRef = gamesessionRef.child("Questions");
+        answersRef = gamesessionRef.child("Answers");
+
     }
 
     /**
@@ -176,6 +179,70 @@ public class AndroidFB implements FirebaseInterface {
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 callback.onError("Error loading game session:" + error.getMessage());
+            }
+        });
+    }
+
+    /**
+     * Create a question in the database
+     * @param question The question to be created
+     */
+
+    public void createQuestion(String question) {
+        questionsRef.setValue(question);
+    }
+
+    /**
+     * Read a question from the database
+     */
+    public void readQuestion(){
+        questionsRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    GameSession gameSession = snapshot.getValue(GameSession.class);
+                    String question = gameSession.getQuestion();
+                    System.out.println("Question: " + question);
+                } else {
+                    System.out.println("No question found.");
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                System.err.println("Firebase error: " + error.getMessage());
+            }
+        });
+    }
+
+    /**
+     * Create an answer in the database
+     * @param answer The answer to be responded
+     */
+    public void createAnswer(String answer) {
+        answersRef.setValue(answer);
+    }
+
+    /**
+     * Read an answer from the database
+     */
+    public void readAnswer(){
+        answersRef.addValueEventListener(new ValueEventListener(){
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    GameSession gameSession = snapshot.getValue(GameSession.class);
+                    String answer = gameSession.getAnswer();
+                    System.out.println("Answer: " + answer);
+                }
+                else {
+                    System.out.println("No answer found.");
+                }
+
+            }
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                System.err.println("Firebase error: " + error.getMessage());
             }
         });
     }
