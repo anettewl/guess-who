@@ -32,7 +32,7 @@ public class ChooseCharacterState extends State {
             homeController.onHomePressed();
         });
 
-        view.getChooseButton().addListener(new ChangeListener() {
+        view.getButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 System.out.println("Choose clicked");
