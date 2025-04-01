@@ -1,6 +1,8 @@
 package com.badlogic.guesswho.state;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.controller.HomeButtonController;
 
@@ -28,6 +30,13 @@ public class ChooseCharacterState extends State {
         // Handles the "Home" button press and switches to the LoginState.
         view.getHomeButtonView().setClickListener(() -> {
             homeController.onHomePressed();
+        });
+
+        view.getChooseButton().addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                System.out.println("Choose clicked");
+            }
         });
     }
 

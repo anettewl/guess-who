@@ -6,6 +6,7 @@ import com.badlogic.guesswho.view.CharacterCard;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Random;
 
 public class CharacterManager {
@@ -81,5 +82,9 @@ public class CharacterManager {
 
     public ArrayList<CharacterCard> getCharacterCards() {
         return characterCards;
+    }
+
+    public List<Character> getAllCharacters() {
+        return allCharacters;
     }
 }
