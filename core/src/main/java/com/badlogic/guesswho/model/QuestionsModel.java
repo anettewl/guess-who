@@ -5,13 +5,14 @@ public class QuestionsModel {
     private String field;
     private String value;
 
-    public QuestionsModel(String question, String field, String value) {
+    public QuestionsModel(String question) {
         this.question = question;
         this.field = field;
         this.value = value;
     }
     public QuestionsModel() {
     }
+
 
     public String getQuestion() {
         return question;

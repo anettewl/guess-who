@@ -10,10 +10,6 @@ import com.badlogic.guesswho.utils.GamePinCallback;
 
 public class DesktopFB implements FirebaseInterface {
 
-    @Override
-    public void SomeFunction() {
-        System.out.println("bruh");
-    }
 
     @Override
     public void FirebaseTest(String username) {

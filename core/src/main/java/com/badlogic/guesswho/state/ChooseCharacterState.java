@@ -15,7 +15,7 @@ public class ChooseCharacterState extends State {
     private final HomeButtonController homeController;
     private final HelpButtonController helpController;
 
-    public ChooseCharacterState(GameStateManager gsm) {
+    public ChooseCharacterState(GameStateManager gsm, String gamePin) {
         super(gsm);
         this.view = new ChooseCharacterView();
         this.helpController = new HelpButtonController(gsm);

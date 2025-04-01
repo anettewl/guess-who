@@ -12,6 +12,7 @@ import com.badlogic.guesswho.model.QuestionsModel;
 import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.utils.FirebaseUserCallback;
 import com.badlogic.guesswho.utils.GamePinCallback;
+import com.badlogic.guesswho.utils.JoinGameCallback;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -21,6 +22,7 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class AndroidFB implements FirebaseInterface {
@@ -38,25 +40,11 @@ public class AndroidFB implements FirebaseInterface {
         questionsRef = database.getReference("Questions");
         gamesessionRef = database.getReference("Gamesessions");
     }
-    @Override
-    public void SomeFunction() {
-        Log.d("Test", "Function called successfully!");
-    }
-
-    @Override
-    public void FirebaseTest(String username) {
-        if (myRef != null){
-            myRef.setValue("Firebase test string");
-        } else {
-            System.out.println("Database reference was not set");
-        }
-    }
-
 
     /**
      * Get a random character from the database
      */
-    public void getRandomCharacter() {
+    public void getRandomCharacter(Consumer<CharacterModel> callback) {
         charactersRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -70,6 +58,8 @@ public class AndroidFB implements FirebaseInterface {
                 if (!characterList.isEmpty()) {
                     Random random = new Random();
                     CharacterModel randomCharacter = characterList.get(random.nextInt(characterList.size()));
+                    callback.accept(randomCharacter);
+                    System.out.println("Guess this one: " + randomCharacter.getName());
 
                     Log.d("Character", "Random character: " + randomCharacter.getName() + " (hair: " + randomCharacter.getHair()+")");
 
@@ -84,6 +74,7 @@ public class AndroidFB implements FirebaseInterface {
             }
         });
     }
+
 
     /**
      * Get all questions from the database
@@ -167,7 +158,7 @@ public class AndroidFB implements FirebaseInterface {
         sessionRef.setValue(new GameSession(username));
     }
 
-    public void joinGameSession(String gamePin, String username){
+    public void joinGameSession(String gamePin, String username, JoinGameCallback callback){
         DatabaseReference sessionRef = gamesessionRef.child(gamePin).child("players");
 
         sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -176,14 +167,15 @@ public class AndroidFB implements FirebaseInterface {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists() && snapshot.getChildrenCount() < 2) {
                     sessionRef.child("player2").setValue(username);
+                    callback.onSuccess();
                 } else {
-                    DatabaseError.fromException(new Exception("Game full or does not exist."));
+                    callback.onError("The game is full or does not exist.");
                 }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Log.e("Session", "Error loading game session", error.toException());
+                callback.onError("Error loading game session:" + error.getMessage());
             }
         });
     }

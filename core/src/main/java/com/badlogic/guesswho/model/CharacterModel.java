@@ -12,6 +12,7 @@ public class CharacterModel {
     private String shirtColor;
     private String skinColor;
     private String age;
+    private String key;
 
     public CharacterModel(String key) {
         this.name = name;
@@ -24,6 +25,7 @@ public class CharacterModel {
         this.shirtColor = shirtColor;
         this.skinColor = skinColor;
         this.age = age;
+        this.key = key;
     }
     public CharacterModel() {
     }
@@ -44,8 +46,9 @@ public class CharacterModel {
     public String getName() {
         return name;
     }
-
-
+    public String getKey() {
+        return key;
+    }
 
     public String getGender() {
         return gender;
@@ -55,7 +58,7 @@ public class CharacterModel {
         return hair;
     }
 
-    public String getEyeColor() {
+    public String getEyes() {
         return eyes;
     }
 
