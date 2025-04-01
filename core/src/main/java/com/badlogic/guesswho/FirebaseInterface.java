@@ -21,4 +21,7 @@ public interface FirebaseInterface {
     void createGameSession(String gamePin, String username);
     void joinGameSession(String gamePin, String username, JoinGameCallback joinGameCallback);
     void saveSelectedCharacter(String gamePin, String username, String characterName);
+    void createQuestion(String question);
+    void readQuestion();
+
 }

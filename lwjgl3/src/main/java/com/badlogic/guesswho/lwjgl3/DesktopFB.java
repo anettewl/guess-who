@@ -1,18 +1,20 @@
 package com.badlogic.guesswho.lwjgl3;
 
 import com.badlogic.guesswho.FirebaseInterface;
+import com.badlogic.guesswho.model.CharacterModel;
 import com.badlogic.guesswho.model.QuestionsModel;
 
 import java.util.List;
 import java.util.function.Consumer;
 import com.badlogic.guesswho.utils.FirebaseUserCallback;
 import com.badlogic.guesswho.utils.GamePinCallback;
+import com.badlogic.guesswho.utils.JoinGameCallback;
 
 public class DesktopFB implements FirebaseInterface {
 
 
     @Override
-    public void FirebaseTest(String username) {
+    public void getRandomCharacter(Consumer<CharacterModel> callback) {
     }
     public void getRandomCharacter() {
     }
@@ -35,8 +37,7 @@ public class DesktopFB implements FirebaseInterface {
     }
 
     @Override
-    public void joinGameSession(String gamePin, String username) {
-
+    public void joinGameSession(String gamePin, String username, JoinGameCallback joinGameCallback) {
     }
 //    @Override
 //    public void SetOnValueBasedListener() {

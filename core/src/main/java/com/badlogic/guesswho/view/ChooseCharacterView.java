@@ -152,8 +152,12 @@ public class ChooseCharacterView {
         stage.act(Gdx.graphics.getDeltaTime());
         stage.draw();
     }
-    public void enableStartButton(boolean enable) {
+    public void enableButton(boolean enable) {
         chooseButton.setDisabled(!enable);
+    }
+
+    public Character getSelectedCharacter() {
+        return selectedCharacter;
     }
 
     public void dispose() {
@@ -179,7 +183,7 @@ public class ChooseCharacterView {
         return stage;
     }
 
-    public TextButton getChooseButton() {
+    public TextButton getButton() {
         return chooseButton;
     }
 
@@ -208,7 +212,7 @@ public class ChooseCharacterView {
                     selectedCharacter = null;
                     selectedCardTable.setBackground((Drawable) null);
                     selectedCardTable = null;
-                    enableStartButton(false);
+                    enableButton(false);
                 } else {
                     if (selectedCardTable != null) {
                         selectedCardTable.setBackground((Drawable) null);
@@ -223,7 +227,7 @@ public class ChooseCharacterView {
                     borderDrawable.setTopHeight(20);
                     borderDrawable.setBottomHeight(5);
                     cardTable.setBackground(borderDrawable);
-                    enableStartButton(true);
+                    enableButton(true);
                 }
                 return true;
             }
