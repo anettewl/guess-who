@@ -56,7 +56,12 @@ public class CreateGameState extends State{
         view.getStartButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                //TODO: Connect to game
+                String gameCode = view.getGameCode();
+
+                Gdx.app.postRunnable(() -> {
+                    Gdx.input.setInputProcessor(null); // Clear input processor
+                    gsm.set(new ChooseCharacterState(gsm, gameCode));
+                });
             }
         });
     }

@@ -3,7 +3,7 @@ package com.badlogic.guesswho.model;
 import java.security.SecureRandom;
 
 public class GamePinGenerator {
-    private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    private static final String CHARACTERS = "abcdefghijklmnopqrstuvwxyz0123456789";
     private static final int PIN_LENGTH = 6;
     private static final SecureRandom RANDOM = new SecureRandom();
 

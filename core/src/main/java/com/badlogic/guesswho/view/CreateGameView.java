@@ -25,7 +25,7 @@ public class CreateGameView {
     private final Texture title;
     private final BitmapFont font;
     private final BitmapFont bigBoldFont;
-    GamePinModel gamePinModel;
+
     // CheckBox for shared pin
     private final CheckBox sharedPinCheckBox;
 
@@ -134,6 +134,10 @@ public class CreateGameView {
 
     public void setGameCode(String code) {
         gameCodeLabel.setText(code);
+    }
+
+    public String getGameCode() {
+        return gameCodeLabel.getText().toString();
     }
 
     public void render() {
