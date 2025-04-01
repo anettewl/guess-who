@@ -12,6 +12,7 @@ import com.badlogic.guesswho.model.QuestionsModel;
 import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.utils.FirebaseUserCallback;
 import com.badlogic.guesswho.utils.GamePinCallback;
+import com.badlogic.guesswho.utils.JoinGameCallback;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -167,7 +168,7 @@ public class AndroidFB implements FirebaseInterface {
         sessionRef.setValue(new GameSession(username));
     }
 
-    public void joinGameSession(String gamePin, String username){
+    public void joinGameSession(String gamePin, String username, JoinGameCallback callback){
         DatabaseReference sessionRef = gamesessionRef.child(gamePin).child("players");
 
         sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -176,14 +177,15 @@ public class AndroidFB implements FirebaseInterface {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists() && snapshot.getChildrenCount() < 2) {
                     sessionRef.child("player2").setValue(username);
+                    callback.onSuccess();
                 } else {
-                    DatabaseError.fromException(new Exception("Game full or does not exist."));
+                    callback.onError("The game is full or does not exist.");
                 }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Log.e("Session", "Error loading game session", error.toException());
+                callback.onError("Error loading game session:" + error.getMessage());
             }
         });
     }

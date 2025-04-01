@@ -4,13 +4,12 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
-import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.controller.LeaderboardButtonController;
+import com.badlogic.guesswho.utils.JoinGameCallback;
 import com.badlogic.guesswho.view.JoinGameView;
-import com.badlogic.guesswho.view.LoginView;
 
 public class JoinGameState extends State {
 
@@ -20,6 +19,7 @@ public class JoinGameState extends State {
     private final LeaderboardButtonController leaderboardButtonController;
 
     private final HelpButtonController helpButtonController;
+    private final FirebaseInterface FBI = GuessWho.instance.FBI;
 
     public JoinGameState(GameStateManager gsm) {
         super(gsm);
@@ -55,11 +55,23 @@ public class JoinGameState extends State {
                     // If username is valid, go to next state:
                     // TODO: Connect to backend
 //                    gsm.set(new GameModeState(gsm));
+                    FBI.joinGameSession(gameCode, GuessWho.instance.getCurrentUser().getUsername(), new JoinGameCallback() {
+                        @Override
+                        public void onSuccess() {
+                            Gdx.app.postRunnable(() -> gsm.set(new ChooseCharacterState(gsm, gameCode)));
+                        }
+
+                        @Override
+                        public void onError(String errorMessage) {
+                            Gdx.app.postRunnable(() -> view.showErrorMessage(errorMessage));
+                        }
+                    });
 
                 } else {
                     // Otherwise show error
                     view.showErrorMessage("The game code you entered\n is not valid");
                 }
+
             }
         });
     }
