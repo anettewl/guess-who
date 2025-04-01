@@ -20,6 +20,7 @@ import com.badlogic.guesswho.model.CharacterManager;
 import com.badlogic.guesswho.model.QuestionsModel;
 import com.badlogic.guesswho.utils.FontUtils;
 
+
 import java.util.List;
 
 public class SingleplayerView {
@@ -49,8 +50,12 @@ public class SingleplayerView {
     private final BitmapFont fontSelected;
 
     private final Table scrollContainer;
+    private Texture scrollPaneTexture;
+
+
 
     private Label selectedLabel = null;
+    private final PopUpView popupView;
 
     public SingleplayerView() {
         sb = new SpriteBatch();
@@ -60,6 +65,8 @@ public class SingleplayerView {
         grid = new Texture("GameFeatures/GridView.png");
         title = new Texture("SubTitles/ChooseQuestion.png");
         placeholderBg = new Texture("GameFeatures/PlaceholderQuestion.png");
+        popupView = new PopUpView();
+        popupView.addToStage(stage);
 
         characterManager = new CharacterManager(false);
         shapeRenderer = new ShapeRenderer();
@@ -99,6 +106,7 @@ public class SingleplayerView {
         Drawable guessUpDrawable   = new TextureRegionDrawable(new TextureRegion(guessUpTexture));
         Drawable guessDownDrawable = new TextureRegionDrawable(new TextureRegion(guessDownTexture));
 
+
         TextButton.TextButtonStyle guessStyle = new TextButton.TextButtonStyle();
         guessStyle.font = font;
         guessStyle.up   = guessUpDrawable;
@@ -113,6 +121,7 @@ public class SingleplayerView {
         guessButton.setSize(guessButtonWidth, guessButtonHeight);
         guessButton.setPosition(guessButtonX, guessButtonY);
 
+
         stage.addActor(sendButton);
         stage.addActor(guessButton);
     }
@@ -125,12 +134,17 @@ public class SingleplayerView {
         scrollPane.setScrollingDisabled(true, false);
         scrollPane.setFadeScrollBars(false);
 
+        scrollPaneTexture = new Texture(Gdx.files.internal("GameFeatures/ScrollBar.png"));
+        TextureRegionDrawable scrollPaneBackground = new TextureRegionDrawable(new TextureRegion(scrollPaneTexture));
         TextureRegionDrawable background = new TextureRegionDrawable(new TextureRegion(placeholderBg));
         ScrollPane.ScrollPaneStyle scrollStyle = new ScrollPane.ScrollPaneStyle();
         scrollStyle.background = background;
+        scrollStyle.vScrollKnob = scrollPaneBackground;
         scrollPane.setStyle(scrollStyle);
-
+        scrollPane.setFadeScrollBars(false);
         Table container = new Table();
+
+
 
         float width = GuessWho.WIDTH * 0.85f;
         float height = width * (275f / 343f);
@@ -188,6 +202,7 @@ public class SingleplayerView {
         helpButtonView.render(sb);
         pauseButtonView.render(sb);
 
+
         float gridWidth = GuessWho.WIDTH * 0.90f;
         float gridHeight = GuessWho.HEIGHT * 0.45f;
         float gridX = (GuessWho.WIDTH - gridWidth) / 2f;
@@ -201,10 +216,9 @@ public class SingleplayerView {
         sb.draw(title, titleX, titleY, titleWidth, titleHeight);
         sb.end();
 
-        stage.act(Gdx.graphics.getDeltaTime());
-        stage.draw();
 
         characterManager.render(sb, shapeRenderer);
+
 
         if (Gdx.input.justTouched()) {
             float inputX = Gdx.input.getX();
@@ -223,7 +237,10 @@ public class SingleplayerView {
                 }
             }
         }
+        stage.act(Gdx.graphics.getDeltaTime());
+        stage.draw();
     }
+
 
     public void dispose() {
         grid.dispose();
@@ -237,6 +254,8 @@ public class SingleplayerView {
         characterManager.dispose();
         shapeRenderer.dispose();
         stage.dispose();
+        scrollPaneTexture.dispose();
+
     }
 
     public HelpButtonView getHelpButtonView() {
@@ -261,5 +280,8 @@ public class SingleplayerView {
 
     public String getSelectedQuestion() {
         return selectedLabel != null ? selectedLabel.getText().toString() : null;
+    }
+    public PopUpView getPopupView() {
+        return popupView;
     }
 }

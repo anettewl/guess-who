@@ -9,25 +9,12 @@ import com.badlogic.guesswho.utils.FirebaseUserCallback;
 
 public class DesktopFB implements FirebaseInterface {
 
-    @Override
-    public void SomeFunction() {
-        System.out.println("bruh");
-    }
 
-    @Override
-    public void FirebaseTest() {
-
-    }
     public void getRandomCharacter() {
     }
 
     @Override
     public void getQuestions(Consumer<List<QuestionsModel>> callback) {
-
-    }
-
-    @Override
-    public void loginOrCreateUser(String username, FirebaseUserCallback callback) {
 
     }
 

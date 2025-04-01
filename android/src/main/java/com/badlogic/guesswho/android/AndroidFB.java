@@ -22,6 +22,7 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class AndroidFB implements FirebaseInterface {
@@ -39,25 +40,11 @@ public class AndroidFB implements FirebaseInterface {
         questionsRef = database.getReference("Questions");
         gamesessionRef = database.getReference("Gamesessions");
     }
-    @Override
-    public void SomeFunction() {
-        Log.d("Test", "Function called successfully!");
-    }
-
-    @Override
-    public void FirebaseTest(String username) {
-        if (myRef != null){
-            myRef.setValue("Firebase test string");
-        } else {
-            System.out.println("Database reference was not set");
-        }
-    }
-
 
     /**
      * Get a random character from the database
      */
-    public void getRandomCharacter() {
+    public void getRandomCharacter(Consumer<CharacterModel> callback) {
         charactersRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -71,6 +58,8 @@ public class AndroidFB implements FirebaseInterface {
                 if (!characterList.isEmpty()) {
                     Random random = new Random();
                     CharacterModel randomCharacter = characterList.get(random.nextInt(characterList.size()));
+                    callback.accept(randomCharacter);
+                    System.out.println("Guess this one: " + randomCharacter.getName());
 
                     Log.d("Character", "Random character: " + randomCharacter.getName() + " (hair: " + randomCharacter.getHair()+")");
 
@@ -85,6 +74,7 @@ public class AndroidFB implements FirebaseInterface {
             }
         });
     }
+
 
     /**
      * Get all questions from the database
