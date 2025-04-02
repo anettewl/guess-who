@@ -86,6 +86,10 @@ public class CharacterManager {
         }
     }
 
+    public void render(SpriteBatch sb, ShapeRenderer shapeRenderer, boolean isWinner) {
+        bottomCharacterCard.render(sb, shapeRenderer);
+    }
+
     public void dispose() {
         for (CharacterCard card : characterCards) {
             card.dispose();
@@ -117,4 +121,22 @@ public class CharacterManager {
             bottomHeight,
             true);
     }
+
+    public void setWinningCharacterCard(Character character) {
+        float bottomWidth = 385;
+        float bottomHeight = bottomWidth * (400/346f);
+        float bottomX = GuessWho.WIDTH/2f - bottomWidth/2f;
+        float bottomY = GuessWho.HEIGHT/2f;
+
+        bottomCharacterCard = new CharacterCard(
+            character,
+            bottomY,
+            bottomX,
+            bottomWidth,
+            bottomHeight,
+            true);
+    }
+
+
+
 }

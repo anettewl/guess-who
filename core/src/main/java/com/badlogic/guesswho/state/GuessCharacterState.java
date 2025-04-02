@@ -33,7 +33,7 @@ public class GuessCharacterState  extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 if (view.getSelectedCharacter().getName().equals(character.getName())) {
-                    gsm.set(new EndGameState(gsm,true));
+                    gsm.set(new EndGameState(gsm,true, character.getName()));
                 } else {
                     view.getPopupView().showPopup("You guessed the \nwrong character", false,3f);
 
@@ -59,7 +59,7 @@ public class GuessCharacterState  extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 if (view.getSelectedCharacter().getName().equals(characterName)) {
-                    gsm.set(new EndGameState(gsm,true));
+                    gsm.set(new EndGameState(gsm,true, characterName));
                 } else {
                     view.getPopupView().showPopup("You guessed the \nwrong character", false,3f);
 
