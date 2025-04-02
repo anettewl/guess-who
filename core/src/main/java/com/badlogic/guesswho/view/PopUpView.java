@@ -105,5 +105,20 @@ public class PopUpView {
             }
         }, 2);
     }
+    public void showPopup(String message, boolean isYes, float delay) {
+        messageLabel.setStyle(isYes ? greenStyle : redStyle);
+        messageLabel.setText(message);
+
+        popupImage.setVisible(true);
+        container.setVisible(true);
+
+        Timer.schedule(new Timer.Task() {
+            @Override
+            public void run() {
+                popupImage.setVisible(false);
+                container.setVisible(false);
+            }
+        }, delay);
+    }
 }
 

@@ -1,5 +1,7 @@
 package com.badlogic.guesswho.state;
 
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.controller.PauseButtonController;
 import com.badlogic.guesswho.model.Character;
@@ -42,6 +44,13 @@ public class MultiPlayerState extends State {
         // Handles the "Pause" button press and switches to the LoginState.
         view.getPauseButtonView().setClickListener(() -> {
             pauseButtonController.onPausePressed();
+        });
+
+        view.getGuessButton().addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+//                gsm.push(new GuessCharacterState(gsm));
+            }
         });
     }
 

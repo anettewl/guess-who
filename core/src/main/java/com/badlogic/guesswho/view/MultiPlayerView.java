@@ -2,14 +2,20 @@ package com.badlogic.guesswho.view;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.model.Character;
 import com.badlogic.guesswho.model.CharacterManager;
+import com.badlogic.guesswho.utils.FontUtils;
 
 
 public class MultiPlayerView {
@@ -24,7 +30,10 @@ public class MultiPlayerView {
     private final Texture yesButton;
     private final Texture typeField;
 
-    private final Texture guessButton;
+    private final Texture guessUpTexture;
+    private final Texture guessDownTexture;
+    private final TextButton guessButton;
+    private final BitmapFont font;
     private final CharacterManager characterManager;
     private final ShapeRenderer shapeRenderer;
 
@@ -56,11 +65,35 @@ public class MultiPlayerView {
         noButton = new Texture("Buttons/NoButton.png");
         yesButton = new Texture("Buttons/YesButton.png");
         typeField = new Texture("GameFeatures/TypeField.png");
-        guessButton = new Texture("Buttons/GuessCharacter.png");
         characterManager = new CharacterManager(true, gamePin);
         shapeRenderer = new ShapeRenderer();
         helpButtonView = new HelpButtonView();
         pauseButtonView = new PauseButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+
+        font = FontUtils.createFont("fonts/Quicksand-SemiBold.ttf", 50);
+
+        // Guess button setup
+        guessUpTexture   = new Texture(Gdx.files.internal("Buttons/GuessCharacter.png"));
+        guessDownTexture = new Texture(Gdx.files.internal("ButtonsClicked/GuessCharacter.png"));
+        Drawable guessUpDrawable   = new TextureRegionDrawable(new TextureRegion(guessUpTexture));
+        Drawable guessDownDrawable = new TextureRegionDrawable(new TextureRegion(guessDownTexture));
+
+
+        TextButton.TextButtonStyle guessStyle = new TextButton.TextButtonStyle();
+        guessStyle.font = font;
+        guessStyle.up   = guessUpDrawable;
+        guessStyle.down = guessDownDrawable;
+
+        float guessButtonWidth = GuessWho.WIDTH * 0.40f;
+        float guessButtonHeight = guessButtonWidth * (39f / 92f);
+        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 3f / 4f; //set button on the right side of the screen
+        float guessButtonY =  GuessWho.HEIGHT * 0.12f;
+
+        guessButton = new TextButton("", guessStyle);
+        guessButton.setSize(guessButtonWidth, guessButtonHeight);
+        guessButton.setPosition(guessButtonX, guessButtonY);
+
+        stage.addActor(guessButton);
         characterManager.setBottomCharacterCard(GuessWho.instance.getChosenCharacter());
     }
 
@@ -76,15 +109,6 @@ public class MultiPlayerView {
         float gridY = GuessWho.HEIGHT * 0.30f;
 
         sb.draw(grid, gridX, gridY, gridWidth, gridHeight);
-
-        float guessButtonWidth = GuessWho.WIDTH * 0.40f;
-        float guessButtonHeight = guessButtonWidth * (39f / 92f);
-        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 6f / 7f;
-        float guessButtonY =  GuessWho.HEIGHT * 0.12f;
-
-        sb.draw(guessButton, guessButtonX, guessButtonY, guessButtonWidth, guessButtonHeight);
-
-
 
         if (role == Role.SENDER) {
             float scaleFactor = 0.9f;
@@ -136,6 +160,7 @@ public class MultiPlayerView {
         }
 
         sb.end();
+        stage.draw();
 
         characterManager.render(sb, shapeRenderer);
     }
@@ -149,6 +174,8 @@ public class MultiPlayerView {
         title.dispose();
         yesButton.dispose();
         noButton.dispose();
+        guessUpTexture.dispose();
+        guessDownTexture.dispose();
         typeField.dispose();
         characterManager.dispose();
         shapeRenderer.dispose();
@@ -162,4 +189,9 @@ public class MultiPlayerView {
     public PauseButtonView getPauseButtonView() {
         return pauseButtonView;
     }
+
+    public TextButton getGuessButton() {
+        return guessButton;
+    }
+
 }
