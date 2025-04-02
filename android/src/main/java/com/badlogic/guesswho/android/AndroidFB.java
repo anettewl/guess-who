@@ -173,7 +173,7 @@ public class AndroidFB implements FirebaseInterface {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists() && snapshot.getChildrenCount() < 2) {
-                    sessionRef.child("player2").setValue(username);
+                    sessionRef.child("Player2").setValue(username);
                     callback.onSuccess();
                 } else {
                     callback.onError("The game is full or does not exist.");
