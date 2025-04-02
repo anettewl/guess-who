@@ -7,9 +7,9 @@ import com.badlogic.gdx.math.Rectangle;
 
 
 
-public class PauseButtonView {
+public class QuitButtonView {
 
-    private final Texture pauseButton;
+    private final Texture quitButton;
     private final Rectangle bounds;
 
 
@@ -24,15 +24,15 @@ public class PauseButtonView {
      * @param x The X position of the button.
      * @param y The Y position of the button.
      */
-    public PauseButtonView(float x, float y) {
-        pauseButton = new Texture("Buttons/Pause.png");
+    public QuitButtonView(float x, float y) {
+        quitButton = new Texture("Buttons/Stop.png");
         float size = 95f;
 
         bounds = new Rectangle(x, y, size, size);
     }
 
     /**
-     * Sets the click listener for the pause button.
+     * Sets the click listener for the quit button.
      * @param listener This listener will be triggered when the user taps inside the button's bounds.
      */
     public void setClickListener(ClickListener listener) {
@@ -44,7 +44,7 @@ public class PauseButtonView {
      * @param sb  The SpriteBatch used for rendering.
      */
     public void render(SpriteBatch sb) {
-        sb.draw(pauseButton, bounds.x, bounds.y, bounds.width, bounds.height);
+        sb.draw(quitButton, bounds.x, bounds.y, bounds.width, bounds.height);
 
         if (Gdx.input.justTouched()) {
             float x = Gdx.input.getX();
@@ -56,6 +56,6 @@ public class PauseButtonView {
     }
 
     public void dispose() {
-        pauseButton.dispose();
+        quitButton.dispose();
     }
 }

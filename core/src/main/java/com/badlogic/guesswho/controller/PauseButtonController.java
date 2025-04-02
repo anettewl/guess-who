@@ -1,7 +1,7 @@
 package com.badlogic.guesswho.controller;
 
 import com.badlogic.guesswho.state.GameStateManager;
-import com.badlogic.guesswho.state.PauseState;
+import com.badlogic.guesswho.state.QuitState;
 public class PauseButtonController {
         private final GameStateManager gsm;
         public PauseButtonController(GameStateManager gsm) {
@@ -10,7 +10,7 @@ public class PauseButtonController {
 
         // Handles the "Pause" button press and switches to the PauseState.
         public void onPausePressed() {
-            gsm.push(new PauseState(gsm));
+            gsm.push(new QuitState(gsm));
         }
     }
 

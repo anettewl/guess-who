@@ -11,9 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
-import com.badlogic.guesswho.model.Character;
 import com.badlogic.guesswho.model.CharacterManager;
 import com.badlogic.guesswho.utils.FontUtils;
 
@@ -42,7 +40,7 @@ public class MultiPlayerView {
 
     private HelpButtonView helpButtonView;
 
-    private PauseButtonView pauseButtonView;
+    private QuitButtonView quitButtonView;
 
     private Role role;
 
@@ -68,7 +66,7 @@ public class MultiPlayerView {
         characterManager = new CharacterManager(true, gamePin);
         shapeRenderer = new ShapeRenderer();
         helpButtonView = new HelpButtonView();
-        pauseButtonView = new PauseButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+        quitButtonView = new QuitButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
 
         font = FontUtils.createFont("fonts/Quicksand-SemiBold.ttf", 50);
 
@@ -101,7 +99,7 @@ public class MultiPlayerView {
         sb.begin();
 
         helpButtonView.render(sb);
-        pauseButtonView.render(sb);
+        quitButtonView.render(sb);
 
         float gridWidth = GuessWho.WIDTH * 0.90f;
         float gridHeight = GuessWho.HEIGHT * 0.45f;
@@ -203,8 +201,8 @@ public class MultiPlayerView {
         return helpButtonView;
     }
 
-    public PauseButtonView getPauseButtonView() {
-        return pauseButtonView;
+    public QuitButtonView getPauseButtonView() {
+        return quitButtonView;
     }
 
     public TextButton getGuessButton() {
