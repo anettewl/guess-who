@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.model.Character;
 import com.badlogic.guesswho.model.CharacterManager;
 
 
@@ -36,13 +37,12 @@ public class MultiPlayerView {
 
     private Role role;
 
-
     public enum Role {
         SENDER,
         RECEIVER
     }
 
-    public MultiPlayerView(Role role) {
+    public MultiPlayerView(Role role, String gamePin) {
         this.role = role;
 
         sb = new SpriteBatch();
@@ -57,10 +57,11 @@ public class MultiPlayerView {
         yesButton = new Texture("Buttons/YesButton.png");
         typeField = new Texture("GameFeatures/TypeField.png");
         guessButton = new Texture("Buttons/GuessCharacter.png");
-        characterManager = new CharacterManager(true);
+        characterManager = new CharacterManager(true, gamePin);
         shapeRenderer = new ShapeRenderer();
         helpButtonView = new HelpButtonView();
         pauseButtonView = new PauseButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+        characterManager.setBottomCharacterCard(GuessWho.instance.getChosenCharacter());
     }
 
     public void render() {
@@ -78,7 +79,7 @@ public class MultiPlayerView {
 
         float guessButtonWidth = GuessWho.WIDTH * 0.40f;
         float guessButtonHeight = guessButtonWidth * (39f / 92f);
-        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 3f / 4f; //set button on the right side of the screen
+        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 6f / 7f;
         float guessButtonY =  GuessWho.HEIGHT * 0.12f;
 
         sb.draw(guessButton, guessButtonX, guessButtonY, guessButtonWidth, guessButtonHeight);

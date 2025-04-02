@@ -12,9 +12,9 @@ public class GuessCharacterState  extends State {
     private final HomeButtonController homeController;
     private final HelpButtonController helpController;
 
-    public GuessCharacterState(GameStateManager gsm) {
+    public GuessCharacterState(GameStateManager gsm, String gamePin) {
         super(gsm);
-        this.view = new GuessCharacterView();
+        this.view = new GuessCharacterView(gamePin);
         this.helpController = new HelpButtonController(gsm);
         this.homeController = new HomeButtonController(gsm);
 

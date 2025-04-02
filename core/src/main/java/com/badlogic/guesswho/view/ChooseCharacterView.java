@@ -49,7 +49,7 @@ public class ChooseCharacterView {
     private Table selectedCardTable = null;
 
 
-    public ChooseCharacterView() {
+    public ChooseCharacterView(String gamePin) {
         sb = new SpriteBatch();
         stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
         Gdx.input.setInputProcessor(stage);
@@ -59,7 +59,7 @@ public class ChooseCharacterView {
         chooseButtonDownTexture = new Texture("ButtonsClicked/ChooseClicked.png");
         chooseButtonGrayTexture = new Texture("Buttons/ChooseGray.png");
         scrollBackground = new Texture("GameFeatures/PlaceholderQuestion.png");
-        characterManager = new CharacterManager(false);
+        characterManager = new CharacterManager(false, gamePin);
 
         homeButtonView = new HomeButtonView();
         helpButtonView = new HelpButtonView();

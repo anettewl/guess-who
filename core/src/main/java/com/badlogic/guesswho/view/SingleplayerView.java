@@ -68,7 +68,7 @@ public class SingleplayerView {
         popupView = new PopUpView();
         popupView.addToStage(stage);
 
-        characterManager = new CharacterManager(false);
+        characterManager = new CharacterManager(false, null);
         shapeRenderer = new ShapeRenderer();
 
         helpButtonView = new HelpButtonView();

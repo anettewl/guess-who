@@ -23,5 +23,6 @@ public interface FirebaseInterface {
     void saveSelectedCharacter(String gamePin, String username, String characterName);
     void createQuestion(String question);
     void readQuestion();
+    void getChosenCharacter(String gamePin, Consumer<String> callback);
 
 }

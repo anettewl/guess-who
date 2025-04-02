@@ -2,14 +2,16 @@ package com.badlogic.guesswho.state;
 
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.controller.PauseButtonController;
+import com.badlogic.guesswho.model.Character;
+import com.badlogic.guesswho.model.CharacterManager;
+import com.badlogic.guesswho.view.CharacterCard;
 import com.badlogic.guesswho.view.MultiPlayerView.Role;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.viewport.FitViewport;
-import com.badlogic.gdx.utils.viewport.Viewport;
-import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.view.MultiPlayerView;
-import com.badlogic.guesswho.view.SingleplayerView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MultiPlayerState extends State {
 
@@ -23,12 +25,12 @@ public class MultiPlayerState extends State {
     private final boolean SendQuestion;
 
 
-    public MultiPlayerState(GameStateManager gsm, boolean SendQuestion) {
+    public MultiPlayerState(GameStateManager gsm, boolean SendQuestion, String gamePin) {
         super(gsm);
         this.SendQuestion = SendQuestion;
         System.out.println("sendQuestion: " + this.SendQuestion);
         this.playerRole = SendQuestion ? Role.SENDER : Role.RECEIVER;
-        this.view = new MultiPlayerView(playerRole);
+        this.view = new MultiPlayerView(playerRole, gamePin);
         this.helpController = new HelpButtonController(gsm);
         this.pauseButtonController = new PauseButtonController(gsm);
 

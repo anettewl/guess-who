@@ -1,7 +1,10 @@
 package com.badlogic.guesswho.model;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.guesswho.FirebaseInterface;
+import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.view.CharacterCard;
 
 import java.util.ArrayList;
@@ -13,6 +16,11 @@ public class CharacterManager {
     private ArrayList<CharacterCard> characterCards;
     private ArrayList<Character> allCharacters;
     private boolean isMultiplayer;
+    private CharacterCard bottomCharacterCard;
+
+    private final FirebaseInterface FBI = GuessWho.instance.FBI;
+    private String gamePin;
+
 
     private static final float[][] SINGLEPLAYER_POSITIONS = {
         {104, 1970}, {334, 1970}, {562, 1970}, {794, 1970},
@@ -28,8 +36,9 @@ public class CharacterManager {
         {104, 806}, {334, 806}, {562, 806}, {794, 806}
     };
 
-    public CharacterManager(boolean isMultiplayer) {
+    public CharacterManager(boolean isMultiplayer, String gamePin) {
         this.isMultiplayer = isMultiplayer;
+        this.gamePin = gamePin;
         characterCards = new ArrayList<>();
         allCharacters = new ArrayList<>();
         loadCharacters();
@@ -64,7 +73,7 @@ public class CharacterManager {
             Character selectedCharacter = allCharacters.get(i);
             float x = positions[i][0];
             float y = positions[i][1];
-            characterCards.add(new CharacterCard(selectedCharacter, y, x));
+            characterCards.add(new CharacterCard(selectedCharacter, y, x, false));
         }
     }
 
@@ -72,11 +81,17 @@ public class CharacterManager {
         for (CharacterCard card : characterCards) {
             card.render(sb, shapeRenderer);
         }
+        if (gamePin != null) {
+            bottomCharacterCard.render(sb, shapeRenderer);
+        }
     }
 
     public void dispose() {
         for (CharacterCard card : characterCards) {
             card.dispose();
+        }
+        if (bottomCharacterCard != null) {
+            bottomCharacterCard.dispose();
         }
     }
 
@@ -86,5 +101,20 @@ public class CharacterManager {
 
     public List<Character> getAllCharacters() {
         return allCharacters;
+    }
+
+    public void setBottomCharacterCard(Character character) {
+        float bottomX = 130;
+        float bottomY = 230;
+        float bottomWidth = 346;
+        float bottomHeight = 400;
+
+        bottomCharacterCard = new CharacterCard(
+            character,
+            bottomY,
+            bottomX,
+            bottomWidth,
+            bottomHeight,
+            true);
     }
 }
