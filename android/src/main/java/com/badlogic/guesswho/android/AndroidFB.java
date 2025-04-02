@@ -315,4 +315,16 @@ public class AndroidFB implements FirebaseInterface {
             }
         });
     }
+
+    @Override
+    public void terminateGame(String gamePin) {
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin);
+        sessionRef.removeValue((error, ref) -> {
+            if (error != null) {
+                Log.e("Firebase", "Failed to terminate game: " + error.getMessage());
+            } else {
+                Log.d("Firebase", "Game session " + gamePin + " terminated.");
+            }
+        });
+    }
 }

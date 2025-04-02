@@ -25,4 +25,6 @@ public interface FirebaseInterface {
     void readQuestion();
     void getChosenCharacter(String gamePin, Consumer<String> callback);
 
+    void terminateGame(String gamePin);
+
 }
