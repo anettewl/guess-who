@@ -3,31 +3,26 @@ package com.badlogic.guesswho.state;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
-import com.badlogic.guesswho.controller.HelpButtonController;
+import com.badlogic.guesswho.controller.BackButtonController;
 import com.badlogic.guesswho.controller.HomeButtonController;
 import com.badlogic.guesswho.view.GuessCharacterView;
 
 public class GuessCharacterState  extends State {
     private final GuessCharacterView view;
     private final HomeButtonController homeController;
-    private final HelpButtonController helpController;
+    private final BackButtonController backController;
 
     public GuessCharacterState(GameStateManager gsm) {
         super(gsm);
         this.view = new GuessCharacterView();
-        this.helpController = new HelpButtonController(gsm);
+        this.backController = new BackButtonController(gsm);
         this.homeController = new HomeButtonController(gsm);
 
         // Handles the "Help" button press and switches to the LoginState.
-        view.getHelpButtonView().setClickListener(() -> {
-            helpController.onHelpPressed();
-        });
-
+        view.getBackButtonView().setClickListener(backController::onBackButtonPressed);
 
         // Handles the "Home" button press and switches to the LoginState.
-        view.getHomeButtonView().setClickListener(() -> {
-            homeController.onHomePressed();
-        });
+        view.getHomeButtonView().setClickListener(homeController::onHomePressed);
 
         view.getButton().addListener(new ChangeListener() {
             @Override

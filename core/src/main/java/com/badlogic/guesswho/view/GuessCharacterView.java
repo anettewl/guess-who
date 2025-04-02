@@ -35,7 +35,7 @@ public class GuessCharacterView extends ChooseCharacterView{
     private final Stage stage;
     private final SpriteBatch sb;
 
-    private final HelpButtonView helpButtonView;
+    private BackButtonView backButtonView;
     private final HomeButtonView homeButtonView;
 
     private BitmapFont font;
@@ -63,7 +63,7 @@ public class GuessCharacterView extends ChooseCharacterView{
         characterManager = new CharacterManager(false);
 
         homeButtonView = new HomeButtonView();
-        helpButtonView = new HelpButtonView();
+        backButtonView = new BackButtonView();
 
         // Fonts
         font = FontUtils.createFont("fonts/Quicksand-Bold.ttf", 40);
@@ -192,7 +192,7 @@ public class GuessCharacterView extends ChooseCharacterView{
     @Override
     public void render() {
         sb.begin();
-        helpButtonView.render(sb);
+        backButtonView.render(sb);
         homeButtonView.render(sb);
 
         float titleWidth = GuessWho.WIDTH * 0.85f;
@@ -236,11 +236,6 @@ public class GuessCharacterView extends ChooseCharacterView{
     }
 
     @Override
-    public HelpButtonView getHelpButtonView() {
-        return helpButtonView;
-    }
-
-    @Override
     public Stage getStage() {
         return stage;
     }
@@ -248,5 +243,9 @@ public class GuessCharacterView extends ChooseCharacterView{
     @Override
     public TextButton getButton() {
         return chooseButton;
+    }
+
+    public BackButtonView getBackButtonView() {
+        return backButtonView;
     }
 }

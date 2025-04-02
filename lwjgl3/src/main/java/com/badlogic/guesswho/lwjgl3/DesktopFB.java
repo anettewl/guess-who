@@ -12,11 +12,8 @@ import com.badlogic.guesswho.utils.JoinGameCallback;
 
 public class DesktopFB implements FirebaseInterface {
 
-
     @Override
     public void getRandomCharacter(Consumer<CharacterModel> callback) {
-    }
-    public void getRandomCharacter() {
     }
 
     @Override
@@ -38,6 +35,21 @@ public class DesktopFB implements FirebaseInterface {
 
     @Override
     public void joinGameSession(String gamePin, String username, JoinGameCallback joinGameCallback) {
+    }
+
+    @Override
+    public void saveSelectedCharacter(String gamePin, String username, String characterName) {
+
+    }
+
+    @Override
+    public void createQuestion(String question) {
+
+    }
+
+    @Override
+    public void readQuestion() {
+
     }
 //    @Override
 //    public void SetOnValueBasedListener() {
