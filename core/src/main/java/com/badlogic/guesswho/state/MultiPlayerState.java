@@ -1,9 +1,12 @@
 package com.badlogic.guesswho.state;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
-import com.badlogic.guesswho.controller.PauseButtonController;
 import com.badlogic.guesswho.model.Character;
 import com.badlogic.guesswho.model.CharacterManager;
 import com.badlogic.guesswho.view.CharacterCard;
@@ -11,6 +14,7 @@ import com.badlogic.guesswho.view.MultiPlayerView.Role;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.guesswho.view.MultiPlayerView;
+import com.badlogic.guesswho.view.PopUpQuitView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,27 +27,43 @@ public class MultiPlayerState extends State {
 
     private final HelpButtonController helpController;
 
-    private final PauseButtonController pauseButtonController;
     private final boolean SendQuestion;
+
+    private final PopUpQuitView quitPopup;
+    private final Stage quitPopupStage;
 
 
     public MultiPlayerState(GameStateManager gsm, boolean SendQuestion, String gamePin) {
         super(gsm);
         this.SendQuestion = SendQuestion;
         System.out.println("sendQuestion: " + this.SendQuestion);
+
         this.playerRole = SendQuestion ? Role.SENDER : Role.RECEIVER;
         this.view = new MultiPlayerView(playerRole, gamePin);
+
         this.helpController = new HelpButtonController(gsm);
-        this.pauseButtonController = new PauseButtonController(gsm);
+        this.quitPopupStage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
+        this.quitPopup = new PopUpQuitView(quitPopupStage);
 
         // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(() -> {
             helpController.onHelpPressed();
         });
 
-        // Handles the "Pause" button press and switches to the LoginState.
-        view.getPauseButtonView().setClickListener(() -> {
-            pauseButtonController.onPausePressed();
+        // Handles the "Quit" button press and switches to the LoginState.
+        view.getQuitButtonView().setClickListener(() -> {
+            quitPopup.setYesClickListener(() -> {
+                GuessWho.instance.FBI.terminateGame(gamePin);
+                gsm.set(new GameModeState(gsm));  // Return to menu
+            });
+
+            quitPopup.setNoClickListener(() -> {
+                quitPopup.hide();
+                Gdx.input.setInputProcessor(view.getStage());
+            });
+
+            quitPopup.show();
+            Gdx.input.setInputProcessor(quitPopupStage);
         });
 
         view.getGuessButton().addListener(new ChangeListener() {
@@ -67,10 +87,12 @@ public class MultiPlayerState extends State {
     @Override
     public void render(SpriteBatch sb) {
         view.render();
+        quitPopup.render();
     }
 
     @Override
     public void dispose() {
         view.dispose();
+        quitPopup.dispose();
     }
 }

@@ -40,7 +40,7 @@ public class QuitButtonView {
     }
 
     /**
-     * Renders the pause button and checks if it was clicked.
+     * Renders the quit button and checks if it was clicked.
      * @param sb  The SpriteBatch used for rendering.
      */
     public void render(SpriteBatch sb) {

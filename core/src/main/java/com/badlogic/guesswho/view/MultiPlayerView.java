@@ -44,6 +44,7 @@ public class MultiPlayerView {
 
     private Role role;
 
+
     public enum Role {
         SENDER,
         RECEIVER
@@ -133,7 +134,6 @@ public class MultiPlayerView {
 
             sb.draw(sendButton, sendButtonX, sendButtonY, sendButtonWidth, sendButtonHeight);
 
-
         } else if (role == Role.RECEIVER) {
             float scaleFactor = 0.9f;
 
@@ -154,7 +154,6 @@ public class MultiPlayerView {
 
             sb.draw(yesButton, yesButtonX, buttonY, buttonWidth, buttonHeight);
             sb.draw(noButton, noButtonX, buttonY, buttonWidth, buttonHeight);
-
         }
 
         sb.end();
@@ -181,8 +180,6 @@ public class MultiPlayerView {
     }
 
 
-
-
     public void dispose() {
         grid.dispose();
         sendButton.dispose();
@@ -197,11 +194,15 @@ public class MultiPlayerView {
         stage.dispose();
     }
 
+    public Stage getStage() {
+        return stage;
+    }
+
     public HelpButtonView getHelpButtonView() {
         return helpButtonView;
     }
 
-    public QuitButtonView getPauseButtonView() {
+    public QuitButtonView getQuitButtonView() {
         return quitButtonView;
     }
 

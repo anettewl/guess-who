@@ -68,9 +68,6 @@ public class PopUpQuitView {
         yesButton.setSize(buttonWidth, buttonHeight);
         noButton.setSize(buttonWidth, buttonHeight);
 
-        //yesButton.setSize(300, 110);
-        //noButton.setSize(300, 110);
-
         yesButton.setVisible(false);
         noButton.setVisible(false);
 
@@ -139,8 +136,6 @@ public class PopUpQuitView {
         noButton.remove();
         popupImage.remove();
         quitMessageLabel.remove();
-
     }
-
 
 }

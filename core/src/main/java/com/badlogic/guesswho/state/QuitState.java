@@ -17,8 +17,6 @@ public class QuitState extends State {
         Stage stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
         quitPopup = new PopUpQuitView(stage);
 
-        //State thisState = gsm.push(new SingleplayerState(gsm));
-
         quitPopup.setYesClickListener(() -> gsm.set(new GameModeState(gsm)));
         // No -> Return to the previous state (pop this state)
         quitPopup.setNoClickListener(() -> {

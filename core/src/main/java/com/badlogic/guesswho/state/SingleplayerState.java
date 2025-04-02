@@ -40,9 +40,6 @@ public class SingleplayerState extends State {
         super(gsm);
         this.quitPopupStage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
         this.quitPopup = new PopUpQuitView(quitPopupStage);
-
-        //this.quitPopup = quitPopup;
-        //this.quitPopupStage = quitPopupStage;
         this.view = new SingleplayerView();
         this.helpController = new HelpButtonController(gsm);
         this.questionsManager = new QuestionsManager();
@@ -51,11 +48,8 @@ public class SingleplayerState extends State {
 
         this.previousInput = view.getStage();
 
-
-
         // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(helpController::onHelpPressed);
-
 
         // Handles the "Quit" button press and switches to the LoginState.
         view.getQuitButtonView().setClickListener(() -> {
