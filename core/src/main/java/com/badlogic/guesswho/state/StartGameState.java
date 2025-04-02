@@ -59,13 +59,13 @@ public class StartGameState extends State {
                 // Handle "Create" button logic here.
                 FBI.generateUniqueGamePin(new GamePinCallback() {
                     @Override
-                    public void onPinGenerated(String pin) {
-                        GamePinModel gamePinModel = new GamePinModel(pin);
-                        createGameView.setGameCode(pin);
-                        FBI.createGameSession(pin, user.getUsername());
+                    public void onPinGenerated(String gamePin) {
+                        GamePinModel gamePinModel = new GamePinModel(gamePin);
+                        createGameView.setGameCode(gamePin);
+                        FBI.createGameSession(gamePin, user.getUsername());
                         System.out.println("Game Pin: " + gamePinModel.getGamePin());
 
-                        Gdx.app.postRunnable(() -> gsm.set(new CreateGameState(gsm, pin, SendQuestion)));
+                        Gdx.app.postRunnable(() -> gsm.set(new CreateGameState(gsm, gamePin, SendQuestion)));
                     }
 
                     @Override

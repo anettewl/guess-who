@@ -63,7 +63,7 @@ public class CreateGameState extends State{
 
                 Gdx.app.postRunnable(() -> {
                     Gdx.input.setInputProcessor(null); // Clear input processor
-                    gsm.set(new ChooseCharacterState(gsm, gameCode, SendQuestion));
+                    gsm.set(new ChooseCharacterState(gsm, gamePin, SendQuestion));
                 });
             }
         });

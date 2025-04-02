@@ -16,27 +16,38 @@ public class CharacterCard {
 
     private static final float WIDTH = 176;
     private static final float HEIGHT = 230;
+    private float width;
+    private float height;
 
     private float x, y;
     private BitmapFont font;
 
     private boolean crossedOut = false;
     private static final Texture crossTexture = new Texture("Characters/Cross.png");
+    private final boolean isBottomCharacter;
 
-    public CharacterCard(Character character, float y, float x) {
+    public CharacterCard(Character character, float y, float x, boolean isBottomCharacter) {
+        this(character, y, x, WIDTH, HEIGHT, false); // Call the new constructor with default size
+    }
+
+    public CharacterCard(Character character, float y, float x, float width, float height, boolean isBottomCharacter) {
         this.character = character;
         this.characterCard = new Texture(character.getImagePath());
         this.y = y;
         this.x = x;
+        this.width = width;
+        this.height = height;
+        this.isBottomCharacter = isBottomCharacter;
 
+        float fontSize = isBottomCharacter ? 30 : 15;
         font = FontUtils.createFont("fonts/Quicksand-Medium.ttf", 15, Color.BLACK);
-        font.getData().setScale(2.3f);
+        font.getData().setScale(isBottomCharacter ? 3.5f : 2.3f);
         font.setColor(0f, 0f, 0f, 1f);
     }
 
     public void render(SpriteBatch sb, ShapeRenderer shapeRenderer) {
         sb.begin();
-        sb.draw(characterCard, x, y, WIDTH, HEIGHT - 50);
+        sb.draw(characterCard, x, y, width, height - 50);
 
         if (crossedOut) {
             float crossWidth = WIDTH * 0.8f;
@@ -48,15 +59,17 @@ public class CharacterCard {
 
         sb.end();
 
+        float textFieldHeight = isBottomCharacter ? 80 : 50;
+
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
         shapeRenderer.setColor(Color.WHITE);
-        shapeRenderer.rect(x, y - 50, WIDTH, 50);
+        shapeRenderer.rect(x, y - textFieldHeight, width, textFieldHeight);
         shapeRenderer.end();
 
         sb.begin();
         GlyphLayout layout = new GlyphLayout(font, character.getName());
-        float textX = x + (WIDTH - layout.width) / 2;
-        float textY = y - 20;
+        float textX = x + (width - layout.width) / 2;
+        float textY = y - (textFieldHeight / 3);
         font.draw(sb, character.getName(), textX, textY);
         sb.end();
     }
