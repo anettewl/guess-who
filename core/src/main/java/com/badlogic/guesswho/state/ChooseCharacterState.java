@@ -9,6 +9,7 @@ import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.controller.HomeButtonController;
 
+import com.badlogic.guesswho.model.Character;
 import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.view.ChooseCharacterView;
 
@@ -26,7 +27,7 @@ public class ChooseCharacterState extends State {
         super(gsm);
         this.SendQuestion = SendQuestion;
         System.out.println("sendQuestion: " + this.SendQuestion);
-        this.view = new ChooseCharacterView();
+        this.view = new ChooseCharacterView(gamePin);
         this.helpController = new HelpButtonController(gsm);
         this.homeController = new HomeButtonController(gsm);
         this.user = GuessWho.instance.getCurrentUser();
@@ -45,15 +46,14 @@ public class ChooseCharacterState extends State {
         view.getButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                //System.out.println("Choose clicked");
-                if (view.getSelectedCharacter() != null) {
-                    String selectedCharacterName = view.getSelectedCharacter().getName();
+                Character chosenCharacter = view.getSelectedCharacter();
+                if (chosenCharacter != null) {
+                    String selectedCharacterName = chosenCharacter.getName();
 
                     // Save the selected character to Firebase
                     FBI.saveSelectedCharacter(gamePin, user.getUsername(), selectedCharacterName);
-                    System.out.println("Character " + selectedCharacterName + " selected for " + user.getUsername() + " in game: " + gamePin);
-
-                    Gdx.app.postRunnable(() -> gsm.set(new MultiPlayerState(gsm, SendQuestion)));
+                    GuessWho.instance.setChosenCharacter(chosenCharacter);
+                    Gdx.app.postRunnable(() -> gsm.set(new MultiPlayerState(gsm, SendQuestion, gamePin)));
                 }
             }
         });

@@ -4,6 +4,8 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.model.CharacterModel;
 import com.badlogic.guesswho.model.GamePinGenerator;
@@ -286,6 +288,30 @@ public class AndroidFB implements FirebaseInterface {
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 System.err.println("Firebase error: " + error.getMessage());
+            }
+        });
+    }
+
+    public void getChosenCharacter(String gamePin, Consumer<String> callback) {
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin).child("characters").child("Player1");
+
+        sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    String chosenCharacter = snapshot.getValue(String.class);
+                    callback.accept(chosenCharacter);
+                    Log.d("Firebase", "Fetched chosen character: " + chosenCharacter);
+                } else {
+                    Log.e("Firebase", "No chosen character found for Player1.");
+                    callback.accept("No character selected.");
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("Firebase", "Error fetching chosen character", error.toException());
+                callback.accept(null);
             }
         });
     }

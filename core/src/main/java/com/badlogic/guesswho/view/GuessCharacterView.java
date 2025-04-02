@@ -50,7 +50,8 @@ public class GuessCharacterView extends ChooseCharacterView{
 
     private final PopUpView popupView;
 
-    public GuessCharacterView() {
+    public GuessCharacterView(String gamePin) {
+        super(gamePin);
         // Stage & SpriteBatch
         sb = new SpriteBatch();
         stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
@@ -62,7 +63,7 @@ public class GuessCharacterView extends ChooseCharacterView{
         chooseButtonDownTexture = new Texture("ButtonsClicked/ConfirmGuess.png");
         chooseButtonGrayTexture = new Texture("Buttons/GuessGray.png");
         scrollBackground = new Texture("GameFeatures/PlaceholderQuestion.png");
-        characterManager = new CharacterManager(false);
+        characterManager = new CharacterManager(false, gamePin);
 
         homeButtonView = new HomeButtonView();
         backButtonView = new BackButtonView();

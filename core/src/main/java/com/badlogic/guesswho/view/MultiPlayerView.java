@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.model.Character;
 import com.badlogic.guesswho.model.CharacterManager;
 import com.badlogic.guesswho.utils.FontUtils;
 
@@ -45,13 +46,12 @@ public class MultiPlayerView {
 
     private Role role;
 
-
     public enum Role {
         SENDER,
         RECEIVER
     }
 
-    public MultiPlayerView(Role role) {
+    public MultiPlayerView(Role role, String gamePin) {
         this.role = role;
 
         sb = new SpriteBatch();
@@ -65,7 +65,7 @@ public class MultiPlayerView {
         noButton = new Texture("Buttons/NoButton.png");
         yesButton = new Texture("Buttons/YesButton.png");
         typeField = new Texture("GameFeatures/TypeField.png");
-        characterManager = new CharacterManager(true);
+        characterManager = new CharacterManager(true, gamePin);
         shapeRenderer = new ShapeRenderer();
         helpButtonView = new HelpButtonView();
         pauseButtonView = new PauseButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
@@ -94,6 +94,7 @@ public class MultiPlayerView {
         guessButton.setPosition(guessButtonX, guessButtonY);
 
         stage.addActor(guessButton);
+        characterManager.setBottomCharacterCard(GuessWho.instance.getChosenCharacter());
     }
 
     public void render() {
