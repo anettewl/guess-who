@@ -1,15 +1,19 @@
 package com.badlogic.guesswho.state;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
-import com.badlogic.guesswho.controller.PauseButtonController;
 import com.badlogic.guesswho.model.CharacterModel;
 import com.badlogic.guesswho.model.QuestionsManager;
 import com.badlogic.guesswho.model.QuestionsModel;
+import com.badlogic.guesswho.view.PopUpQuitView;
 import com.badlogic.guesswho.view.PopUpView;
 import com.badlogic.guesswho.view.SingleplayerView;
 
@@ -19,8 +23,10 @@ public class SingleplayerState extends State {
     private final SingleplayerView view;
 
     private final HelpButtonController helpController;
-
-    private final PauseButtonController pauseButtonController;
+    private final PopUpQuitView quitPopup;
+    private final Stage previousInput;
+    //private final Stage quitPopupStage;
+    Stage quitPopupStage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
 
     private final FirebaseInterface FBI;
 
@@ -32,12 +38,18 @@ public class SingleplayerState extends State {
 
     public SingleplayerState(GameStateManager gsm) {
         super(gsm);
+        this.quitPopupStage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
+        this.quitPopup = new PopUpQuitView(quitPopupStage);
+
+        //this.quitPopup = quitPopup;
+        //this.quitPopupStage = quitPopupStage;
         this.view = new SingleplayerView();
         this.helpController = new HelpButtonController(gsm);
-        this.pauseButtonController = new PauseButtonController(gsm);
         this.questionsManager = new QuestionsManager();
         FBI = GuessWho.instance.FBI;
         popUpView = new PopUpView();
+
+        this.previousInput = view.getStage();
 
 
 
@@ -45,8 +57,16 @@ public class SingleplayerState extends State {
         view.getHelpButtonView().setClickListener(helpController::onHelpPressed);
 
 
-        // Handles the "Pause" button press and switches to the LoginState.
-        view.getPauseButtonView().setClickListener(pauseButtonController::onPausePressed);
+        // Handles the "Quit" button press and switches to the LoginState.
+        view.getQuitButtonView().setClickListener(() -> {
+            quitPopup.setYesClickListener(() -> gsm.set(new GameModeState(gsm)));
+            quitPopup.setNoClickListener(() -> {
+                quitPopup.hide();
+                Gdx.input.setInputProcessor(previousInput); // ✅ Return control to the game stage
+            });
+            quitPopup.show();
+            Gdx.input.setInputProcessor(quitPopupStage);
+        });
 
         // Set up the listener for the "Send" button click.
         view.getGuessButton().addListener(new ChangeListener() {
@@ -132,12 +152,13 @@ public class SingleplayerState extends State {
     @Override
     public void render(SpriteBatch sb) {
         view.render();
-
+        quitPopup.render();
     }
 
     @Override
     public void dispose() {
 
         view.dispose();
+        quitPopup.dispose();
     }
 }

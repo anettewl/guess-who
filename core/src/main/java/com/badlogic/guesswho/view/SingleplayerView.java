@@ -44,7 +44,7 @@ public class SingleplayerView {
     private final SpriteBatch sb;
 
     private final HelpButtonView helpButtonView;
-    private final PauseButtonView pauseButtonView;
+    private final QuitButtonView quitButtonView;
 
     private final BitmapFont font;
     private final BitmapFont fontSelected;
@@ -72,7 +72,7 @@ public class SingleplayerView {
         shapeRenderer = new ShapeRenderer();
 
         helpButtonView = new HelpButtonView();
-        pauseButtonView = new PauseButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
+        quitButtonView = new QuitButtonView(GuessWho.WIDTH - 130, GuessWho.HEIGHT - 125);
 
         font = FontUtils.createFont("fonts/Quicksand-SemiBold.ttf", 50);
         fontSelected = FontUtils.createFont("fonts/Quicksand-Bold.ttf", 50);
@@ -200,7 +200,7 @@ public class SingleplayerView {
     public void render() {
         sb.begin();
         helpButtonView.render(sb);
-        pauseButtonView.render(sb);
+        quitButtonView.render(sb);
 
 
         float gridWidth = GuessWho.WIDTH * 0.90f;
@@ -262,8 +262,8 @@ public class SingleplayerView {
         return helpButtonView;
     }
 
-    public PauseButtonView getPauseButtonView() {
-        return pauseButtonView;
+    public com.badlogic.guesswho.view.QuitButtonView getQuitButtonView() {
+        return quitButtonView;
     }
 
     public Stage getStage() {
