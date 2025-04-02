@@ -346,7 +346,7 @@ public class AndroidFB implements FirebaseInterface {
                     callback.accept(chosenCharacter);
                     Log.d("Firebase", "Fetched chosen character: " + chosenCharacter);
                 } else {
-                    Log.e("Firebase", "No chosen character found for Player1.");
+                    Log.e("Firebase", "No chosen character found for Player"+player);
                     callback.accept("No character selected.");
                 }
             }

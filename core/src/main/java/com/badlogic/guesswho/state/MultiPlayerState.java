@@ -74,12 +74,14 @@ public class MultiPlayerState extends State {
                 if (GuessWho.instance.getPlayer().equals("1")) {
                     GuessWho.instance.FBI.getChosenCharacter("2", gamePin, opponentsCharacter -> {
                         Gdx.app.postRunnable(() -> {
+                            System.out.println("Player2"+opponentsCharacter);
                             gsm.push(new GuessCharacterState(gsm, gamePin, opponentsCharacter));
                         });
                     });
                 } else if (GuessWho.instance.getPlayer().equals("2")) {
                     GuessWho.instance.FBI.getChosenCharacter("1", gamePin, opponentsCharacter -> {
                         Gdx.app.postRunnable(() -> {
+                            System.out.println("Player1"+opponentsCharacter);
                             gsm.push(new GuessCharacterState(gsm, gamePin, opponentsCharacter));
                         });
                     });
