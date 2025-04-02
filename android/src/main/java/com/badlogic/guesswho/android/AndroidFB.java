@@ -335,8 +335,8 @@ public class AndroidFB implements FirebaseInterface {
         });
     }
 
-    public void getChosenCharacter(String gamePin, Consumer<String> callback) {
-        DatabaseReference sessionRef = gamesessionRef.child(gamePin).child("characters").child("Player1");
+    public void getChosenCharacter(String player, String gamePin, Consumer<String> callback) {
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin).child("characters").child("Player"+player);
 
         sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override

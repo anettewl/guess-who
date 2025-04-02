@@ -49,6 +49,7 @@ public class JoinGameState extends State {
         view.getJoinButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                GuessWho.instance.setPlayer("2");
                 String gameCode = view.getGameCodeField().getText();
                 System.out.println("Game code: " + gameCode);
                 // Clear out any old error message

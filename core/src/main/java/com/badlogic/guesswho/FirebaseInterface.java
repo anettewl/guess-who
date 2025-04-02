@@ -26,6 +26,6 @@ public interface FirebaseInterface {
     void readQuestion();
     void updateUserScore(String username, int newScore);
     void getTopUsers(Consumer<List<UserModel>> callback);
-    void getChosenCharacter(String gamePin, Consumer<String> callback);
+    void getChosenCharacter(String player, String gamePin, Consumer<String> callback);
     void terminateGame(String gamePin);
 }
