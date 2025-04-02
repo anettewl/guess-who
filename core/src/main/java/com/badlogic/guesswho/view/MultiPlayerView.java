@@ -86,7 +86,7 @@ public class MultiPlayerView {
 
         float guessButtonWidth = GuessWho.WIDTH * 0.40f;
         float guessButtonHeight = guessButtonWidth * (39f / 92f);
-        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 3f / 4f; //set button on the right side of the screen
+        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 6f / 7f;
         float guessButtonY =  GuessWho.HEIGHT * 0.12f;
 
         guessButton = new TextButton("", guessStyle);
@@ -163,6 +163,23 @@ public class MultiPlayerView {
         stage.draw();
 
         characterManager.render(sb, shapeRenderer);
+        if (Gdx.input.justTouched()) {
+            float inputX = Gdx.input.getX();
+            float inputY = Gdx.graphics.getHeight() - Gdx.input.getY(); // flip Y-axis
+
+            for (CharacterCard card : characterManager.getCharacterCards()) {
+                float cardX = card.getX();
+                float cardY = card.getY();
+                float width = 176;
+                float height = 180;
+
+                if (inputX >= cardX && inputX <= cardX + width &&
+                    inputY >= cardY && inputY <= cardY + height) {
+                    card.toggleCrossedOut();
+                    break;
+                }
+            }
+        }
     }
 
 
