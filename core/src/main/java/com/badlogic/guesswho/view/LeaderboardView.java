@@ -9,7 +9,13 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.guesswho.GuessWho;
+import com.badlogic.guesswho.model.LeaderboardManager;
+import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.utils.FontUtils;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class LeaderboardView {
 
@@ -22,6 +28,7 @@ public class LeaderboardView {
     private final Texture podium;
 
     private final BitmapFont font;
+    private final BitmapFont fontPodium;
 
     private String firstPlace = "1st Place";
     private String secondPlace = "2nd Place";
@@ -35,6 +42,10 @@ public class LeaderboardView {
     private final Stage stage;
     private final SpriteBatch sb;
 
+    private List<UserModel> topPlayers = new ArrayList<>();
+
+    private String currentUserScoreDisplay = "";
+
     public LeaderboardView() {
         title = new Texture("Titles/LeaderboardTitle.png");
         subTitle = new Texture("SubTitles/WhoHasWonTheMostGames.png");
@@ -44,8 +55,8 @@ public class LeaderboardView {
         helpButtonView = new HelpButtonView();
 
         //font = new BitmapFont();
-        font = FontUtils.createFont("fonts/Quicksand-Medium.ttf", 15, Color.BLACK);
-        font.getData().setScale(2.3f);
+        font = FontUtils.createFont("fonts/Quicksand-Medium.ttf", 48, Color.BLACK);
+        fontPodium = FontUtils.createFont("fonts/Quicksand-Medium.ttf", 42, Color.BLACK);
         font.setColor(0f, 0f, 0f, 1f);
 
         heading = FontUtils.createFont("fonts/Quicksand-Medium.ttf", 50, Color.BLACK);
@@ -54,6 +65,31 @@ public class LeaderboardView {
         stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
         Gdx.input.setInputProcessor(stage);
 
+    }
+
+    /**
+     * Sets the top three users in the leaderboard.
+     * @param top3 The top three users.
+     */
+    public void setTopThreeUsers(List<UserModel> top3) {
+        firstPlace = top3.size() > 0 ? top3.get(0).getUsername() : "";
+        secondPlace = top3.size() > 1 ? top3.get(1).getUsername() : "";
+        thirdPlace = top3.size() > 2 ? top3.get(2).getUsername() : "";
+    }
+
+
+    /**
+     * Sets the current user's score in the leaderboard.
+     * @param username The username of the current user.
+     * @param score The score of the current user.
+     */
+    public void setCurrentUserScore(String username, int score) {
+        this.currentUserScoreDisplay = "Your score: "  + score;
+    }
+
+
+    public void setTopUsers(List<UserModel> users) {
+        this.topPlayers = users;
     }
 
     public void render() {
@@ -84,7 +120,7 @@ public class LeaderboardView {
 
         sb.draw(podium, podiumX, podiumY, podiumWidth, podiumHeight);
 
-        float firstX = (podiumX + podiumWidth)/2f + 40;
+        float firstX = (podiumX + podiumWidth)/2f + 65;
         float firstY = podiumY + podiumHeight * 1.1f;
 
         float secondX = podiumX + podiumWidth * 0.055f;
@@ -93,21 +129,47 @@ public class LeaderboardView {
         float thirdX = podiumX + podiumWidth * 0.73f;
         float thirdY = podiumY + podiumHeight * 0.52f;
 
-        font.draw(sb, firstPlace, firstX, firstY);
-        font.draw(sb, secondPlace, secondX, secondY);
-        font.draw(sb, thirdPlace, thirdX, thirdY);
+        fontPodium.draw(sb, firstPlace, firstX, firstY);
+        fontPodium.draw(sb, secondPlace, secondX, secondY);
+        fontPodium.draw(sb, thirdPlace, thirdX, thirdY);
+
+        GlyphLayout layout = new GlyphLayout();
+        layout.setText(font, currentUserScoreDisplay);
+
+        float textX = (GuessWho.WIDTH - layout.width) / 2f;
+        float textY = podiumY - 40f;
+        font.draw(sb, layout, textX, textY);
+
 
         float headingX = GuessWho.WIDTH * 0.07f;
-        float headingY = GuessWho.HEIGHT * 0.48f;
+        float headingY = GuessWho.HEIGHT * 0.42f;
 
         heading.draw(sb, tableHeading, headingX, headingY);
 
         float tableWidth = GuessWho.WIDTH * 0.90f;
-        float tableHeight = GuessWho.HEIGHT * 0.40f;
+        float tableHeight = GuessWho.HEIGHT * 0.33f;
         float tableX = (GuessWho.WIDTH - tableWidth) / 2f;
-        float tableY = (GuessWho.HEIGHT - (tableHeight * 2) - 350f);
+        float tableY = (GuessWho.HEIGHT - (GuessWho.HEIGHT * 0.40f * 2) - 350f);
 
         sb.draw(tableBackground, tableX, tableY, tableWidth, tableHeight);
+
+        float entryStartY = tableY + tableHeight - 60f;
+        float lineSpacing = 70f;
+        float entryStartX = tableX + 40f;
+
+        for (int i = 0; i < topPlayers.size(); i++) {
+            UserModel user = topPlayers.get(i);
+
+            String rank = (i + 1) + ".";
+            String name = user.getUsername();
+            String score = String.valueOf(user.getScore());
+
+            float rowY = entryStartY - i * lineSpacing;
+
+            font.draw(sb, rank, entryStartX, entryStartY - i * lineSpacing);
+            font.draw(sb, name, entryStartX + 100f, rowY);
+            font.draw(sb, score, tableX + tableWidth - 120f, rowY);
+        }
 
         sb.end();
     }
@@ -117,6 +179,7 @@ public class LeaderboardView {
         subTitle.dispose();
         podium.dispose();
         font.dispose();
+        fontPodium.dispose();
         tableBackground.dispose();
     }
 

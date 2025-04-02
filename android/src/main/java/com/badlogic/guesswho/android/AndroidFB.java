@@ -22,6 +22,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -258,6 +259,48 @@ public class AndroidFB implements FirebaseInterface {
                 System.err.println("Firebase error: " + error.getMessage());
             }
         });
+    }
+
+    @Override
+    public void updateUserScore(String username, int newScore) {
+        database.getReference("users/" + username + "/score").setValue(newScore);
+    }
+
+    @Override
+    public void getTopUsers(Consumer<List<UserModel>> callback) {
+        database.getReference("users")
+            .addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    List<UserModel> users = new ArrayList<>();
+
+                    for (DataSnapshot userSnapshot : snapshot.getChildren()) {
+                        UserModel user = userSnapshot.getValue(UserModel.class);
+                        if (user != null) {
+                            users.add(user);
+                        }
+                    }
+
+                    // Optional: sort highest by score
+                    users.sort(Comparator.comparing(UserModel::getScore).reversed());
+
+                    if (users.size() > 10) {
+                        users = users.subList(0, 10);
+                    }
+
+
+                    callback.accept(users);
+                }
+
+
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError error) {
+                    System.err.println("Failed to load users: " + error.getMessage());
+                    callback.accept(new ArrayList<>());
+                }
+            });
+
     }
 
     /**

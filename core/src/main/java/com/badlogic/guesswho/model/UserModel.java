@@ -6,13 +6,18 @@ public class UserModel {
 
     public int score;
 
-    public UserModel() {}
+    public UserModel() {
+    }
 
     public UserModel(String username, int score) {
         this.username = username;
         this.score = score;
     }
-    
+
+    public UserModel(String username) {
+        this.username = username;
+    }
+
     // Getters and setters for username and score
 
     public String getUsername() {
@@ -23,11 +28,8 @@ public class UserModel {
         return score;
     }
 
+
     public void setUsername(String username) {
         this.username = username;
-    }
-
-    public void setScore(int score) {
-        this.score = score;
     }
 }

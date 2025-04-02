@@ -6,6 +6,7 @@ import com.badlogic.guesswho.model.QuestionsModel;
 import java.util.List;
 import java.util.function.Consumer;
 
+import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.utils.FirebaseUserCallback;
 import com.badlogic.guesswho.utils.GamePinCallback;
 import com.badlogic.guesswho.utils.JoinGameCallback;
@@ -23,8 +24,8 @@ public interface FirebaseInterface {
     void saveSelectedCharacter(String gamePin, String username, String characterName);
     void createQuestion(String question);
     void readQuestion();
+    void updateUserScore(String username, int newScore);
+    void getTopUsers(Consumer<List<UserModel>> callback);
     void getChosenCharacter(String gamePin, Consumer<String> callback);
-
     void terminateGame(String gamePin);
-
 }

@@ -1,9 +1,15 @@
 package com.badlogic.guesswho.state;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.controller.HomeButtonController;
+import com.badlogic.guesswho.model.LeaderboardManager;
+import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.view.LeaderboardView;
+
+import java.util.List;
 
 public class LeaderboardState extends State{
     private final LeaderboardView view;
@@ -28,6 +34,20 @@ public class LeaderboardState extends State{
         view.getHomeButtonView().setClickListener(() -> {
             homeController.onHomePressed();
         });
+
+        GuessWho.instance.FBI.getTopUsers(users -> {
+            Gdx.app.postRunnable(() -> {
+                view.setTopUsers(users);
+                view.setTopThreeUsers(LeaderboardManager.getTopNFrom(users, 3));
+            });
+        });
+
+        UserModel currentUser = GuessWho.instance.getCurrentUser();
+        if (currentUser != null) {
+            view.setCurrentUserScore(currentUser.getUsername(), currentUser.getScore());
+            System.out.println("score" + currentUser.getScore() + "username" + currentUser.getUsername());
+        }
+
     }
 
     @Override
