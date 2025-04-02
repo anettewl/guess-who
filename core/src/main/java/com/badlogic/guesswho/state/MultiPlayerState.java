@@ -73,11 +73,15 @@ public class MultiPlayerState extends State {
             public void changed(ChangeEvent event, Actor actor) {
                 if (GuessWho.instance.getPlayer().equals("1")) {
                     GuessWho.instance.FBI.getChosenCharacter("2", gamePin, opponentsCharacter -> {
-                        gsm.push(new GuessCharacterState(gsm, gamePin, opponentsCharacter));
+                        Gdx.app.postRunnable(() -> {
+                            gsm.push(new GuessCharacterState(gsm, gamePin, opponentsCharacter));
+                        });
                     });
                 } else if (GuessWho.instance.getPlayer().equals("2")) {
                     GuessWho.instance.FBI.getChosenCharacter("1", gamePin, opponentsCharacter -> {
-                        gsm.push(new GuessCharacterState(gsm, gamePin, opponentsCharacter));
+                        Gdx.app.postRunnable(() -> {
+                            gsm.push(new GuessCharacterState(gsm, gamePin, opponentsCharacter));
+                        });
                     });
                 } else {
                     System.out.println("Something went wrong");
