@@ -52,7 +52,8 @@ public class SingleplayerState extends State {
         view.getGuessButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                gsm.push(new GuessCharacterState(gsm));
+                gsm.push(new GuessCharacterState(gsm, characterToGuess));
+                System.out.println(characterToGuess.getName());
             }
         });
         setRandomCharacter();

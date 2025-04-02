@@ -48,6 +48,8 @@ public class GuessCharacterView extends ChooseCharacterView{
     private Character selectedCharacter = null;
     private Table selectedCardTable = null;
 
+    private final PopUpView popupView;
+
     public GuessCharacterView() {
         // Stage & SpriteBatch
         sb = new SpriteBatch();
@@ -105,6 +107,9 @@ public class GuessCharacterView extends ChooseCharacterView{
         // Scroll container with character cards
         scrollContainer = createScrollableCharacterList();
         stage.addActor(scrollContainer);
+
+        popupView = new PopUpView();
+        popupView.addToStage(stage);
     }
 
     private Table createScrollableCharacterList() {
@@ -247,5 +252,9 @@ public class GuessCharacterView extends ChooseCharacterView{
 
     public BackButtonView getBackButtonView() {
         return backButtonView;
+    }
+
+    public PopUpView getPopupView() {
+        return popupView;
     }
 }

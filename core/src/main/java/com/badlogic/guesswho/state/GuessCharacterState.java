@@ -5,6 +5,8 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.guesswho.controller.BackButtonController;
 import com.badlogic.guesswho.controller.HomeButtonController;
+import com.badlogic.guesswho.model.CharacterManager;
+import com.badlogic.guesswho.model.CharacterModel;
 import com.badlogic.guesswho.view.GuessCharacterView;
 
 public class GuessCharacterState  extends State {
@@ -12,13 +14,16 @@ public class GuessCharacterState  extends State {
     private final HomeButtonController homeController;
     private final BackButtonController backController;
 
-    public GuessCharacterState(GameStateManager gsm) {
+    private final CharacterModel correctCharacter;
+
+    public GuessCharacterState(GameStateManager gsm, CharacterModel character) {
         super(gsm);
         this.view = new GuessCharacterView();
         this.backController = new BackButtonController(gsm);
         this.homeController = new HomeButtonController(gsm);
+        this.correctCharacter = character;
 
-        // Handles the "Help" button press and switches to the LoginState.
+        // Handles the "Back" button press.
         view.getBackButtonView().setClickListener(backController::onBackButtonPressed);
 
         // Handles the "Home" button press and switches to the LoginState.
@@ -27,10 +32,11 @@ public class GuessCharacterState  extends State {
         view.getButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                if (view.getSelectedCharacter() == null) {
-                    System.out.println("No character was selected.");
+                if (view.getSelectedCharacter().getName().equals(character.getName())) {
+                    gsm.set(new EndGameState(gsm,true));
                 } else {
-                    System.out.println(view.getSelectedCharacter().getName());
+                    view.getPopupView().showPopup("You guessed the \nwrong character", false,3f);
+
                 }
             }
         });
