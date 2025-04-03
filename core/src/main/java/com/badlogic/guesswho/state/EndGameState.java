@@ -137,4 +137,8 @@ public class EndGameState extends State {
         user.score = newScore; // Update local cache
         GuessWho.instance.FBI.updateUserScore(user.getUsername(), newScore);
     }
+        @Override
+        public void resume() {
+            Gdx.input.setInputProcessor(endGameView.getStage()); // or whatever stage you're using
+        }
 }

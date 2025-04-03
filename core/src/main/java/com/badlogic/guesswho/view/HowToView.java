@@ -97,6 +97,7 @@ public class HowToView {
         return backButtonView;
     }
 
+
     /**
      * Sets up the user interface (UI) for the game
      *
@@ -192,6 +193,10 @@ public class HowToView {
             || line.equals("3. creating a game:")
             || line.equals("4. joining a game:");
 
+    }
+
+    public Stage getStage() {
+        return stage;
     }
 
 

@@ -1,7 +1,6 @@
 package com.badlogic.guesswho.state;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -26,7 +25,9 @@ public class SingleplayerState extends State {
     private final PopUpQuitView quitPopup;
     private final Stage previousInput;
     //private final Stage quitPopupStage;
-    Stage quitPopupStage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
+    //Stage quitPopupStage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
+
+    private final Stage quitPopupStage;
 
     private final FirebaseInterface FBI;
 
@@ -36,24 +37,25 @@ public class SingleplayerState extends State {
     private String characterIdToGuess;
     private QuestionsManager questionsManager;
 
+    private PopUpQuitView popUpQuitView;
+
     public SingleplayerState(GameStateManager gsm) {
         super(gsm);
         this.quitPopupStage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
-        this.quitPopup = new PopUpQuitView(quitPopupStage);
         this.view = new SingleplayerView();
+        this.previousInput = view.getStage();
         this.helpController = new HelpButtonController(gsm);
         this.questionsManager = new QuestionsManager();
         FBI = GuessWho.instance.FBI;
         popUpView = new PopUpView();
-
-        this.previousInput = view.getStage();
+        this.quitPopup = new PopUpQuitView(quitPopupStage);
 
         // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(helpController::onHelpPressed);
 
         // Handles the "Quit" button press and switches to the LoginState.
         view.getQuitButtonView().setClickListener(() -> {
-            quitPopup.setYesClickListener(() -> gsm.set(new GameModeState(gsm)));
+            quitPopup.setYesClickListener(() -> gsm.push(new GameModeState(gsm))); //DOBBELTSJEKK
             quitPopup.setNoClickListener(() -> {
                 quitPopup.hide();
                 Gdx.input.setInputProcessor(previousInput); // ✅ Return control to the game stage
@@ -145,14 +147,18 @@ public class SingleplayerState extends State {
 
     @Override
     public void render(SpriteBatch sb) {
-        view.render();
+        view.render();           // renders view.getStage()
         quitPopup.render();
     }
 
     @Override
     public void dispose() {
-
         view.dispose();
         quitPopup.dispose();
+    }
+
+    @Override
+    public void resume() {
+        Gdx.input.setInputProcessor(view.getStage());
     }
 }

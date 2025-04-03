@@ -23,6 +23,8 @@ public class LeaderboardView {
 
     private final Texture title;
 
+    private final Stage stage;
+
     private final Texture subTitle;
 
     private final Texture podium;
@@ -39,7 +41,6 @@ public class LeaderboardView {
 
     private final Texture tableBackground;
     private HomeButtonView homeButtonView;
-    private final Stage stage;
     private final SpriteBatch sb;
 
     private List<UserModel> topPlayers = new ArrayList<>();
@@ -189,6 +190,10 @@ public class LeaderboardView {
 
     public HelpButtonView getHelpButtonView() {
         return helpButtonView;
+    }
+
+    public Stage getStage() {
+        return stage;
     }
 }
 

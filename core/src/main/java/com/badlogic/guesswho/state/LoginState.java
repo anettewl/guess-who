@@ -109,4 +109,9 @@ public class LoginState extends State {
     public void dispose() {
         view.dispose();
     }
+
+    @Override
+    public void resume() {
+        Gdx.input.setInputProcessor(view.getStage()); // or whatever stage you're using
+    }
 }

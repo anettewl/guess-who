@@ -91,4 +91,9 @@ public class GameModeState extends State {
         // Dispose of the assets stored in the view
         view.dispose();
     }
+
+    @Override
+    public void resume() {
+        Gdx.input.setInputProcessor(view.getStage()); // or whatever stage you're using
+    }
 }
