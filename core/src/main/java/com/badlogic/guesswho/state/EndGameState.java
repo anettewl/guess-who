@@ -14,6 +14,7 @@ import com.badlogic.guesswho.controller.LeaderboardButtonController;
 import com.badlogic.guesswho.model.Character;
 import com.badlogic.guesswho.model.CharacterManager;
 import com.badlogic.guesswho.model.CharacterModel;
+import com.badlogic.guesswho.model.UserModel;
 import com.badlogic.guesswho.view.EndGameView;
 
 public class EndGameState extends State {
@@ -33,38 +34,29 @@ public class EndGameState extends State {
         this.leaderboardButtonController = new LeaderboardButtonController(gsm);
         this.helpButtonController = new HelpButtonController(gsm);
 
+        if (isWinner && GuessWho.instance.getCurrentUser() != null) {
+            incrementUserScore();
+        }
 
-        // Handles the "Help" button press and switches to the LoginState.
-        endGameView.getHelpButtonView().setClickListener(() -> {
-            helpButtonController.onHelpPressed();
-        });
+        endGameView.getHelpButtonView().setClickListener(() -> helpButtonController.onHelpPressed());
 
-        // Handles the "Leaderboard" button press and switches to the LeaderboardState.
-        endGameView.getLeaderboardButtonView().setClickListener(() -> {
-            leaderboardButtonController.onLeaderboardPressed();
-        });
+        endGameView.getLeaderboardButtonView().setClickListener(() -> leaderboardButtonController.onLeaderboardPressed());
 
-        // Let the stage handle input events
         Gdx.input.setInputProcessor(endGameView.getStage());
 
-        // Handle multiplayer button press
         endGameView.getNewGameButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                //TODO: Switch to gameModeState
                 gsm.set(new GameModeState(gsm));
             }
         });
 
-        // Handle singleplayer button press
         endGameView.getLeaderboardButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                //TODO: Switch to leaderboardState
                 gsm.set(new LeaderboardState(gsm));
             }
         });
-
     }
 
     public EndGameState(GameStateManager gsm, boolean isWinner, String characterName) {
@@ -73,16 +65,16 @@ public class EndGameState extends State {
         this.leaderboardButtonController = new LeaderboardButtonController(gsm);
         this.helpButtonController = new HelpButtonController(gsm);
 
+        if (isWinner &&
+            GuessWho.instance.getCurrentUser() != null &&
+            GuessWho.instance.getPlayer() != null) {
+            incrementUserScore();
+        }
+
         Gdx.input.setInputProcessor(endGameView.getStage());
 
-        // Setup buttons
-        endGameView.getHelpButtonView().setClickListener(() -> {
-            helpButtonController.onHelpPressed();
-        });
-
-        endGameView.getLeaderboardButtonView().setClickListener(() -> {
-            leaderboardButtonController.onLeaderboardPressed();
-        });
+        endGameView.getHelpButtonView().setClickListener(() -> helpButtonController.onHelpPressed());
+        endGameView.getLeaderboardButtonView().setClickListener(() -> leaderboardButtonController.onLeaderboardPressed());
 
         endGameView.getNewGameButton().addListener(new ChangeListener() {
             @Override
@@ -98,8 +90,7 @@ public class EndGameState extends State {
             }
         });
 
-        // Display character card for the winner
-        CharacterManager cm = new CharacterManager(false, null); // false = singleplayer layout
+        CharacterManager cm = new CharacterManager(false, null);
         for (Character c : cm.getAllCharacters()) {
             if (c.getName().equalsIgnoreCase(characterName)) {
                 cm.setWinningCharacterCard(c);
@@ -139,4 +130,11 @@ public class EndGameState extends State {
             // Dispose of the assets stored in the view
             endGameView.dispose();
         }
+
+    private void incrementUserScore() {
+        UserModel user = GuessWho.instance.getCurrentUser();
+        int newScore = user.getScore() + 1;
+        user.score = newScore; // Update local cache
+        GuessWho.instance.FBI.updateUserScore(user.getUsername(), newScore);
+    }
 }

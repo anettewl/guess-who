@@ -56,6 +56,7 @@ public class GameModeState extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 //TODO: Start single player game
+                GuessWho.instance.setPlayer(null);
                 gsm.set(new SingleplayerState(gsm));
             }
         });
