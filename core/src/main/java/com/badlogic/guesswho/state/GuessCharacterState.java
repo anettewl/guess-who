@@ -1,5 +1,6 @@
 package com.badlogic.guesswho.state;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
@@ -60,5 +61,10 @@ public class GuessCharacterState  extends State {
     @Override
     public void dispose() {
         view.dispose();
+    }
+
+    @Override
+    public void resume() {
+        Gdx.input.setInputProcessor(view.getStage()); // or whatever stage you're using
     }
 }

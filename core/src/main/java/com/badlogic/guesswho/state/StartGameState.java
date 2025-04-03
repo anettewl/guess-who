@@ -113,4 +113,9 @@ public class StartGameState extends State {
         // Dispose resources in the view
         view.dispose();
     }
+
+    @Override
+    public void resume() {
+        Gdx.input.setInputProcessor(view.getStage()); // or whatever stage you're using
+    }
 }

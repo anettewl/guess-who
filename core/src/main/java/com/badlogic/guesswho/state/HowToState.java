@@ -1,6 +1,8 @@
 package com.badlogic.guesswho.state;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.guesswho.controller.BackButtonController;
 import com.badlogic.guesswho.controller.HomeButtonController;
 import com.badlogic.guesswho.controller.LeaderboardButtonController;
@@ -14,7 +16,6 @@ public class HowToState extends State{
     private final BackButtonController backButtonController;
 
     private final LeaderboardButtonController leaderboardController;
-
 
 
     public HowToState(GameStateManager gsm, boolean inGame) {
@@ -42,6 +43,10 @@ public class HowToState extends State{
 
     }
 
+    public Stage getStage() {
+        return howToView.getStage();
+    }
+
     @Override
     protected void handleInput() {
 
@@ -62,5 +67,10 @@ public class HowToState extends State{
     public void dispose() {
         howToView.dispose();
 
+    }
+
+    @Override
+    public void resume() {
+        Gdx.input.setInputProcessor(howToView.getStage());
     }
 }
