@@ -1,7 +1,6 @@
 package com.badlogic.guesswho.state;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -13,7 +12,6 @@ import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.model.CharacterModel;
 import com.badlogic.guesswho.model.QuestionsManager;
 import com.badlogic.guesswho.model.QuestionsModel;
-import com.badlogic.guesswho.utils.QuitPopupHelper;
 import com.badlogic.guesswho.view.PopUpQuitView;
 import com.badlogic.guesswho.view.PopUpView;
 import com.badlogic.guesswho.view.SingleplayerView;
@@ -39,26 +37,31 @@ public class SingleplayerState extends State {
     private String characterIdToGuess;
     private QuestionsManager questionsManager;
 
+    private PopUpQuitView popUpQuitView;
+
     public SingleplayerState(GameStateManager gsm) {
         super(gsm);
         this.quitPopupStage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
         this.view = new SingleplayerView();
         this.previousInput = view.getStage();
-        this.quitPopup = QuitPopupHelper.createQuitPopup(gsm, previousInput, quitPopupStage);
         this.helpController = new HelpButtonController(gsm);
         this.questionsManager = new QuestionsManager();
         FBI = GuessWho.instance.FBI;
         popUpView = new PopUpView();
-
-        //this.previousInput = view.getStage();
+        this.quitPopup = new PopUpQuitView(quitPopupStage);
 
         // Handles the "Help" button press and switches to the LoginState.
         view.getHelpButtonView().setClickListener(helpController::onHelpPressed);
 
         // Handles the "Quit" button press and switches to the LoginState.
         view.getQuitButtonView().setClickListener(() -> {
+            quitPopup.setYesClickListener(() -> gsm.push(new GameModeState(gsm))); //DOBBELTSJEKK
+            quitPopup.setNoClickListener(() -> {
+                quitPopup.hide();
+                Gdx.input.setInputProcessor(previousInput); // ✅ Return control to the game stage
+            });
             quitPopup.show();
-            Gdx.input.setInputProcessor(quitPopup.getStage());
+            Gdx.input.setInputProcessor(quitPopupStage);
         });
 
         // Set up the listener for the "Send" button click.
