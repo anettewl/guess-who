@@ -173,7 +173,7 @@ public class AndroidFB implements FirebaseInterface {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists() && snapshot.getChildrenCount() < 2) {
-                    sessionRef.child("player2").setValue(username);
+                    sessionRef.child("Player2").setValue(username);
                     callback.onSuccess();
                 } else {
                     callback.onError("The game is full or does not exist.");
@@ -335,8 +335,8 @@ public class AndroidFB implements FirebaseInterface {
         });
     }
 
-    public void getChosenCharacter(String gamePin, Consumer<String> callback) {
-        DatabaseReference sessionRef = gamesessionRef.child(gamePin).child("characters").child("Player1");
+    public void getChosenCharacter(String player, String gamePin, Consumer<String> callback) {
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin).child("characters").child("Player"+player);
 
         sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
@@ -346,7 +346,7 @@ public class AndroidFB implements FirebaseInterface {
                     callback.accept(chosenCharacter);
                     Log.d("Firebase", "Fetched chosen character: " + chosenCharacter);
                 } else {
-                    Log.e("Firebase", "No chosen character found for Player1.");
+                    Log.e("Firebase", "No chosen character found for Player"+player);
                     callback.accept("No character selected.");
                 }
             }

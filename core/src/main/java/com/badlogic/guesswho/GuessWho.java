@@ -26,6 +26,8 @@ public class GuessWho extends ApplicationAdapter {
 
     private Character chosenCharacter;
 
+    private String player;
+
     public GuessWho(FirebaseInterface FBI){
         this.FBI = FBI;
         instance = this;
@@ -66,5 +68,13 @@ public class GuessWho extends ApplicationAdapter {
 
     public Character getChosenCharacter() {
         return chosenCharacter;
+    }
+
+    public void setPlayer(String player) {
+        this.player = player;
+    }
+
+    public String getPlayer() {
+        return player;
     }
 }

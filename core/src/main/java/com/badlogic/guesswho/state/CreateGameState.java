@@ -60,6 +60,7 @@ public class CreateGameState extends State{
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 String gameCode = view.getGameCode();
+                GuessWho.instance.setPlayer("1");
 
                 Gdx.app.postRunnable(() -> {
                     Gdx.input.setInputProcessor(null); // Clear input processor

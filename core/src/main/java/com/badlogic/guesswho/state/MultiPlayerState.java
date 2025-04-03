@@ -33,6 +33,8 @@ public class MultiPlayerState extends State {
     private final Stage quitPopupStage;
 
 
+
+
     public MultiPlayerState(GameStateManager gsm, boolean SendQuestion, String gamePin) {
         super(gsm);
         this.SendQuestion = SendQuestion;
@@ -69,7 +71,24 @@ public class MultiPlayerState extends State {
         view.getGuessButton().addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-//                gsm.push(new GuessCharacterState(gsm));
+                if (GuessWho.instance.getPlayer().equals("1")) {
+                    GuessWho.instance.FBI.getChosenCharacter("2", gamePin, opponentsCharacter -> {
+                        Gdx.app.postRunnable(() -> {
+                            System.out.println("Player2"+opponentsCharacter);
+                            gsm.push(new GuessCharacterState(gsm, gamePin, opponentsCharacter));
+                        });
+                    });
+                } else if (GuessWho.instance.getPlayer().equals("2")) {
+                    GuessWho.instance.FBI.getChosenCharacter("1", gamePin, opponentsCharacter -> {
+                        Gdx.app.postRunnable(() -> {
+                            System.out.println("Player1"+opponentsCharacter);
+                            gsm.push(new GuessCharacterState(gsm, gamePin, opponentsCharacter));
+                        });
+                    });
+                } else {
+                    System.out.println("Something went wrong");
+                }
+
             }
         });
     }
