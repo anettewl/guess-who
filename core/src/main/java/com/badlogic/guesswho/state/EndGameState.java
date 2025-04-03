@@ -90,4 +90,9 @@ public class EndGameState extends State {
             // Dispose of the assets stored in the view
             endGameView.dispose();
         }
+
+        @Override
+        public void resume() {
+            Gdx.input.setInputProcessor(endGameView.getStage()); // or whatever stage you're using
+        }
 }
