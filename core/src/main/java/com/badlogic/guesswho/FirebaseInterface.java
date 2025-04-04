@@ -22,10 +22,14 @@ public interface FirebaseInterface {
     void createGameSession(String gamePin, String username);
     void joinGameSession(String gamePin, String username, JoinGameCallback joinGameCallback);
     void saveSelectedCharacter(String gamePin, String username, String characterName);
-    void createQuestion(String question);
-    void readQuestion();
+    void createQuestion(String question, String gamePin);
+    void readQuestion(String gamePin, Consumer<String> callback);
     void updateUserScore(String username, int newScore);
     void getTopUsers(Consumer<List<UserModel>> callback);
     void getChosenCharacter(String player, String gamePin, Consumer<String> callback);
     void terminateGame(String gamePin);
+
+    void readAnswer(String gamePin, Consumer<String> callback);
+
+    void createAnswer(String answer, String gamePin);
 }

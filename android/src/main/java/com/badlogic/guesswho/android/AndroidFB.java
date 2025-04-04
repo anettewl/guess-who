@@ -231,22 +231,23 @@ public class AndroidFB implements FirebaseInterface {
      * @param question The question to be created
      */
 
-    public void createQuestion(String question) {
-        questionsRef.setValue(question);
+    public void createQuestion(String question, String gamePin) {
+        DatabaseReference questionsMultiRef = gamesessionRef.child(gamePin).child("Question");
+        questionsMultiRef.setValue(question);
     }
-
     /**
      * Read a question from the database
+     * @param callback The callback to be called when the question is loaded
+     * @param gamePin The game pin of the game
      */
-    public void readQuestion(){
-        questionsRef.addValueEventListener(new ValueEventListener() {
-
+    public void readQuestion(String gamePin, Consumer<String> callback){
+        DatabaseReference questionsMultiRef = gamesessionRef.child(gamePin).child("Question");
+        questionsMultiRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
-                    GameSession gameSession = snapshot.getValue(GameSession.class);
-                    String question = gameSession.getQuestion();
-                    System.out.println("Question: " + question);
+                    String question = snapshot.getValue(String.class);
+                    callback.accept(question);
                 } else {
                     System.out.println("No question found.");
                 }
@@ -303,25 +304,30 @@ public class AndroidFB implements FirebaseInterface {
 
     }
 
+
     /**
      * Create an answer in the database
      * @param answer The answer to be responded
+     * @param gamePin The game pin of the game
      */
-    public void createAnswer(String answer) {
+    public void createAnswer(String answer, String gamePin) {
+        DatabaseReference answersRef = gamesessionRef.child(gamePin).child("Answer");
         answersRef.setValue(answer);
     }
 
     /**
      * Read an answer from the database
+     * @param callback The callback to be called when the answer is loaded
+     * @param gamePin The game pin of the game
      */
-    public void readAnswer(){
+    public void readAnswer(String gamePin, Consumer<String> callback){
+        DatabaseReference answersRef = gamesessionRef.child(gamePin).child("Answer");
         answersRef.addValueEventListener(new ValueEventListener(){
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
-                    GameSession gameSession = snapshot.getValue(GameSession.class);
-                    String answer = gameSession.getAnswer();
-                    System.out.println("Answer: " + answer);
+                    String answer = snapshot.getValue(String.class);
+                    callback.accept(answer);
                 }
                 else {
                     System.out.println("No answer found.");
