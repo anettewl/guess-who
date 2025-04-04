@@ -5,6 +5,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.model.Character;
@@ -23,7 +24,7 @@ public class MultiPlayerState extends State {
 
     private final MultiPlayerView view;
 
-    private final Role playerRole;
+    private Role playerRole;
 
     private final HelpButtonController helpController;
 
@@ -32,7 +33,7 @@ public class MultiPlayerState extends State {
     private final PopUpQuitView quitPopup;
     private final Stage quitPopupStage;
 
-
+    private final FirebaseInterface FBI = GuessWho.instance.FBI;
 
 
     public MultiPlayerState(GameStateManager gsm, boolean SendQuestion, String gamePin) {
@@ -92,6 +93,10 @@ public class MultiPlayerState extends State {
             }
         });
     }
+
+
+
+    //LOGIKK incoming
 
     @Override
     protected void handleInput() {
