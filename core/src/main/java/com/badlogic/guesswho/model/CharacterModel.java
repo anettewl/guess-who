@@ -2,88 +2,18 @@ package com.badlogic.guesswho.model;
 
 public class CharacterModel {
 
-    private String name;
-    private String gender;
-    private String hair;
-    private String eyes;
-    private String glasses;
+    private String age;
     private String beard;
+    private String eyes;
+    private String gender;
+    private String glasses;
+    private String hair;
     private String mustache;
+    private String name;
     private String shirtColor;
     private String skinColor;
-    private String age;
-    private String key;
 
-    public CharacterModel(String key) {
-        this.name = name;
-        this.gender = gender;
-        this.hair = hair;
-        this.eyes = eyes;
-        this.glasses = glasses;
-        this.beard = beard;
-        this.mustache = mustache;
-        this.shirtColor = shirtColor;
-        this.skinColor = skinColor;
-        this.age = age;
-        this.key = key;
-    }
     public CharacterModel() {
-    }
-
-    /**
-     * Set the name of the character
-     * @param name The name of the character
-     */
-    public void setName(String name){
-        this.name = name;
-    }
-
-
-    /**
-     * Get the name, gender, hair, eyes, glasses, beard, mustache, shirtColor, skinColor, age
-     * @return name, gender, hair, eyes, glasses, beard, mustache, shirtColor, skinColor, age
-     */
-    public String getName() {
-        return name;
-    }
-    public String getKey() {
-        return key;
-    }
-
-    public String getGender() {
-        return gender;
-    }
-
-    public String getHair() {
-        return hair;
-    }
-
-    public String getEyes() {
-        return eyes;
-    }
-
-    public String hasGlasses() {
-        return glasses;
-    }
-
-    public String hasBeard() {
-        return beard;
-    }
-
-    public String hasMustache() {
-        return mustache;
-    }
-
-    public String getShirtColor() {
-        return shirtColor;
-    }
-
-    public String getFaceColor() {
-        return skinColor;
-    }
-
-    public String getAge() {
-        return age;
     }
 
     /**
@@ -134,11 +64,89 @@ public class CharacterModel {
 
         }
 
-        if (value.equals(actual)) {
-            return true;
-        } else {
-            return false;
-        }
+        return value.equalsIgnoreCase(actual);
     }
+
+
+    public String getAge() {
+        return this.age;
+    }
+
+    public void setAge(String age) {
+        this.age = age;
+    }
+
+    public String getBeard() {
+        return this.beard;
+    }
+
+    public void setBeard(String beard) {
+        this.beard = beard;
+    }
+
+    public String getEyes() {
+        return this.eyes;
+    }
+
+    public void setEyes(String eyes) {
+        this.eyes = eyes;
+    }
+
+    public String getGender() {
+        return this.gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    public String getGlasses() {
+        return this.glasses;
+    }
+
+    public void setGlasses(String glasses) {
+        this.glasses = glasses;
+    }
+
+    public String getHair() {
+        return this.hair;
+    }
+
+    public void setHair(String hair) {
+        this.hair = hair;
+    }
+
+    public String getMustache() {
+        return this.mustache;
+    }
+
+    public void setMustache(String mustache) {
+        this.mustache = mustache;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getShirtColor() {
+        return this.shirtColor;
+    }
+
+    public void setShirtColor(String shirtColor) {
+        this.shirtColor = shirtColor;
+    }
+
+    public String getSkinColor() {
+        return this.skinColor;
+    }
+
+    public void setSkinColor(String skinColor) {
+        this.skinColor = skinColor;
+    }
+
 
 }
