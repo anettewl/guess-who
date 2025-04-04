@@ -22,9 +22,11 @@ public class GameSession {
         this.players.put("Player1", creatorUsername);
         this.characters = new HashMap<>();
         this.winner = null;
-        this.question = question;
+        //this.question = question;
         this.turn = creatorUsername;
-        this.answer = answer;
+        //this.answer = answer;
+
+        this.turn = "Player1";
 
     }
     public GameSession(String question, String answer, String currentTurn){
@@ -44,14 +46,25 @@ public class GameSession {
     public String getAnswer() {
         return answer;
     }
-
+/*
     public void setTurn(String turn)  {
-        if (turn.equals("Player1")){
-            turn = "Player2";
+        if (this.turn.equals("Player1")){
+            this.turn = "Player2";
         } else {
-            turn = "Player1";
+            this.turn = "Player1";
         }
     }
+
+    public void setTurn1(String turn) {
+        this.turn = turn;
+    }
+
+ */
+
+    public void toggleTurn() {
+        this.turn = this.turn.equals("Player1") ? "Player2" : "Player1";
+    }
+
     public String getTurn() {
         return turn;
     }

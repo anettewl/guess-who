@@ -28,8 +28,8 @@ public interface FirebaseInterface {
     void getTopUsers(Consumer<List<UserModel>> callback);
     void getChosenCharacter(String player, String gamePin, Consumer<String> callback);
     void terminateGame(String gamePin);
-
     void readAnswer(String gamePin, Consumer<String> callback);
-
     void createAnswer(String answer, String gamePin);
+    void listenForTurnChange(String gamePin, Consumer<String> callback);
+    void toggleTurnFB(String gamePin);
 }

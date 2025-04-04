@@ -33,9 +33,9 @@ public class MultiPlayerView {
     private final Texture title;
     private final Texture typeField;
 
-    private final Texture guessUpTexture;
-    private final Texture guessDownTexture;
-    private final TextButton guessButton;
+    //private final ImageButton guessUpTexture;
+    //private final ImageButton guessDownTexture;
+    private final ImageButton guessButton;
     private final BitmapFont font;
     private final CharacterManager characterManager;
     private final ShapeRenderer shapeRenderer;
@@ -57,13 +57,15 @@ public class MultiPlayerView {
 
     private final PopUpView popUpView;
 
+    private String cachedAnswer = null;
+
     public enum Role { //brukes dette????
         SENDER,
         RECEIVER
     }
 
     public MultiPlayerView(Role role, String gamePin) {
-        this.role = role;
+        //this.role = role;
 
         sb = new SpriteBatch();
         stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
@@ -76,6 +78,7 @@ public class MultiPlayerView {
         yesButton = ButtonUtils.createImageButton("Buttons/YesButton.png", "ButtonsClicked/YesButton.png");
         noButton = ButtonUtils.createImageButton("Buttons/NoButton.png", "ButtonsClicked/NoButton.png");
         turnDoneButton = ButtonUtils.createImageButton("Buttons/TurnDone.png", "ButtonsClicked/TurnDone.png");
+        guessButton = ButtonUtils.createImageButton("Buttons/GuessCharacter.png", "ButtonsClicked/GuessCharacter.png");
         typeField = new Texture("GameFeatures/TypeField.png");
         characterManager = new CharacterManager(true, gamePin);
         shapeRenderer = new ShapeRenderer();
@@ -85,13 +88,13 @@ public class MultiPlayerView {
         popUpView.addToStage(stage);
 
         font = FontUtils.createFont("fonts/Quicksand-SemiBold.ttf", 50);
-
+/*
         // Guess button setup
         guessUpTexture   = new Texture(Gdx.files.internal("Buttons/GuessCharacter.png"));
         guessDownTexture = new Texture(Gdx.files.internal("ButtonsClicked/GuessCharacter.png"));
+
         Drawable guessUpDrawable   = new TextureRegionDrawable(new TextureRegion(guessUpTexture));
         Drawable guessDownDrawable = new TextureRegionDrawable(new TextureRegion(guessDownTexture));
-
 
         TextButton.TextButtonStyle guessStyle = new TextButton.TextButtonStyle();
         guessStyle.font = font;
@@ -108,8 +111,37 @@ public class MultiPlayerView {
         guessButton.setPosition(guessButtonX, guessButtonY);
 
         stage.addActor(guessButton);
+
+         */
+
+        //setupGuessButton();
+       //stage.addActor(guessButton);
+
         characterManager.setBottomCharacterCard(GuessWho.instance.getChosenCharacter());
     }
+    /*
+    private void setupGuessButton() {
+        //Drawable guessUpDrawable = new TextureRegionDrawable(new TextureRegion(guessUpTexture));
+        //Drawable guessDownDrawable = new TextureRegionDrawable(new TextureRegion(guessDownTexture));
+
+        TextButton.TextButtonStyle guessStyle = new TextButton.TextButtonStyle();
+        guessStyle.font = font;
+        guessStyle.up = guessUpDrawable;
+        guessStyle.down = guessDownDrawable;
+
+
+
+        float guessButtonWidth = GuessWho.WIDTH * 0.40f;
+        float guessButtonHeight = guessButtonWidth * (39f / 92f);
+        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 6f / 7f;
+        float guessButtonY = GuessWho.HEIGHT * 0.12f;
+
+        //guessButton = new TextButton("", guessStyle);
+        guessButton.setSize(guessButtonWidth, guessButtonHeight);
+        guessButton.setPosition(guessButtonX, guessButtonY);
+    }
+    */
+
 
     private void receiverUI() {
         float scaleFactor = 0.9f;
@@ -187,6 +219,18 @@ public class MultiPlayerView {
 
         sb.draw(grid, gridX, gridY, gridWidth, gridHeight);
 
+        float guessButtonWidth = GuessWho.WIDTH * 0.40f;
+        float guessButtonHeight = guessButtonWidth * (39f / 92f);
+        float guessButtonX = (GuessWho.WIDTH - guessButtonWidth) * 6f / 7f;
+        float guessButtonY = GuessWho.HEIGHT * 0.12f;
+
+        //guessButton = new TextButton("", guessStyle);
+        guessButton.setSize(guessButtonWidth, guessButtonHeight);
+        guessButton.setPosition(guessButtonX, guessButtonY);
+        if (guessButton.getStage() == null) {
+            stage.addActor(guessButton);
+        }
+
         if (role == Role.SENDER) {
 
             float titleWidth = GuessWho.WIDTH * 0.50f * scaleFactor;
@@ -200,7 +244,8 @@ public class MultiPlayerView {
                 senderUI();
             }
 
-            if (textField.getStage() == null) { //hva skjer her???
+
+            if (textField != null && textField.getStage() == null) { //hva skjer her???
                 stage.addActor(textField);
                 stage.addActor(sendButton);
                 stage.addActor(turnDoneButton);
@@ -258,8 +303,8 @@ public class MultiPlayerView {
     public void dispose() {
         grid.dispose();
         title.dispose();
-        guessUpTexture.dispose();
-        guessDownTexture.dispose();
+        //guessUpTexture.dispose();
+        //guessDownTexture.dispose();
         typeField.dispose();
         characterManager.dispose();
         shapeRenderer.dispose();
@@ -278,7 +323,7 @@ public class MultiPlayerView {
         return quitButtonView;
     }
 
-    public TextButton getGuessButton() {
+    public ImageButton getGuessButton() {
         return guessButton;
     }
 
@@ -288,27 +333,72 @@ public class MultiPlayerView {
     }
 
     public String getQuestionText() { //skal vi ikke hente fra databasen??
-        return textField.getText();
+        return textField != null ? textField.getText() : "";
     }
 
     public TextField getTextField() {
         return textField;
     }
+
     public ImageButton getYesButton() {
         return yesButton;
     }
+
     public ImageButton getNoButton() {
         return noButton;
     }
+
     public PopUpView getPopUpView() {
         return popUpView;
     }
 
-    public void setReceivedQuestion(String question) { //SUS ? skal hentes fra DATABASEN
+    public ImageButton getTurnDoneButton() {
+        return turnDoneButton;
+    }
+
+    public void setReceivedQuestion(String question) {
         if (questionFieldTextField != null) {
             questionFieldTextField.setText(question);
         }
     }
 
+    //Setter text field ikke popup, endre etterpå
+    public void setReceivedAnswer(String answer) {
+        if (textField != null) {
+            textField.setText(answer);
+        } else {
+            System.out.println("⚠️ Tried to set answer but textField is null!");
+        }
+    }
+
+
+    public void setRole(Role role) {
+        this.role = role;
+        //setupGuessButton();
+    }
+
+    public void setUI(Runnable onUiReady){
+        stage.clear();
+        render();
+
+        if (onUiReady != null) {
+            onUiReady.run();
+        }
+    }
+
+    public void resetTextFields() {
+        if (textField != null) {
+            stage.getActors().removeValue(textField, true);
+            textField = null; // will be recreated in senderUI()
+        }
+
+        if (questionFieldTextField != null) {
+            stage.getActors().removeValue(questionFieldTextField, true);
+            questionFieldTextField = null; // will be recreated in receiverUI()
+        }
+    }
+
+
+// når du har turn så skal du få sender
 
 }

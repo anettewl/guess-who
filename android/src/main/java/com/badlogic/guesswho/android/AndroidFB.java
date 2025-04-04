@@ -376,4 +376,43 @@ public class AndroidFB implements FirebaseInterface {
             }
         });
     }
+
+    public void toggleTurnFB(String gamePin) {
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin);
+        sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                GameSession gameSession = snapshot.getValue(GameSession.class);
+                if (gameSession != null) {
+                    gameSession.toggleTurn(); // Flip the turn value
+                    sessionRef.child("turn").setValue(gameSession.getTurn());
+                    Log.d("Firebase", "Turn toggled. New turn: " + gameSession.getTurn());
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("Firebase", "Failed to toggle turn", error.toException());
+            }
+        });
+    }
+
+    public void listenForTurnChange(String gamePin, Consumer<String> callback) {
+        DatabaseReference turnRef = gamesessionRef.child(gamePin).child("turn");
+        turnRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    String newTurn = snapshot.getValue(String.class);
+                    callback.accept(newTurn);
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("Firebase", "Failed to listen for turn change", error.toException());
+            }
+        });
+    }
+
 }
