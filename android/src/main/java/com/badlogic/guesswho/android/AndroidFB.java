@@ -4,8 +4,6 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.model.CharacterModel;
 import com.badlogic.guesswho.model.GamePinGenerator;
@@ -35,6 +33,8 @@ public class AndroidFB implements FirebaseInterface {
     DatabaseReference questionsRef;
     DatabaseReference gamesessionRef;
     DatabaseReference answersRef;
+    private ValueEventListener answerListener;
+    private ValueEventListener questionListener;
 
 
     public AndroidFB(){
@@ -43,7 +43,6 @@ public class AndroidFB implements FirebaseInterface {
         charactersRef = database.getReference("Characters");
         questionsRef = database.getReference("Questions");
         gamesessionRef = database.getReference("Gamesessions");
-       // questionsRef = gamesessionRef.child("Questions");
         answersRef = gamesessionRef.child("Answers");
 
     }
@@ -100,7 +99,7 @@ public class AndroidFB implements FirebaseInterface {
                     }
                 }
 
-                callback.accept(questionList); // <-- send data back!
+                callback.accept(questionList); // <-- send data back
             }
 
             @Override
@@ -161,7 +160,6 @@ public class AndroidFB implements FirebaseInterface {
 
     public void createGameSession(String gamePin, String username){
         DatabaseReference sessionRef = gamesessionRef.child(gamePin);
-
         sessionRef.setValue(new GameSession(username));
     }
 
@@ -186,7 +184,6 @@ public class AndroidFB implements FirebaseInterface {
             }
         });
     }
-
 
     public void saveSelectedCharacter(String gamePin, String username, String characterName) {
         DatabaseReference sessionRef = gamesessionRef.child(gamePin);
@@ -230,23 +227,28 @@ public class AndroidFB implements FirebaseInterface {
      * Create a question in the database
      * @param question The question to be created
      */
-
-    public void createQuestion(String question) {
-        questionsRef.setValue(question);
+    public void createQuestion(String question, String gamePin) {
+        DatabaseReference questionsMultiRef = gamesessionRef.child(gamePin).child("Question");
+        questionsMultiRef.setValue(question);
     }
 
     /**
      * Read a question from the database
+     * @param callback The callback to be called when the question is loaded
+     * @param gamePin The game pin of the game
      */
-    public void readQuestion(){
-        questionsRef.addValueEventListener(new ValueEventListener() {
+    public void readQuestion(String gamePin, Consumer<String> callback){
+        DatabaseReference questionsMultiRef = gamesessionRef.child(gamePin).child("Question");
+        if (questionListener != null) {
+            questionsMultiRef.removeEventListener(questionListener);
+        }
 
+        questionListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
-                    GameSession gameSession = snapshot.getValue(GameSession.class);
-                    String question = gameSession.getQuestion();
-                    System.out.println("Question: " + question);
+                    String question = snapshot.getValue(String.class);
+                    callback.accept(question);
                 } else {
                     System.out.println("No question found.");
                 }
@@ -254,11 +256,10 @@ public class AndroidFB implements FirebaseInterface {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-
-
                 System.err.println("Firebase error: " + error.getMessage());
             }
-        });
+        };
+        questionsMultiRef.addValueEventListener(questionListener);
     }
 
     @Override
@@ -281,18 +282,13 @@ public class AndroidFB implements FirebaseInterface {
                         }
                     }
 
-                    // Optional: sort highest by score
                     users.sort(Comparator.comparing(UserModel::getScore).reversed());
 
                     if (users.size() > 10) {
                         users = users.subList(0, 10);
                     }
-
-
                     callback.accept(users);
                 }
-
-
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
@@ -306,22 +302,29 @@ public class AndroidFB implements FirebaseInterface {
     /**
      * Create an answer in the database
      * @param answer The answer to be responded
+     * @param gamePin The game pin of the game
      */
-    public void createAnswer(String answer) {
+    public void createAnswer(String answer, String gamePin) {
+        DatabaseReference answersRef = gamesessionRef.child(gamePin).child("Answer");
         answersRef.setValue(answer);
     }
 
     /**
      * Read an answer from the database
+     * @param callback The callback to be called when the answer is loaded
+     * @param gamePin The game pin of the game
      */
-    public void readAnswer(){
-        answersRef.addValueEventListener(new ValueEventListener(){
+    public void readAnswer(String gamePin, Consumer<String> callback){
+        DatabaseReference answersRef = gamesessionRef.child(gamePin).child("Answer");
+        if (answerListener != null) {
+            answersRef.removeEventListener(answerListener);
+        }
+        answerListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
-                    GameSession gameSession = snapshot.getValue(GameSession.class);
-                    String answer = gameSession.getAnswer();
-                    System.out.println("Answer: " + answer);
+                    String answer = snapshot.getValue(String.class);
+                    callback.accept(answer);
                 }
                 else {
                     System.out.println("No answer found.");
@@ -332,12 +335,12 @@ public class AndroidFB implements FirebaseInterface {
             public void onCancelled(@NonNull DatabaseError error) {
                 System.err.println("Firebase error: " + error.getMessage());
             }
-        });
+        };
+        answersRef.addValueEventListener(answerListener);
     }
 
     public void getChosenCharacter(String player, String gamePin, Consumer<String> callback) {
         DatabaseReference sessionRef = gamesessionRef.child(gamePin).child("characters").child("Player"+player);
-
         sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -369,5 +372,49 @@ public class AndroidFB implements FirebaseInterface {
                 Log.d("Firebase", "Game session " + gamePin + " terminated.");
             }
         });
+    }
+
+    public void toggleTurnFB(String gamePin) {
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin);
+        sessionRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                GameSession gameSession = snapshot.getValue(GameSession.class);
+                if (gameSession != null) {
+                    gameSession.toggleTurn(); // Flip the turn value
+                    sessionRef.child("turn").setValue(gameSession.getTurn());
+                    Log.d("Firebase", "Turn toggled. New turn: " + gameSession.getTurn());
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("Firebase", "Failed to toggle turn", error.toException());
+            }
+        });
+    }
+
+    public void listenForTurnChange(String gamePin, Consumer<String> callback) {
+        DatabaseReference turnRef = gamesessionRef.child(gamePin).child("turn");
+        turnRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (snapshot.exists()) {
+                    String newTurn = snapshot.getValue(String.class);
+                    callback.accept(newTurn);
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("Firebase", "Failed to listen for turn change", error.toException());
+            }
+        });
+    }
+
+    public void clearQA(String gamePin) {
+        DatabaseReference sessionRef = gamesessionRef.child(gamePin);
+        sessionRef.child("Question").removeValue();
+        sessionRef.child("Answer").removeValue();
     }
 }

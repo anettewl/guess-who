@@ -12,20 +12,22 @@ import com.badlogic.guesswho.utils.GamePinCallback;
 import com.badlogic.guesswho.utils.JoinGameCallback;
 
 public interface FirebaseInterface {
-    public void getRandomCharacter(Consumer<CharacterModel> callback);
-
+    void getRandomCharacter(Consumer<CharacterModel> callback);
     void getQuestions(Consumer<List<QuestionsModel>> callback);
-
-    // Read or write user data
     void readOrWriteUser(String username, FirebaseUserCallback firebaseUserCallback);
     void generateUniqueGamePin(GamePinCallback callback);
     void createGameSession(String gamePin, String username);
     void joinGameSession(String gamePin, String username, JoinGameCallback joinGameCallback);
     void saveSelectedCharacter(String gamePin, String username, String characterName);
-    void createQuestion(String question);
-    void readQuestion();
+    void createQuestion(String question, String gamePin);
+    void readQuestion(String gamePin, Consumer<String> callback);
     void updateUserScore(String username, int newScore);
     void getTopUsers(Consumer<List<UserModel>> callback);
     void getChosenCharacter(String player, String gamePin, Consumer<String> callback);
     void terminateGame(String gamePin);
+    void readAnswer(String gamePin, Consumer<String> callback);
+    void createAnswer(String answer, String gamePin);
+    void listenForTurnChange(String gamePin, Consumer<String> callback);
+    void toggleTurnFB(String gamePin);
+    void clearQA(String gamePin);
 }
