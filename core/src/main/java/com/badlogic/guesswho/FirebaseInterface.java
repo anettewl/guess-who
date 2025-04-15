@@ -32,4 +32,5 @@ public interface FirebaseInterface {
     void createAnswer(String answer, String gamePin);
     void listenForTurnChange(String gamePin, Consumer<String> callback);
     void toggleTurnFB(String gamePin);
+    void clearQA(String gamePin);
 }

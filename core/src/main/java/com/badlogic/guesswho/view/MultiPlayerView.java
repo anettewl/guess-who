@@ -309,6 +309,8 @@ public class MultiPlayerView {
         characterManager.dispose();
         shapeRenderer.dispose();
         stage.dispose();
+
+
     }
 
     public Stage getStage() {

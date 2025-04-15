@@ -116,8 +116,9 @@ public class MultiPlayerState extends State {
         });
 
         //turnDoneButtonListener();
-
+        System.out.println("current role before turnchange" + playerRole);
         turnChangeDoneListener();
+        System.out.println("current role after turnchange" + playerRole);
         //initTurnChangeListenerOnce();
 
     }
@@ -192,6 +193,7 @@ public class MultiPlayerState extends State {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 System.out.println("Turn done button pressed");
+                FBI.clearQA(gamePin);
                 FBI.toggleTurnFB(gamePin);
             }
         };
@@ -220,6 +222,7 @@ public class MultiPlayerState extends State {
 
 
             Gdx.app.postRunnable(() -> {
+                view.resetTextFields();
                 view.setUI(() -> {
                     attachListenersForCurrentRole(); // ✅ Now safely runs *after* UI is rendered
                     System.out.println("✅ Listeners attached (inside setUI)");
@@ -311,6 +314,7 @@ public class MultiPlayerState extends State {
         yesListener = new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                FBI.createAnswer("", gamePin);
                 FBI.createAnswer("Yes", gamePin);
                 System.out.println("Answer sent: Yes");
             }
@@ -334,6 +338,7 @@ public class MultiPlayerState extends State {
         noListener = new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                FBI.createAnswer("", gamePin);
                 FBI.createAnswer("No", gamePin);
                 System.out.println("Answer sent: No");
             }
@@ -343,6 +348,7 @@ public class MultiPlayerState extends State {
 
     private void answerListener(String gamePin) {
         FBI.readAnswer(gamePin, answer -> {
+            if (answer == null || answer.trim().isEmpty()) return;
             System.out.println("Answer received from firebase: " + answer);
             view.setReceivedAnswer(answer);
         });
@@ -366,6 +372,7 @@ public class MultiPlayerState extends State {
 
     @Override
     public void dispose() {
+        clearAllRoleSpecificListeners();
         view.dispose();
         quitPopup.dispose();
     }
