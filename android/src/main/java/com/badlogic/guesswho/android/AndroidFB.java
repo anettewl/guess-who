@@ -4,8 +4,6 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.model.CharacterModel;
 import com.badlogic.guesswho.model.GamePinGenerator;
@@ -45,7 +43,6 @@ public class AndroidFB implements FirebaseInterface {
         charactersRef = database.getReference("Characters");
         questionsRef = database.getReference("Questions");
         gamesessionRef = database.getReference("Gamesessions");
-       // questionsRef = gamesessionRef.child("Questions");
         answersRef = gamesessionRef.child("Answers");
 
     }
@@ -102,7 +99,7 @@ public class AndroidFB implements FirebaseInterface {
                     }
                 }
 
-                callback.accept(questionList); // <-- send data back!
+                callback.accept(questionList); // <-- send data back
             }
 
             @Override
@@ -163,7 +160,6 @@ public class AndroidFB implements FirebaseInterface {
 
     public void createGameSession(String gamePin, String username){
         DatabaseReference sessionRef = gamesessionRef.child(gamePin);
-
         sessionRef.setValue(new GameSession(username));
     }
 
@@ -188,7 +184,6 @@ public class AndroidFB implements FirebaseInterface {
             }
         });
     }
-
 
     public void saveSelectedCharacter(String gamePin, String username, String characterName) {
         DatabaseReference sessionRef = gamesessionRef.child(gamePin);
@@ -232,11 +227,11 @@ public class AndroidFB implements FirebaseInterface {
      * Create a question in the database
      * @param question The question to be created
      */
-
     public void createQuestion(String question, String gamePin) {
         DatabaseReference questionsMultiRef = gamesessionRef.child(gamePin).child("Question");
         questionsMultiRef.setValue(question);
     }
+
     /**
      * Read a question from the database
      * @param callback The callback to be called when the question is loaded
@@ -287,18 +282,13 @@ public class AndroidFB implements FirebaseInterface {
                         }
                     }
 
-                    // Optional: sort highest by score
                     users.sort(Comparator.comparing(UserModel::getScore).reversed());
 
                     if (users.size() > 10) {
                         users = users.subList(0, 10);
                     }
-
-
                     callback.accept(users);
                 }
-
-
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
@@ -308,7 +298,6 @@ public class AndroidFB implements FirebaseInterface {
             });
 
     }
-
 
     /**
      * Create an answer in the database
@@ -428,16 +417,4 @@ public class AndroidFB implements FirebaseInterface {
         sessionRef.child("Question").removeValue();
         sessionRef.child("Answer").removeValue();
     }
-    public void clearAnswer(String gamePin) {
-        DatabaseReference answersRef = gamesessionRef.child(gamePin).child("Answer");
-        answersRef.removeValue();
-    }
-
-    public void clearQuestion(String gamePin) {
-        DatabaseReference questionRef = gamesessionRef.child(gamePin).child("Question");
-        questionRef.removeValue()
-            .addOnSuccessListener(aVoid -> System.out.println("Question cleared from Firebase."))
-            .addOnFailureListener(e -> System.err.println("Failed to clear question: " + e.getMessage()));
-    }
-
 }

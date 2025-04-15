@@ -9,62 +9,32 @@ import com.badlogic.guesswho.FirebaseInterface;
 import com.badlogic.guesswho.GuessWho;
 import com.badlogic.guesswho.controller.HelpButtonController;
 import com.badlogic.guesswho.view.MultiPlayerView.Role;
-
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.guesswho.view.MultiPlayerView;
 import com.badlogic.guesswho.view.PopUpQuitView;
 
 public class MultiPlayerState extends State {
-
     private final MultiPlayerView view;
-
     private Role playerRole;
-
     private final HelpButtonController helpController;
-
     private final boolean SendQuestion;
-
     private final PopUpQuitView quitPopup;
     private final Stage quitPopupStage;
-
     private final FirebaseInterface FBI = GuessWho.instance.FBI;
-
-    private final String gamePin; //ADDED NOW
-
-    private boolean turnListenerInitialized = false;
-
+    private final String gamePin;
     private ChangeListener sendListener;
     private ChangeListener yesListener;
     private ChangeListener noListener;
     private ChangeListener turnDoneListener;
 
-
     public MultiPlayerState(GameStateManager gsm, boolean SendQuestion, String gamePin) {
         super(gsm);
         this.SendQuestion = SendQuestion;
         System.out.println("sendQuestion: " + this.SendQuestion);
-        this.gamePin = gamePin; //ADDED THIS NOW
+        this.gamePin = gamePin;
 
         this.playerRole = SendQuestion ? Role.SENDER : Role.RECEIVER;
         this.view = new MultiPlayerView(playerRole, gamePin);
-
-        //attachListenersForCurrentRole();
-
-
-        if (playerRole == Role.RECEIVER) {
-            //yesButtonListener();
-            //noButtonListener();
-            //questionListener(gamePin);
-        }
-
-        if (playerRole == Role.SENDER) {
-            //sendButtonListener();
-            //answerListener(gamePin);
-            //addTurnDoneButtonListener();
-            //turnChangeDoneListener();
-        }
-
-
 
         this.helpController = new HelpButtonController(gsm);
         this.quitPopupStage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT));
@@ -115,37 +85,13 @@ public class MultiPlayerState extends State {
             }
         });
 
-        //turnDoneButtonListener();
         System.out.println("current role before turnchange" + playerRole);
         turnChangeDoneListener();
         System.out.println("current role after turnchange" + playerRole);
-        //initTurnChangeListenerOnce();
 
     }
-    /*
-    private void initTurnChangeListenerOnce() {
-        if (turnListenerInitialized) return;
-        turnChangeDoneListener();
-        turnListenerInitialized = true;
-    }
 
-     */
-
-    //LOGIKK incoming
-/*
-    private void sendButtonListener() {
-        // create question
-        view.getSendButton().addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                FBI.createQuestion(view.getQuestionText(), gamePin);
-                System.out.println("Question sent: " + view.getQuestionText());
-            }
-        });
-    }
-
- */
-
+    // Writes question to FB when pressing send
     private void addSendButtonListener() {
         sendListener = new ChangeListener() {
             @Override
@@ -157,37 +103,15 @@ public class MultiPlayerState extends State {
         view.getSendButton().addListener(sendListener);
     }
 
-    // Gets senders question from FB
+    // Reads senders question from FB
     private void questionListener(String gamePin) {
         FBI.readQuestion(gamePin, question -> {
             System.out.println("Question received from firebase: " + question);
             view.setReceivedQuestion(question);
         });
     }
-/*
-    private void turnDoneButtonListener() {
-        //switch the roles - senders turn is over
-        //the only place turns shall be switched
-        //should use the toggleturn function
-        view.getTurnDoneButton().addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor){
-                System.out.println("Turn done button pressed");
 
-                //initTurnChangeListenerOnce();
-                FBI.toggleTurnFB(gamePin);
-                //set new role here??
-                System.out.println("kom meg hit");
-                //view.setUI();
-                //System.out.println("kom meg til UI");
-                //attachListenersForCurrentRole();
-            }
-        });
-
-    }
-
- */
-
+    // Listens to the turn done button
     private void addTurnDoneButtonListener() {
         turnDoneListener = new ChangeListener() {
             @Override
@@ -200,8 +124,7 @@ public class MultiPlayerState extends State {
         view.getTurnDoneButton().addListener(turnDoneListener);
     }
 
-
-
+    // Checks that the turn is changed in FB and updates the UI
     private void turnChangeDoneListener() {
         FBI.listenForTurnChange(gamePin, firebaseTurn -> {
             System.out.println("Turn button has been pressed, current players turn: " + firebaseTurn);
@@ -228,31 +151,10 @@ public class MultiPlayerState extends State {
                     System.out.println("✅ Listeners attached (inside setUI)");
                 });
             });
-
-            //view.setUI();
-            //attachListenersForCurrentRole();
-            //System.out.println("Listeners attached AGAIN");
-
-
         });
     }
 
-/*
-    private void attachListenersForCurrentRole() {
-        if (playerRole == Role.SENDER) {
-            sendButtonListener();
-            answerListener(gamePin);
-            turnDoneButtonListener();
-
-        } else {
-            yesButtonListener();
-            noButtonListener();
-            questionListener(gamePin);
-        }
-    }
-
- */
-
+    // Reattaches button-listeners
     private void attachListenersForCurrentRole() {
         if (playerRole == Role.SENDER) {
             addSendButtonListener();
@@ -264,18 +166,8 @@ public class MultiPlayerState extends State {
             questionListener(gamePin);
         }
     }
-/*
-    private void clearAllRoleSpecificListeners() {
-        view.getSendButton().clearListeners();
-        view.getTurnDoneButton().clearListeners();
-        view.getYesButton().clearListeners();
-        view.getNoButton().clearListeners();
-        System.out.println("Cleared all button listeners");
 
-    }
-
- */
-
+    // Clears all button listeners
     private void clearAllRoleSpecificListeners() {
         if (sendListener != null) {
             view.getSendButton().removeListener(sendListener);
@@ -296,20 +188,7 @@ public class MultiPlayerState extends State {
         System.out.println("✅ Cleared all button listeners");
     }
 
-
-/*
-    private void yesButtonListener() {
-        view.getYesButton().addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                FBI.createAnswer("Yes", gamePin);
-                System.out.println("Answer sent: Yes");
-            }
-        });
-    }
-
- */
-
+    // Writes answer "yes" to FB when the yes button is pressed
     private void addYesButtonListener() {
         yesListener = new ChangeListener() {
             @Override
@@ -321,19 +200,8 @@ public class MultiPlayerState extends State {
         };
         view.getYesButton().addListener(yesListener);
     }
-/*
-    private void noButtonListener() {
-        view.getNoButton().addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                FBI.createAnswer("No", gamePin);
-                System.out.println("Answer sent: No");
-            }
-        });
-    }
 
- */
-
+    // Writes answer "no" to FB when the no button is pressed
     private void addNoButtonListener() {
         noListener = new ChangeListener() {
             @Override
@@ -346,6 +214,7 @@ public class MultiPlayerState extends State {
         view.getNoButton().addListener(noListener);
     }
 
+    // Reads answers from FB
     private void answerListener(String gamePin) {
         FBI.readAnswer(gamePin, answer -> {
             if (answer == null || answer.trim().isEmpty()) return;
@@ -376,8 +245,10 @@ public class MultiPlayerState extends State {
         view.dispose();
         quitPopup.dispose();
     }
-}
 
-// this.playerRole = turn.equals("Player1") ? Role.SENDER : Role.RECEIVER;
-// this.playerRole = turn.equals("Player2") ? Role.SENDER : Role.RECEIVER;
-// this.playerRole = turn ? Role.SENDER : Role.RECEIVER;
+    @Override
+    public void resume() {
+        Gdx.input.setInputProcessor(view.getStage());
+        attachListenersForCurrentRole(); // <- reattach them when coming back
+    }
+}

@@ -12,11 +12,8 @@ import com.badlogic.guesswho.utils.GamePinCallback;
 import com.badlogic.guesswho.utils.JoinGameCallback;
 
 public interface FirebaseInterface {
-    public void getRandomCharacter(Consumer<CharacterModel> callback);
-
+    void getRandomCharacter(Consumer<CharacterModel> callback);
     void getQuestions(Consumer<List<QuestionsModel>> callback);
-
-    // Read or write user data
     void readOrWriteUser(String username, FirebaseUserCallback firebaseUserCallback);
     void generateUniqueGamePin(GamePinCallback callback);
     void createGameSession(String gamePin, String username);
