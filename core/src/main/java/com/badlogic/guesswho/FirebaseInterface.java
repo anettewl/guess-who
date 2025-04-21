@@ -4,6 +4,7 @@ import com.badlogic.guesswho.model.CharacterModel;
 import com.badlogic.guesswho.model.QuestionsModel;
 
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import com.badlogic.guesswho.model.UserModel;
@@ -30,4 +31,5 @@ public interface FirebaseInterface {
     void listenForTurnChange(String gamePin, Consumer<String> callback);
     void toggleTurnFB(String gamePin);
     void clearQA(String gamePin);
+    void listenForOpponentWin(String gamePin, String yourUsername, BiConsumer<String, String> onLossCallback);
 }

@@ -24,6 +24,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 public class AndroidFB implements FirebaseInterface {
@@ -417,4 +418,100 @@ public class AndroidFB implements FirebaseInterface {
         sessionRef.child("Question").removeValue();
         sessionRef.child("Answer").removeValue();
     }
+
+    public void listenForOpponentWin(String gamePin, String yourUsername, BiConsumer<String, String> onLossCallback) {
+        DatabaseReference playersRef = gamesessionRef.child(gamePin).child("players");
+
+        playersRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String opponentUsername = null;
+
+                for (DataSnapshot playerSnapshot : snapshot.getChildren()) {
+                    String username = playerSnapshot.getValue(String.class);
+                    if (username != null && !username.equals(yourUsername)) {
+                        opponentUsername = username;
+                        break;
+                    }
+                }
+
+                if (opponentUsername == null) {
+                    Log.e("Firebase", "Opponent not found.");
+                    return;
+                }
+
+                DatabaseReference opponentScoreRef = database.getReference("users/" + opponentUsername + "/score");
+
+                String finalOpponentUsername = opponentUsername;
+                opponentScoreRef.addValueEventListener(new ValueEventListener() {
+                    int lastScore = -1; // -1 so the first fetch doesn't trigger a loss
+
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        if (snapshot.exists()) {
+                            int currentScore = snapshot.getValue(Integer.class);
+
+                            if (lastScore != -1 && currentScore > lastScore) {
+                                Log.d("Firebase", "Opponent score increased – you lost!");
+
+                                // Fetch opponent's character and then call the callback
+                                getPlayerNumberFromUsername(gamePin, finalOpponentUsername, playerNumber -> {
+                                    if (playerNumber != null) {
+                                        getChosenCharacter(playerNumber, gamePin, chosenChar -> {
+                                            onLossCallback.accept(finalOpponentUsername, chosenChar);
+                                        });
+                                    } else {
+                                        Log.e("Firebase", "Failed to get opponent player number");
+                                    }
+                                });
+                            }
+
+                            lastScore = currentScore;
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Log.e("Firebase", "Failed to listen for opponent score", error.toException());
+                    }
+                });
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("Firebase", "Failed to find opponent", error.toException());
+            }
+        });
+    }
+
+    public void getPlayerNumberFromUsername(String gamePin, String username, Consumer<String> callback) {
+        DatabaseReference playersRef = gamesessionRef.child(gamePin).child("players");
+
+        playersRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                for (DataSnapshot playerSnapshot : snapshot.getChildren()) {
+                    String playerKey = playerSnapshot.getKey(); // "Player1" or "Player2"
+                    String playerUsername = playerSnapshot.getValue(String.class);
+
+                    if (username.equals(playerUsername)) {
+                        // Extract just the number from "Player1" → "1"
+                        String playerNumber = playerKey.replace("Player", "");
+                        callback.accept(playerNumber);
+                        return;
+                    }
+                }
+
+                Log.e("Firebase", "Username " + username + " not found in session " + gamePin);
+                callback.accept(null);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("Firebase", "Error getting player number", error.toException());
+                callback.accept(null);
+            }
+        });
+    }
+
 }

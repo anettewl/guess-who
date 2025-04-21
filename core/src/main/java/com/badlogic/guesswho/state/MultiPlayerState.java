@@ -89,6 +89,14 @@ public class MultiPlayerState extends State {
         turnChangeDoneListener();
         System.out.println("current role after turnchange" + playerRole);
 
+
+        // Listen for when the opponent correctly guesses your character
+        FBI.listenForOpponentWin(gamePin, GuessWho.instance.getCurrentUser().getUsername(), (opponentName, opponentCharacter) -> {
+            Gdx.app.postRunnable(() -> {
+                System.out.println("Opponent " + opponentName + " guessed your character! It was: " + opponentCharacter);
+                gsm.set(new EndGameState(gsm,false, opponentCharacter));
+            });
+        });
     }
 
     // Writes question to FB when pressing send
