@@ -5,10 +5,10 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
-import com.badlogic.guesswho.model.Character;
-import com.badlogic.guesswho.model.UserModel;
-import com.badlogic.guesswho.state.GameStateManager;
-import com.badlogic.guesswho.state.LoginState;
+import com.badlogic.guesswho.model.characterModels.CharacterModel;
+import com.badlogic.guesswho.model.userModels.UserModel;
+import com.badlogic.guesswho.controller.state.GameStateManager;
+import com.badlogic.guesswho.controller.state.gameSetupStates.LoginState;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class GuessWho extends ApplicationAdapter {
@@ -16,7 +16,6 @@ public class GuessWho extends ApplicationAdapter {
     public static final int WIDTH = 1080;
     public static final int HEIGHT = 2400;
 
-    public static final String TITLE = "Guess who";
     public static GuessWho instance;
     private GameStateManager gsm;
     private SpriteBatch batch;
@@ -24,7 +23,7 @@ public class GuessWho extends ApplicationAdapter {
     public FirebaseInterface FBI;
     private UserModel currentUser;
 
-    private Character chosenCharacter;
+    private CharacterModel chosenCharacter;
 
     private String player;
 
@@ -46,8 +45,6 @@ public class GuessWho extends ApplicationAdapter {
         batch = new SpriteBatch();
         gsm = new GameStateManager();
         gsm.push(new LoginState(gsm));
-//         FBI.SomeFunction();
-//         FBI.FirebaseTest();
     }
 
     @Override
@@ -62,11 +59,11 @@ public class GuessWho extends ApplicationAdapter {
         batch.dispose();
     }
 
-    public void setChosenCharacter(Character chosenCharacter){
+    public void setChosenCharacter(CharacterModel chosenCharacter){
         this.chosenCharacter = chosenCharacter;
     }
 
-    public Character getChosenCharacter() {
+    public CharacterModel getChosenCharacter() {
         return chosenCharacter;
     }
 

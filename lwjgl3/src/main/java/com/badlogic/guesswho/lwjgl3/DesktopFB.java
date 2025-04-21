@@ -1,14 +1,14 @@
 package com.badlogic.guesswho.lwjgl3;
 
 import com.badlogic.guesswho.FirebaseInterface;
-import com.badlogic.guesswho.model.CharacterModel;
-import com.badlogic.guesswho.model.QuestionsModel;
+import com.badlogic.guesswho.model.characterModels.CharacterModel;
+import com.badlogic.guesswho.model.questionModels.QuestionsModel;
 
 import java.util.List;
 import java.util.function.Consumer;
-import com.badlogic.guesswho.utils.FirebaseUserCallback;
-import com.badlogic.guesswho.utils.GamePinCallback;
-import com.badlogic.guesswho.utils.JoinGameCallback;
+import com.badlogic.guesswho.utils.callbacks.FirebaseUserCallback;
+import com.badlogic.guesswho.utils.callbacks.GamePinCallback;
+import com.badlogic.guesswho.utils.callbacks.JoinGameCallback;
 
 public class DesktopFB implements FirebaseInterface {
 

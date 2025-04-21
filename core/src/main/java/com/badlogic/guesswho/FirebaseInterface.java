@@ -1,16 +1,16 @@
 package com.badlogic.guesswho;
 
-import com.badlogic.guesswho.model.CharacterModel;
-import com.badlogic.guesswho.model.QuestionsModel;
+import com.badlogic.guesswho.model.characterModels.CharacterModel;
+import com.badlogic.guesswho.model.questionModels.QuestionsModel;
 
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
-import com.badlogic.guesswho.model.UserModel;
-import com.badlogic.guesswho.utils.FirebaseUserCallback;
-import com.badlogic.guesswho.utils.GamePinCallback;
-import com.badlogic.guesswho.utils.JoinGameCallback;
+import com.badlogic.guesswho.model.userModels.UserModel;
+import com.badlogic.guesswho.utils.callbacks.FirebaseUserCallback;
+import com.badlogic.guesswho.utils.callbacks.GamePinCallback;
+import com.badlogic.guesswho.utils.callbacks.JoinGameCallback;
 
 public interface FirebaseInterface {
     void getRandomCharacter(Consumer<CharacterModel> callback);
