@@ -25,7 +25,6 @@ public class HowToView {
     private final boolean inGame;
     private BackButtonView backButtonView;
 
-    private LeaderboardButtonView leaderboardButtonView;
 
 
     /**
@@ -35,7 +34,6 @@ public class HowToView {
     public HowToView(boolean inGame) {
         sb = new SpriteBatch();
         stage = new Stage(new FitViewport(GuessWho.WIDTH, GuessWho.HEIGHT), sb);
-        this.leaderboardButtonView = new LeaderboardButtonView(GuessWho.WIDTH - 135, GuessWho.HEIGHT - 125);
         Gdx.input.setInputProcessor(stage);
 
         this.inGame = inGame;
@@ -59,7 +57,6 @@ public class HowToView {
         sb.begin();
 
         drawTitle();
-        leaderboardButtonView.render(sb);
         backButtonView.render(sb);
 
         sb.end();
@@ -72,10 +69,6 @@ public class HowToView {
         title.dispose();
         stage.dispose();
         sb.dispose();
-    }
-
-    public LeaderboardButtonView getLeaderboardButtonView() {
-        return leaderboardButtonView;
     }
 
     /**
