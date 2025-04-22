@@ -142,7 +142,7 @@ This project uses the **Model-View-Controller (MVC)** pattern to ensure a clean 
 ### **Secondary Attributes:**
 
 - **Usability**: Intuitive UI with easily accessible help screens for first-time players.
-- **Performance**: Low latency in multiplayer interactions (<30ms leaderboard update time, <50ms game session setup).
+- **Performance**: Low latency in multiplayer interactions (<1sec leaderboard update time, <1sec game session setup).
 
 
 <a id="technical-architecture"></a>
