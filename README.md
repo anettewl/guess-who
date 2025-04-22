@@ -131,7 +131,7 @@ This project uses the **Model-View-Controller (MVC)** pattern to ensure a clean 
 - **Single Player Mode:** A player guesses a randomly assigned character with predefined questions.
 - **Game Control:** Quit options.
 - **End Game Handling:** Displays the correct character and declares the winner.
-- **Leaderboard:** Tracks the number of completed games.
+- **Leaderboard:** Tracks the number of won games.
 
 ### Quality Attributes
 
